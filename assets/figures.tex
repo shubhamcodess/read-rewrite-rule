@@ -1,49 +1,103 @@
-% README figures, one per page. The text, colours and data are the paper's own (../paper/latex).
+% README images, one per page. Text, colours and data come from the paper (../paper/latex).
+% build.py compiles this twice, with \darktrue for the dark set.
 \documentclass[10pt,multi=sheet,border=0pt]{standalone}
 \usepackage[T1]{fontenc}
-\usepackage{libertine}\usepackage[libertine]{newtxmath}\usepackage{microtype}\usepackage{ragged2e}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}\usepackage{microtype}\usepackage{multicol}
 \input{../paper/latex/style}
+\usetikzlibrary{calc}
+\ifdark  % GitHub's dark and light palettes
+  \definecolor{sheet}{HTML}{0D1117}\definecolor{ink}{HTML}{F0F6FC}\definecolor{soft}{HTML}{9198A1}
+  \definecolor{card}{HTML}{151B23}\definecolor{edge}{HTML}{3D444D}\definecolor{btn}{HTML}{212830}\definecolor{main}{HTML}{1F6FEB}
+  \definecolor{reads}{HTML}{4493F8}\definecolor{walks}{HTML}{DB8B3A}\definecolor{words}{HTML}{9198A1}
+\else
+  \definecolor{sheet}{HTML}{FFFFFF}\definecolor{ink}{HTML}{1F2328}\definecolor{soft}{HTML}{59636E}
+  \definecolor{card}{HTML}{F6F8FA}\definecolor{edge}{HTML}{D1D9E0}\definecolor{btn}{HTML}{F6F8FA}\definecolor{main}{HTML}{0969DA}
+  \definecolor{reads}{HTML}{0969DA}\definecolor{walks}{HTML}{C9661A}\definecolor{words}{HTML}{59636E}
+\fi
+\colorlet{frame}{soft!60!sheet}\colorlet{gridline}{soft!22!sheet}
 \newlength{\sheetw}\setlength{\sheetw}{18.4cm}
-\newenvironment{sheet}{\begin{minipage}{\sheetw}\centering\vspace*{4mm}}{\par\vspace*{4mm}\end{minipage}}
-\newcommand{\sect}[1]{{\large\bfseries\MakeUppercase{#1}}}
-\pgfplotsset{paper/.style={/pgf/number format/assume math mode=true,axis line style={gray!60},tick style={gray!60},tick label style={font=\small},label style={font=\small},legend style={draw=none,fill=none,font=\small,at={(.5,1.03)},anchor=south,column sep=6pt}}}
+\newenvironment{sheet}{\begin{minipage}{\sheetw}\color{ink}\centering\vspace*{4mm}}{\par\vspace*{4mm}\end{minipage}}
+\newenvironment{bare}{\color{ink}}{}\standaloneenv{bare}
+\newcommand{\key}[1]{\textbf{#1}}
+\newcommand{\button}[4]{\begin{bare}\begin{tikzpicture}\node[draw=#1,fill=#2,text=#3,line width=.7pt,rounded corners=3pt,inner xsep=11pt,minimum height=7.6mm,font=\fontsize{11}{12}\selectfont\bfseries]{\strut #4};\end{tikzpicture}\end{bare}}
+\pgfplotsset{paper/.style={/pgf/number format/assume math mode=true,axis line style={frame},tick style={frame},tick label style={font=\small},label style={font=\small},legend style={draw=none,fill=none,font=\small,at={(.5,1.03)},anchor=south,column sep=6pt}}}
 \begin{document}
 
 % title
-\begin{sheet}
-\vspace*{5mm}{\fontsize{22.5}{29}\selectfont\bfseries Read, Rewrite, Rule:\par Dividing Business Logic between Models and Code\par}
-\vspace{5mm}{\Large Shubham Prakash\par}\vspace{1mm}{\large Independent Researcher\par Bengaluru, India\par}\vspace*{3mm}
-\end{sheet}
+\begin{bare}
+\begin{tikzpicture}[line cap=round,line join=round,>={Stealth[length=1.8mm]}]
+\draw[draw=edge,fill=card,line width=.8pt,rounded corners=7pt] (0,0) rectangle (18.4,8.3);
+\node[font=\fontsize{35}{38}\selectfont\bfseries] at (9.2,7.0) {Read, Rewrite, Rule};
+\node[font=\fontsize{16}{19}\selectfont,text=soft] at (9.2,5.95) {Dividing Business Logic between Models and Code};
+\node[font=\fontsize{11.5}{14}\selectfont] at (9.2,5.1) {\textbf{Shubham Prakash}\enspace\textcolor{soft}{Independent Researcher, Bengaluru, India}};
+\draw[edge,line width=.6pt] (1.2,4.4)--(17.2,4.4);
+% Read: a messy note becomes yes/no facts
+\begin{scope}[shift={(1.45,1.75)}]
+\draw[words,fill=sheet,thick,rounded corners=1.5pt,rotate=-4] (0,0) rectangle (1.7,2.05);
+\foreach \y/\l in {1.62/1.35,1.24/1.1,.86/1.4,.48/.8} \draw[words,thick,rotate=-4] plot[domain=.22:\l,samples=40,smooth] (\x,{\y+.055*sin(\x*1500)+.03*sin(\x*620)});
+\draw[->,thick,ink] (2.05,1)--(2.7,1);
+\foreach \y in {1.6,.4} \draw[reads,line width=1.4pt] (3,\y)--(3.12,\y-.13)--(3.36,\y+.17);
+\draw[words,line width=1.4pt] (3.06,1.12)--(3.3,.88) (3.06,.88)--(3.3,1.12);
+\foreach \y/\l in {1.6/4.5,1/4.25,.4/4.6} \draw[soft!55!card,line width=1.6pt] (3.65,\y)--(\l,\y);
+\end{scope}
+% Rewrite: nested exceptions become a flat list of conditions
+\begin{scope}[shift={(7.0,1.75)}]
+\draw[walks,thick,rounded corners=2pt,fill=walks!10!card] (0,.05) rectangle (2.0,1.95);
+\draw[walks,thick,rounded corners=2pt,fill=walks!24!card] (.3,.35) rectangle (1.7,1.65);
+\draw[walks,thick,rounded corners=2pt,fill=walks!50!card] (.6,.65) rectangle (1.4,1.35);
+\draw[->,thick,ink] (2.2,1)--(2.85,1);
+\foreach \y in {1.42,.74,.06} \draw[reads,thick,rounded corners=2pt,fill=reads!18!card] (3.1,\y) rectangle (4.5,\y+.5);
+\end{scope}
+% Rule: code walks the states
+\begin{scope}[shift={(12.65,1.75)},n/.style={circle,draw=frame,fill=card,thick,minimum size=5.4mm},h/.style={n,draw=reads,fill=reads!30!card}]
+\node[h] (a) at (.3,1) {}; \node[h] (b) at (1.6,1.7) {}; \node[n] (c) at (1.6,.3) {}; \node[n] (d) at (2.9,1.7) {}; \node[h] (e) at (2.9,.3) {}; \node[h,fill=reads] (f) at (4.2,1) {};
+\draw[->,frame,thick] (a)--(c); \draw[->,frame,thick] (c)--(e); \draw[->,frame,thick] (b)--(d); \draw[->,frame,thick] (d)--(f);
+\draw[->,reads,line width=1.3pt] (a)--(b); \draw[->,reads,line width=1.3pt] (b)--(e); \draw[->,reads,line width=1.3pt] (e)--(f);
+\end{scope}
+\foreach \x/\w/\t in {3.75/Read/a model finds the facts,9.25/Rewrite/a program untangles the rules,14.9/Rule/code decides} \node[align=center,font=\normalsize] at (\x,.85) {\textbf{\strut\w}\\[-3pt]\textcolor{soft}{\strut\t}};
+\end{tikzpicture}
+\end{bare}
 
 % abstract
-\begin{sheet}
-\begin{minipage}{16cm}\justifying\setlength{\parindent}{0pt}
-\sect{Abstract}\par\vspace{1.5mm}
-\input{abstract-body}\par\vspace{3.5mm}
-\sect{Keywords}\par\vspace{1.5mm}
-business rules, language models, decision models, state machines, empirical study
-\end{minipage}
-\end{sheet}
+\begin{bare}
+\begin{tikzpicture}
+\node[draw=edge,fill=sheet,line width=.8pt,rounded corners=7pt,inner xsep=9mm,inner ysep=6.5mm] (t) {\begin{minipage}{16.6cm}
+{\fontsize{15}{18}\selectfont\bfseries\textcolor{ink}{Abstract}}\par\vspace{-1.5mm}
+\setlength{\columnsep}{8mm}\setlength{\multicolsep}{3.5mm}\begin{multicols}{2}\setlength{\parindent}{0pt}\fontsize{10}{12.6}\selectfont
+\input{abstract-body}\par
+\end{multicols}\vspace{-1mm}
+{\small\textcolor{ink}{\textbf{Keywords}}\enspace\textcolor{soft}{business rules, language models, decision models, state machines, empirical study}}
+\end{minipage}};
+\end{tikzpicture}
+\end{bare}
+
+% buttons
+\button{main}{main}{white}{Read the paper}
+\button{edge}{btn}{ink}{Results}
+\button{edge}{btn}{ink}{Runs}
+\button{edge}{btn}{ink}{Reproduce}
+\button{edge}{btn}{ink}{Test kit}
+\button{edge}{btn}{ink}{Cite}
 
 % ways
 \begin{sheet}
 \begin{tikzpicture}[font=\normalsize,node distance=3.2mm and 9mm,box/.style={draw=#1,thick,rounded corners=1.5pt,minimum height=7.5mm,inner xsep=8pt},>={Stealth[length=1.8mm]},s/.style={anchor=west,font=\normalsize\bfseries}]
-\node[box=words] (n1) {note}; \node[box=words,fill=words!12,right=of n1] (w) {word lists}; \node[box=words,fill=words!12,right=of w] (c1) {code decides};
-\node[box=walks,below=of n1] (n2) {note}; \node[box=walks,fill=walks!15,right=of n2] (m2) {model reads and decides};
-\node[box=reads,below=of n2] (n3) {note}; \node[box=reads,fill=reads!12,right=of n3] (m3) {model reads}; \node[box=reads,fill=reads!12,right=of m3] (c3) {code decides};
+\node[box=words] (n1) {note}; \node[box=words,fill=words!12!sheet,right=of n1] (w) {word lists}; \node[box=words,fill=words!12!sheet,right=of w] (c1) {code decides};
+\node[box=walks,below=of n1] (n2) {note}; \node[box=walks,fill=walks!15!sheet,right=of n2] (m2) {model reads and decides};
+\node[box=reads,below=of n2] (n3) {note}; \node[box=reads,fill=reads!12!sheet,right=of n3] (m3) {model reads}; \node[box=reads,fill=reads!12!sheet,right=of m3] (c3) {code decides};
 \foreach \a/\b in {n1/w,w/c1,n2/m2,n3/m3,m3/c3} \draw[->] (\a)--(\b);
-\node[s,text=words] at (9.1,0|-n1) {34 of 120}; \node[s,text=walks!85!black] at (9.1,0|-n2) {91 of 120}; \node[s,text=reads] at (9.1,0|-n3) {106 of 120};
-\node[anchor=west,font=\small,text=black!65] at (9.1,.85) {Messy records right};
+\node[s,text=words] at (9.1,0|-n1) {34 of 120}; \node[s,text=walks] at (9.1,0|-n2) {91 of 120}; \node[s,text=reads] at (9.1,0|-n3) {106 of 120};
+\node[anchor=west,font=\small,text=soft] at (9.1,.85) {Messy records right};
 \end{tikzpicture}
 \end{sheet}
 
 % levels
 \begin{sheet}
 \begin{tikzpicture}
-\begin{axis}[paper,width=18.2cm,height=6.2cm,ymin=0,ymax=112,xmin=-.5,xmax=7.5,xtick={0,...,7},xticklabels={Middle,12 steps,Memory,16 rules,Nested exceptions,Messy notes,Hardest,Largest},ylabel={Records right (\%)},ytick={0,25,50,75,100},ymajorgrids,grid style={gray!18},legend columns=3,ybar,bar width=11pt,enlarge x limits=false,every node near coord/.append style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=0}]
+\begin{axis}[paper,width=18.2cm,height=6.2cm,ymin=0,ymax=112,xmin=-.5,xmax=7.5,xtick={0,...,7},xticklabels={Middle,12 steps,Memory,16 rules,Nested exceptions,Messy notes,Hardest,Largest},ylabel={Records right (\%)},ytick={0,25,50,75,100},ymajorgrids,grid style={gridline},legend columns=3,ybar,bar width=11pt,enlarge x limits=false,every node near coord/.append style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=0}]
 \addplot[fill=reads,draw=reads,nodes near coords,every node near coord/.append style={text=reads}] table[x=x,y=reads]{../paper/latex/data/levels.dat};
-\addplot[fill=walks!75,draw=walks,postaction={pattern=north east lines,pattern color=white},nodes near coords,every node near coord/.append style={text=walks!80!black}] table[x=x,y=walks]{../paper/latex/data/levels.dat};
-\addplot[fill=words!35,draw=words,nodes near coords,every node near coord/.append style={text=words}] table[x=x,y=words]{../paper/latex/data/levels.dat};
+\addplot[fill=walks!75!sheet,draw=walks,postaction={pattern=north east lines,pattern color=sheet},nodes near coords,every node near coord/.append style={text=walks}] table[x=x,y=walks]{../paper/latex/data/levels.dat};
+\addplot[fill=words!35!sheet,draw=words,nodes near coords,every node near coord/.append style={text=words}] table[x=x,y=words]{../paper/latex/data/levels.dat};
 \legend{Model reads{,} code decides,Model decides,Word lists{,} code decides}
 \end{axis}
 \end{tikzpicture}
@@ -52,9 +106,9 @@ business rules, language models, decision models, state machines, empirical stud
 % rewrite
 \begin{sheet}
 \begin{tikzpicture}
-\begin{axis}[paper,width=13cm,height=5.4cm,xbar,xmin=0,xmax=122,xtick={0,30,60,90,120},enlarge x limits={upper,value=.09},ytick={0,1,2},yticklabels={{Hardest,\\messy notes},{Hardest,\\facts given},{Nested\\exceptions}},yticklabel style={align=right},ymin=-.6,ymax=2.6,xlabel={Records right, of 120},xmajorgrids,grid style={gray!18},bar width=9pt,legend columns=2,legend image code/.code={\draw[#1] (0,-.8mm) rectangle (3.2mm,.8mm);},nodes near coords,every node near coord/.append style={font=\small},reverse legend]
+\begin{axis}[paper,width=13cm,height=5.4cm,xbar,xmin=0,xmax=122,xtick={0,30,60,90,120},enlarge x limits={upper,value=.09},ytick={0,1,2},yticklabels={{Hardest,\\messy notes},{Hardest,\\facts given},{Nested\\exceptions}},yticklabel style={align=right},ymin=-.6,ymax=2.6,xlabel={Records right, of 120},xmajorgrids,grid style={gridline},bar width=9pt,legend columns=2,legend image code/.code={\draw[#1] (0,-.8mm) rectangle (3.2mm,.8mm);},nodes near coords,every node near coord/.append style={font=\small},reverse legend]
 \addplot[fill=walks,draw=walks] coordinates {(58,0)(105,1)(107,2)};
-\addplot[fill=walks!25,draw=walks,postaction={pattern=north east lines,pattern color=walks!60}] coordinates {(33,0)(52,1)(70,2)};
+\addplot[fill=walks!25!sheet,draw=walks,postaction={pattern=north east lines,pattern color=walks!60!sheet}] coordinates {(33,0)(52,1)(70,2)};
 \legend{Rewritten,Old wording}
 \end{axis}
 \end{tikzpicture}
@@ -63,7 +117,7 @@ business rules, language models, decision models, state machines, empirical stud
 % fragile
 \begin{sheet}
 \begin{tikzpicture}
-\begin{axis}[paper,width=13cm,height=6.6cm,xmin=0,xmax=100,ymin=65,ymax=101,xlabel={Records sent to a person (\%)},ylabel={Right among the rest (\%)},grid=major,grid style={gray!18},legend columns=2]
+\begin{axis}[paper,width=13cm,height=6.6cm,xmin=0,xmax=100,ymin=65,ymax=101,xlabel={Records sent to a person (\%)},ylabel={Right among the rest (\%)},grid=major,grid style={gridline},legend columns=2]
 \addplot[reads,thick,mark=*] coordinates {(0,88.3)(14.2,93.2)(20.8,94.7)(30,97.6)(50,98.3)};
 \addplot[words,thick,dashed,mark=o,mark options=solid] coordinates {(0,88.3)(52.5,94.7)(69.2,97.3)(84.2,94.7)};
 \addplot[reads,thick,mark=square*] coordinates {(0,70)(23.3,81.5)(39.2,91.8)(45.8,92.3)(67.5,92.3)};
@@ -75,9 +129,9 @@ business rules, language models, decision models, state machines, empirical stud
 
 % design
 \begin{sheet}
-\begin{tikzpicture}[font=\normalsize,node distance=7mm and 12mm,b/.style={draw=reads,thick,fill=reads!10,rounded corners=1.5pt,align=center,minimum height=12mm,minimum width=24mm},p/.style={align=center},>={Stealth[length=1.8mm]}]
+\begin{tikzpicture}[font=\normalsize,node distance=7mm and 12mm,b/.style={draw=reads,thick,fill=reads!10!sheet,rounded corners=1.5pt,align=center,minimum height=12mm,minimum width=24mm},p/.style={align=center},>={Stealth[length=1.8mm]}]
 \node[p] (note) {messy\\note}; \node[b,right=of note] (read) {\textbf{Read}\\model}; \node[b,right=of read] (rule) {\textbf{Rule}\\code}; \node[p,right=of rule] (out) {next\\state};
-\node[b,below=of read] (rew) {\textbf{Rewrite}\\program}; \node[p,left=of rew] (rt) {rule\\text}; \node[b,draw=walks,fill=walks!12,dashed,below=of rule] (chk) {\textbf{Recheck}\\person};
+\node[b,below=of read] (rew) {\textbf{Rewrite}\\program}; \node[p,left=of rew] (rt) {rule\\text}; \node[b,draw=walks,fill=walks!12!sheet,dashed,below=of rule] (chk) {\textbf{Recheck}\\person};
 \draw[->] (note)--(read); \draw[->] (read)--node[above,font=\small]{facts}(rule); \draw[->] (rule)--(out); \draw[->] (rt)--(rew); \draw[->] (rew)--(rule); \draw[->,dashed] (rule)--node[right,font=\small]{fragile}(chk);
 \end{tikzpicture}
 \end{sheet}

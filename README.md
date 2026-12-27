@@ -1,80 +1,59 @@
 <p align="center">
-  <a href="paper/read-rewrite-rule.pdf"><img src="assets/title.svg" width="100%" alt="Read, Rewrite, Rule: Dividing Business Logic between Models and Code. Shubham Prakash, Independent Researcher, Bengaluru, India."></a>
+  <a href="paper/read-rewrite-rule.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-dark.svg"><img src="assets/title-light.svg" width="100%" alt="Read, Rewrite, Rule: Dividing Business Logic between Models and Code. Shubham Prakash, Independent Researcher, Bengaluru, India."></picture></a>
 </p>
 
 <p align="center">
-  <a href="paper/read-rewrite-rule.pdf"><b>Paper (PDF)</b></a> &nbsp;·&nbsp;
-  <a href="#results">Results</a> &nbsp;·&nbsp;
-  <a href="#the-15-runs">Runs</a> &nbsp;·&nbsp;
-  <a href="#reproduce-the-numbers">Reproduce</a> &nbsp;·&nbsp;
-  <a href="rule-ladder/">Test kit</a> &nbsp;·&nbsp;
-  <a href="rule-ladder/LAB_BOOK.md">Lab book</a> &nbsp;·&nbsp;
-  <a href="#citation">Cite</a>
+  <a href="paper/read-rewrite-rule.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-paper-dark.svg"><img src="assets/btn-paper-light.svg" height="36" alt="Read the paper"></picture></a>
+  <a href="#results"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-results-dark.svg"><img src="assets/btn-results-light.svg" height="36" alt="Results"></picture></a>
+  <a href="#runs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-runs-dark.svg"><img src="assets/btn-runs-light.svg" height="36" alt="Runs"></picture></a>
+  <a href="#reproduce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-reproduce-dark.svg"><img src="assets/btn-reproduce-light.svg" height="36" alt="Reproduce"></picture></a>
+  <a href="rule-ladder/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-kit-dark.svg"><img src="assets/btn-kit-light.svg" height="36" alt="Test kit"></picture></a>
+  <a href="#citation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cite-dark.svg"><img src="assets/btn-cite-light.svg" height="36" alt="Cite"></picture></a>
 </p>
 
 <p align="center">
-  <img src="assets/abstract.svg" width="100%" alt="The paper's abstract and keywords. The same text follows below.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/abstract-dark.svg"><img src="assets/abstract-light.svg" width="100%" alt="The paper's abstract and keywords. The same text follows below."></picture>
 </p>
 
 <details>
-<summary>Abstract as text</summary>
+<summary><b>Abstract as text</b></summary>
 <br>
 
 Business software is full of chained rules. Each event moves a record to a new state, and one wrong move spoils the rest. Some of the facts these rules need are hidden in free-text notes, so it is tempting to let a language model decide. We ask who should do what: read, decide, or both. We generated 82 rule programs and wrote one by hand, from 9 rules and 3 steps to about 240 rules and 30 steps, and scored whole records, not single answers, over 15 runs. With facts in clean fields, code needs no model. With messy notes, a hosted decision model that only reads the facts, while code decides, gets 88% of records right. The same model deciding by itself gets 76%, and word lists with code 28%. An ordinary language model reads about as well. What breaks a deciding model is not a long chain but an exception inside an exception (58% of records). A small program that rewrites such rules as plain and/or conditions brings this to 89%, and an open 8B model from 40% to 97%. On the hardest rules a right record costs ten times less when the model only reads. Limits remain: the best design reaches 70% on the hardest rules and 40% on our hand-written program. We turn the findings into a design, Read, Rewrite, Rule, and take a first look at its missing step, choosing the records that a person must see: sending 30% of the messy records to a person would leave 98% of the rest right. We report our failed guesses and will release the kit, the notes and the raw answers.
 
 </details>
 
-## The question
-
-Business software is full of chained rules, and some of the facts they need are hidden in notes that somebody typed in a hurry. A language model can read such a note. Should it also make the decision? We compared three ways to divide the work, on the same records:
-
-<p align="center">
-  <img src="assets/fig-ways.svg" width="100%" alt="Three pipelines and their scores on messy notes. Word lists read and code decides: 34 of 120 records right. The model reads and decides: 91 of 120. The model reads and code decides: 106 of 120.">
-</p>
-
-A record counts as right only if it ends in the right state with all its marks (notes that earlier moves left on it) right. One wrong move can spoil the rest.
-
 ## Results
 
-### 1. Let a model read, and let code decide
+**Let a model read, and let code decide.** We gave the same records, with messy notes, to three designs:
 
 <p align="center">
-  <img src="assets/fig-levels.svg" width="100%" alt="Bar chart of whole records right on eight levels. Model reads and code decides: 100, 98, 100, 99, 98, 88, 70 and 61 percent. Model decides: 94, 94, 99, 85, 58, 76 and 28 percent. Word lists with code: 69, 48, 73, 55, 66, 28, 22 and 18 percent.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-ways-dark.svg"><img src="assets/fig-ways-light.svg" width="100%" alt="Three pipelines and their scores on messy notes. Word lists read and code decides: 34 of 120 records right. The model reads and decides: 91 of 120. The model reads and code decides: 106 of 120."></picture>
 </p>
 
-<p align="center"><sub><b>Whole records right with the hosted decision model.</b> The five groups on the left use clear notes, the three on the right messy notes. "Largest" was not run with the model deciding.</sub></p>
-
-When the model only reads, it never sees the rules, so harder rules cannot confuse it. It is also cheaper: on the hardest rules, 1,000 right records cost $0.26, against $2.61 when the model decides. If the facts already sit in clean fields, code needs no model at all.
-
-### 2. Exceptions inside exceptions break a model that decides
-
-Twice as many steps did no visible harm (113 of 120 records either way). Exceptions three levels deep took the score from 113 to 70. A small program, [`rewrite.py`](rule-ladder/fix/rewrite.py), repairs most of this by turning each chain of exceptions into plain and/or conditions with the same meaning:
-
-```math
-\neg\bigl(E_1\wedge\neg(E_2\wedge\neg E_3)\bigr)\;\equiv\;\neg E_1\vee(E_2\wedge\neg E_3)
-```
-
-| Before | After |
-|:--|:--|
-| *If* the shipper has been under contract for more than 6 months and the file has the mark 'late notice', *move to EVIDENCE*. **Exception:** not if the temperature logger was restarted. **That exception itself does not count** if the file does not have the mark 'repeat claimant'. **And that last point is ignored** if this event is a 'report'. | *If* the shipper has been under contract for more than 6 months and the file has the mark 'late notice', **and at least one of (a) and (b) is true**, *move to EVIDENCE*. **(a)** The temperature logger was not restarted. **(b)** The file does not have the mark 'repeat claimant' and this event is not a 'report'. |
+The gap grows as the rules get harder, and a model that only reads is also cheaper: on the hardest rules, a right record costs ten times less.
 
 <p align="center">
-  <img src="assets/fig-rewrite.svg" width="100%" alt="Records right of 120 when the model decides, before and after the rewrite. Nested exceptions: 70 to 107. Hardest rules with facts given: 52 to 105. Hardest rules with messy notes: 33 to 58.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-levels-dark.svg"><img src="assets/fig-levels-light.svg" width="100%" alt="Bar chart of whole records right on eight levels. Model reads and code decides: 100, 98, 100, 99, 98, 88, 70 and 61 percent. Model decides: 94, 94, 99, 85, 58, 76 and 28 percent. Word lists with code: 69, 48, 73, 55, 66, 28, 22 and 18 percent."></picture>
 </p>
 
-<p align="center"><sub><b>The hosted model decides, before and after the rewrite.</b> The open 8B model goes from 24 to 58 of 60 records with nested exceptions.</sub></p>
+<p align="center"><sub>Whole records right with the hosted model. The five groups on the left use clear notes, the three on the right messy notes. "Largest" was not run with the model deciding.</sub></p>
 
-### 3. It is not safe to run alone
-
-On the one program we wrote by hand, with 12 steps and six facts to find in every note, every design broke: 9 of 20 records or fewer. Some records need a person. A cheap way to choose them is to flip each doubtful fact, run the rules again, and send the record on only if its end changes. We call such records *fragile*.
+**Exceptions inside exceptions break a model that decides.** Long chains alone did no visible harm. A small program, [`rewrite.py`](rule-ladder/fix/rewrite.py), turns such rules into plain and/or conditions and repairs most of the loss:
 
 <p align="center">
-  <img src="assets/fig-fragile.svg" width="100%" alt="Share of records right among the rest, against the share sent to a person. For messy notes, sending the 30 percent that are fragile leaves 98 percent of the rest right. Sending every record with a doubtful fact needs far more checks.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-rewrite-dark.svg"><img src="assets/fig-rewrite-light.svg" width="100%" alt="Records right of 120 when the model decides, before and after the rewrite. Nested exceptions: 70 to 107. Hardest rules with facts given: 52 to 105. Hardest rules with messy notes: 33 to 58."></picture>
 </p>
 
-<p align="center"><sub><b>Which records should a person see?</b> We thought of this after seeing the data, so it still needs a fresh test.</sub></p>
+**It is not safe to run alone.** On the one program we wrote by hand, every design got 9 of 20 records or fewer. So the design we propose keeps a person in it:
 
-### Main scores
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-design-dark.svg"><img src="assets/fig-design-light.svg" width="100%" alt="A model reads the messy note into facts. A program rewrites the rule text. Code applies the rules to the facts and gives the next state. Fragile records go to a person for a recheck."></picture>
+</p>
+
+<details>
+<summary><b>All main scores</b></summary>
+<br>
 
 | Records | Who does what | Right | Share | 95% interval |
 |:--|:--|--:|--:|:-:|
@@ -91,11 +70,37 @@ On the one program we wrote by hand, with 12 steps and six facts to find in ever
 | | Hosted model decides | 33 of 120 | 28% | 20 to 36% |
 | Written by hand | Hosted model reads, code decides | 8 of 20 | 40% | 22 to 61% |
 
-## The design
+</details>
+
+<details>
+<summary><b>How the rewrite works</b></summary>
+<br>
+
+```math
+\neg\bigl(E_1\wedge\neg(E_2\wedge\neg E_3)\bigr)\;\equiv\;\neg E_1\vee(E_2\wedge\neg E_3)
+```
+
+| Before | After |
+|:--|:--|
+| *If* the shipper has been under contract for more than 6 months and the file has the mark 'late notice', *move to EVIDENCE*. **Exception:** not if the temperature logger was restarted. **That exception itself does not count** if the file does not have the mark 'repeat claimant'. **And that last point is ignored** if this event is a 'report'. | *If* the shipper has been under contract for more than 6 months and the file has the mark 'late notice', **and at least one of (a) and (b) is true**, *move to EVIDENCE*. **(a)** The temperature logger was not restarted. **(b)** The file does not have the mark 'repeat claimant' and this event is not a 'report'. |
+
+</details>
+
+<details>
+<summary><b>Which records should a person see?</b></summary>
+<br>
+
+Flip each doubtful fact, run the rules again, and send the record to a person only if its end changes. We call such records *fragile*. We thought of this after seeing the data, so it still needs a fresh test.
 
 <p align="center">
-  <img src="assets/fig-design.svg" width="100%" alt="A model reads the messy note into facts. A program rewrites the rule text. Code applies the rules to the facts and gives the next state. Fragile records go to a person for a recheck.">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/fig-fragile-dark.svg"><img src="assets/fig-fragile-light.svg" width="100%" alt="Share of records right among the rest, against the share sent to a person. For messy notes, sending the 30 percent that are fragile leaves 98 percent of the rest right. Sending every record with a doubtful fact needs far more checks."></picture>
 </p>
+
+</details>
+
+<details>
+<summary><b>Which design for which case?</b></summary>
+<br>
 
 | Your case | Use |
 |:--|:--|
@@ -105,9 +110,17 @@ On the one program we wrote by hand, with 12 steps and six facts to find in ever
 | Long chains of simple rules | A strong model can decide, but reading is cheaper |
 | Many facts per record, messy notes | A model reads, code decides, *and a person checks* |
 
-## The 15 runs
+</details>
 
-Each answer raised the next question. Before almost every run we wrote down what would count as success. "Reads" means that the model reads and code decides.
+## Runs
+
+15 runs on 26 and 27 December 2026, each prompted by the answer before it. The hosted runs took 30,642 calls and cost about $1.32. The [lab book](rule-ladder/LAB_BOOK.md) has every run with its verdict, and [`RULES_H.md`](rule-ladder/RULES_H.md) the pass marks we set.
+
+<details>
+<summary><b>All 15 runs</b></summary>
+<br>
+
+"Reads" means that the model reads and code decides.
 
 | Run | Model | Question | Result |
 |--:|:--|:--|:--|
@@ -126,10 +139,10 @@ Each answer raised the next question. Before almost every run we wrote down what
 | 14 | Ordinary LLM | Must the reader be a decision model? | No: 100 of 120 messy, against 106 |
 | 15 | No large model | Is a small text classifier enough? | Not with this little training text: 31 of 120 messy |
 
-The hosted runs took 30,642 calls and cost about $1.32 at list price. All runs took place on 26 and 27 December 2026. The [lab book](rule-ladder/LAB_BOOK.md) has every run with its cost and verdict, and [`RULES_H.md`](rule-ladder/RULES_H.md) has the pass marks.
+</details>
 
 <details>
-<summary>Models and settings</summary>
+<summary><b>Models and settings</b></summary>
 <br>
 
 | In this README | Name in the call | Where and how |
@@ -143,7 +156,7 @@ The hosted runs took 30,642 calls and cost about $1.32 at list price. All runs t
 </details>
 
 <details>
-<summary>What we guessed wrong</summary>
+<summary><b>What we guessed wrong</b></summary>
 <br>
 
 We wrote guesses down before the runs so that they could fail.
@@ -163,29 +176,22 @@ We wrote guesses down before the runs so that they could fail.
 
 </details>
 
-## Reproduce the numbers
+## Reproduce
 
-You need Python 3.10 or newer and nothing else. These commands score the saved answers and call no model:
+You need Python 3.10 or newer and nothing else. This scores the saved answers and calls no model:
 
 ```bash
 git clone https://github.com/shubhamcodess/read-rewrite-rule.git
 cd read-rewrite-rule/rule-ladder
-
-python3 run.py --score      # scores by level and design
-python3 last/report.py      # second model, ordinary model as reader, hand-written program
-python3 fragile.py          # which records a person should see
+python3 run.py --score
+python3 last/report.py
 ```
 
-To test a decision model of your own through [Ollama](https://ollama.com) 0.35 or newer, start with a few records:
+To test a model of your own, see the [kit's README](rule-ladder/README.md).
 
-```bash
-python3 run.py --model tev1:4b --arm facts --cells text-messy --limit 5   # the model reads, code decides
-python3 run.py --model tev1:4b --arm next  --cells text-messy --limit 5   # the model decides
-```
-
-The [kit's README](rule-ladder/README.md) covers the full run and the hosted models.
-
-## What is in this repository
+<details>
+<summary><b>What is in this repository</b></summary>
+<br>
 
 ```text
 paper/
@@ -203,18 +209,11 @@ groundwork/                how we looked at real projects before the study
 assets/                    the images on this page and how they are built
 ```
 
-<p align="center">
-  <a href="paper/read-rewrite-rule.pdf"><img src="assets/pages.png" width="100%" alt="Pages 1, 4, 5 and 6 of the paper."></a>
-</p>
+</details>
 
 ## Limits
 
-- **Invented rules.** The rules are random by design, and real rules have more structure. The one program written to make business sense was much harder for the model.
-- **Notes written by a language model.** No person has checked them yet, and the messy test notes reuse at most 80 different sentences about facts.
-- **Mostly one model.** The hosted model did most runs. It can change, and its size is not published. The open 8B model confirms the main findings on fewer records, but on messy notes it showed no gain from only reading.
-- **Few programs.** Each level has six, and records from one program are not independent.
-
-Rules like these can decide about people's claims, money or work. Nothing here shows that such decisions are safe without a person. Section 9 of the paper has the full list of threats to validity.
+The rules are invented, a language model wrote the notes, and no person has checked them yet. One hosted model did most of the runs; an open 8B model confirms the main findings on fewer records, but showed no gain from only reading on messy notes. Nothing here shows that decisions about people's claims, money or work are safe without a person. Section 9 of the paper has the full list.
 
 ## Citation
 
@@ -227,6 +226,4 @@ Rules like these can decide about people's claims, money or work. Nothing here s
 }
 ```
 
-## Licence
-
-[MIT](LICENSE). All rules, records and notes are invented and hold no company or personal data. This is independent research with no outside funding. The paper states how generative AI was used.
+[MIT licence](LICENSE). Independent research with no outside funding. The paper states how generative AI was used.
