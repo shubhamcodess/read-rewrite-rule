@@ -1,0 +1,84 @@
+% README figures, one per page. The text, colours and data are the paper's own (../paper/latex).
+\documentclass[10pt,multi=sheet,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}\usepackage[libertine]{newtxmath}\usepackage{microtype}\usepackage{ragged2e}
+\input{../paper/latex/style}
+\newlength{\sheetw}\setlength{\sheetw}{18.4cm}
+\newenvironment{sheet}{\begin{minipage}{\sheetw}\centering\vspace*{4mm}}{\par\vspace*{4mm}\end{minipage}}
+\newcommand{\sect}[1]{{\large\bfseries\MakeUppercase{#1}}}
+\pgfplotsset{paper/.style={/pgf/number format/assume math mode=true,axis line style={gray!60},tick style={gray!60},tick label style={font=\small},label style={font=\small},legend style={draw=none,fill=none,font=\small,at={(.5,1.03)},anchor=south,column sep=6pt}}}
+\begin{document}
+
+% title
+\begin{sheet}
+\vspace*{5mm}{\fontsize{22.5}{29}\selectfont\bfseries Read, Rewrite, Rule:\par Dividing Business Logic between Models and Code\par}
+\vspace{5mm}{\Large Shubham Prakash\par}\vspace{1mm}{\large Independent Researcher\par Bengaluru, India\par}\vspace*{3mm}
+\end{sheet}
+
+% abstract
+\begin{sheet}
+\begin{minipage}{16cm}\justifying\setlength{\parindent}{0pt}
+\sect{Abstract}\par\vspace{1.5mm}
+\input{abstract-body}\par\vspace{3.5mm}
+\sect{Keywords}\par\vspace{1.5mm}
+business rules, language models, decision models, state machines, empirical study
+\end{minipage}
+\end{sheet}
+
+% ways
+\begin{sheet}
+\begin{tikzpicture}[font=\normalsize,node distance=3.2mm and 9mm,box/.style={draw=#1,thick,rounded corners=1.5pt,minimum height=7.5mm,inner xsep=8pt},>={Stealth[length=1.8mm]},s/.style={anchor=west,font=\normalsize\bfseries}]
+\node[box=words] (n1) {note}; \node[box=words,fill=words!12,right=of n1] (w) {word lists}; \node[box=words,fill=words!12,right=of w] (c1) {code decides};
+\node[box=walks,below=of n1] (n2) {note}; \node[box=walks,fill=walks!15,right=of n2] (m2) {model reads and decides};
+\node[box=reads,below=of n2] (n3) {note}; \node[box=reads,fill=reads!12,right=of n3] (m3) {model reads}; \node[box=reads,fill=reads!12,right=of m3] (c3) {code decides};
+\foreach \a/\b in {n1/w,w/c1,n2/m2,n3/m3,m3/c3} \draw[->] (\a)--(\b);
+\node[s,text=words] at (9.1,0|-n1) {34 of 120}; \node[s,text=walks!85!black] at (9.1,0|-n2) {91 of 120}; \node[s,text=reads] at (9.1,0|-n3) {106 of 120};
+\node[anchor=west,font=\small,text=black!65] at (9.1,.85) {Messy records right};
+\end{tikzpicture}
+\end{sheet}
+
+% levels
+\begin{sheet}
+\begin{tikzpicture}
+\begin{axis}[paper,width=18.2cm,height=6.2cm,ymin=0,ymax=112,xmin=-.5,xmax=7.5,xtick={0,...,7},xticklabels={Middle,12 steps,Memory,16 rules,Nested exceptions,Messy notes,Hardest,Largest},ylabel={Records right (\%)},ytick={0,25,50,75,100},ymajorgrids,grid style={gray!18},legend columns=3,ybar,bar width=11pt,enlarge x limits=false,every node near coord/.append style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=0}]
+\addplot[fill=reads,draw=reads,nodes near coords,every node near coord/.append style={text=reads}] table[x=x,y=reads]{../paper/latex/data/levels.dat};
+\addplot[fill=walks!75,draw=walks,postaction={pattern=north east lines,pattern color=white},nodes near coords,every node near coord/.append style={text=walks!80!black}] table[x=x,y=walks]{../paper/latex/data/levels.dat};
+\addplot[fill=words!35,draw=words,nodes near coords,every node near coord/.append style={text=words}] table[x=x,y=words]{../paper/latex/data/levels.dat};
+\legend{Model reads{,} code decides,Model decides,Word lists{,} code decides}
+\end{axis}
+\end{tikzpicture}
+\end{sheet}
+
+% rewrite
+\begin{sheet}
+\begin{tikzpicture}
+\begin{axis}[paper,width=13cm,height=5.4cm,xbar,xmin=0,xmax=122,xtick={0,30,60,90,120},enlarge x limits={upper,value=.09},ytick={0,1,2},yticklabels={{Hardest,\\messy notes},{Hardest,\\facts given},{Nested\\exceptions}},yticklabel style={align=right},ymin=-.6,ymax=2.6,xlabel={Records right, of 120},xmajorgrids,grid style={gray!18},bar width=9pt,legend columns=2,legend image code/.code={\draw[#1] (0,-.8mm) rectangle (3.2mm,.8mm);},nodes near coords,every node near coord/.append style={font=\small},reverse legend]
+\addplot[fill=walks,draw=walks] coordinates {(58,0)(105,1)(107,2)};
+\addplot[fill=walks!25,draw=walks,postaction={pattern=north east lines,pattern color=walks!60}] coordinates {(33,0)(52,1)(70,2)};
+\legend{Rewritten,Old wording}
+\end{axis}
+\end{tikzpicture}
+\end{sheet}
+
+% fragile
+\begin{sheet}
+\begin{tikzpicture}
+\begin{axis}[paper,width=13cm,height=6.6cm,xmin=0,xmax=100,ymin=65,ymax=101,xlabel={Records sent to a person (\%)},ylabel={Right among the rest (\%)},grid=major,grid style={gray!18},legend columns=2]
+\addplot[reads,thick,mark=*] coordinates {(0,88.3)(14.2,93.2)(20.8,94.7)(30,97.6)(50,98.3)};
+\addplot[words,thick,dashed,mark=o,mark options=solid] coordinates {(0,88.3)(52.5,94.7)(69.2,97.3)(84.2,94.7)};
+\addplot[reads,thick,mark=square*] coordinates {(0,70)(23.3,81.5)(39.2,91.8)(45.8,92.3)(67.5,92.3)};
+\addplot[words,thick,dashed,mark=square,mark options=solid] coordinates {(0,70)(73.3,84.4)(82.5,90.5)};
+\legend{Messy{,} fragile,Messy{,} any doubt,Hardest{,} fragile,Hardest{,} any doubt}
+\end{axis}
+\end{tikzpicture}
+\end{sheet}
+
+% design
+\begin{sheet}
+\begin{tikzpicture}[font=\normalsize,node distance=7mm and 12mm,b/.style={draw=reads,thick,fill=reads!10,rounded corners=1.5pt,align=center,minimum height=12mm,minimum width=24mm},p/.style={align=center},>={Stealth[length=1.8mm]}]
+\node[p] (note) {messy\\note}; \node[b,right=of note] (read) {\textbf{Read}\\model}; \node[b,right=of read] (rule) {\textbf{Rule}\\code}; \node[p,right=of rule] (out) {next\\state};
+\node[b,below=of read] (rew) {\textbf{Rewrite}\\program}; \node[p,left=of rew] (rt) {rule\\text}; \node[b,draw=walks,fill=walks!12,dashed,below=of rule] (chk) {\textbf{Recheck}\\person};
+\draw[->] (note)--(read); \draw[->] (read)--node[above,font=\small]{facts}(rule); \draw[->] (rule)--(out); \draw[->] (rt)--(rew); \draw[->] (rew)--(rule); \draw[->,dashed] (rule)--node[right,font=\small]{fragile}(chk);
+\end{tikzpicture}
+\end{sheet}
+\end{document}
