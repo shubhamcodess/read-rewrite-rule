@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <a href="paper/read-rewrite-rule.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-paper-dark.svg"><img src="assets/btn-paper-light.svg" height="36" alt="Read the paper"></picture></a>
-  <a href="#results"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-results-dark.svg"><img src="assets/btn-results-light.svg" height="36" alt="Results"></picture></a>
-  <a href="#runs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-runs-dark.svg"><img src="assets/btn-runs-light.svg" height="36" alt="Runs"></picture></a>
-  <a href="#reproduce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-reproduce-dark.svg"><img src="assets/btn-reproduce-light.svg" height="36" alt="Reproduce"></picture></a>
-  <a href="rule-ladder/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-kit-dark.svg"><img src="assets/btn-kit-light.svg" height="36" alt="Test kit"></picture></a>
-  <a href="#citation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cite-dark.svg"><img src="assets/btn-cite-light.svg" height="36" alt="Cite"></picture></a>
+  <a href="paper/read-rewrite-rule.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-paper-dark.svg"><img src="assets/btn-paper-light.svg" height="30" alt="Read the paper"></picture></a>
+  <a href="#results"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-results-dark.svg"><img src="assets/btn-results-light.svg" height="30" alt="Results"></picture></a>
+  <a href="#runs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-runs-dark.svg"><img src="assets/btn-runs-light.svg" height="30" alt="Runs"></picture></a>
+  <a href="#reproduce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-reproduce-dark.svg"><img src="assets/btn-reproduce-light.svg" height="30" alt="Reproduce"></picture></a>
+  <a href="rule-ladder/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-kit-dark.svg"><img src="assets/btn-kit-light.svg" height="30" alt="Test kit"></picture></a>
+  <a href="#citation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-cite-dark.svg"><img src="assets/btn-cite-light.svg" height="30" alt="Cite"></picture></a>
 </p>
 
 <p align="center">
