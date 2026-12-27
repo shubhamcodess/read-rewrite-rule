@@ -1,0 +1,677 @@
+{
+ "id": "gensets-size-small-1",
+ "pack": "gensets",
+ "cell": "size-small",
+ "states": [
+  "RETURNED",
+  "DAMAGE CHECK",
+  "PARKED"
+ ],
+ "hold": "PARKED",
+ "money": "cost",
+ "facts": [
+  "moved_site",
+  "outage_harm",
+  "part_swapped",
+  "tank_dirty"
+ ],
+ "steps": 3,
+ "rules": {
+  "RETURNED": [
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "phone call"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": ">",
+      "v": 16000
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": false
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 40
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "workshop note"
+     },
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 80
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": "<=",
+      "v": 900
+     },
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "meter reading"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": "<=",
+      "v": 2
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": ">",
+      "v": 900
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": ">",
+      "v": 4
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "part_swapped"
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "DAMAGE CHECK": [
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "phone call"
+     },
+     {
+      "t": "enum",
+      "f": "customer",
+      "v": "hospital"
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": "<=",
+      "v": 5000
+     },
+     {
+      "t": "mark",
+      "m": "key customer",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": ">",
+      "v": 7
+     },
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "meter reading"
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "key customer"
+     ],
+     "clear": [
+      "shared cost"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "moved_site"
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": ">",
+      "v": 900
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "key customer"
+     ],
+     "clear": [
+      "shared cost"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": "<=",
+      "v": 11
+     },
+     {
+      "t": "kind",
+      "v": "return slip"
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 80
+     },
+     {
+      "t": "fact",
+      "f": "outage_harm"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "outage_harm"
+     },
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "PARKED": [
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": ">",
+      "v": 80
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": "<=",
+      "v": 900
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 30
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": true
+     },
+     {
+      "t": "fact",
+      "f": "part_swapped"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": false
+     },
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "outage_harm"
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": ">",
+      "v": 2
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": "<=",
+      "v": 30
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": false
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": "<=",
+      "v": 16000
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "meter reading"
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 10
+     },
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 40
+     },
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": ">",
+      "v": 11
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   }
+  ]
+ },
+ "moves": {
+  "RETURNED": [
+   {
+    "to": "PARKED",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   },
+   {
+    "to": "RETURNED",
+    "set": [
+     "meter doubt"
+    ],
+    "clear": []
+   }
+  ],
+  "DAMAGE CHECK": [
+   {
+    "to": "PARKED",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   },
+   {
+    "to": "RETURNED",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [
+     "key customer"
+    ],
+    "clear": [
+     "shared cost"
+    ]
+   },
+   {
+    "to": "PARKED",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "PARKED": [
+   {
+    "to": "RETURNED",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [],
+    "clear": [
+     "meter doubt"
+    ]
+   },
+   {
+    "to": "PARKED",
+    "set": [],
+    "clear": [
+     "meter doubt"
+    ]
+   }
+  ]
+ },
+ "rebuild_rounds": 7,
+ "left_weak": 0,
+ "trimmed": 0
+}

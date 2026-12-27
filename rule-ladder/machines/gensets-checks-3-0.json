@@ -1,0 +1,409 @@
+{
+ "id": "gensets-checks-3-0",
+ "pack": "gensets",
+ "cell": "checks-3",
+ "states": [
+  "RETURNED",
+  "FUEL CHECK",
+  "DAMAGE CHECK",
+  "METER REVIEW",
+  "PARKED"
+ ],
+ "hold": "PARKED",
+ "money": "cost",
+ "facts": [
+  "customer_accepts",
+  "moved_site",
+  "part_swapped",
+  "tank_dirty"
+ ],
+ "steps": 6,
+ "rules": {
+  "RETURNED": [
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": false
+     },
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "none"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": "<=",
+      "v": 1500
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": "<=",
+      "v": 7
+     },
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": [
+      "disputed"
+     ]
+    }
+   }
+  ],
+  "FUEL CHECK": [
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "workshop note"
+     },
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 10
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "moved_site"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "DAMAGE CHECK": [
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "part_swapped"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": "<=",
+      "v": 150
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": ">",
+      "v": 80
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "METER REVIEW": [
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 40
+     },
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "customer",
+      "v": "builder"
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     },
+     {
+      "t": "fact",
+      "f": "customer_accepts"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "PARKED": [
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "none"
+     },
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "customer_accepts"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "key customer"
+     ],
+     "clear": []
+    }
+   }
+  ]
+ },
+ "moves": {
+  "RETURNED": [
+   {
+    "to": "PARKED",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   },
+   {
+    "to": "METER REVIEW",
+    "set": [
+     "meter doubt"
+    ],
+    "clear": [
+     "disputed"
+    ]
+   }
+  ],
+  "FUEL CHECK": [
+   {
+    "to": "PARKED",
+    "set": [
+     "disputed"
+    ],
+    "clear": []
+   },
+   {
+    "to": "METER REVIEW",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [
+     "disputed"
+    ],
+    "clear": []
+   }
+  ],
+  "DAMAGE CHECK": [
+   {
+    "to": "RETURNED",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "PARKED",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "METER REVIEW": [
+   {
+    "to": "PARKED",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "PARKED": [
+   {
+    "to": "FUEL CHECK",
+    "set": [
+     "key customer"
+    ],
+    "clear": []
+   },
+   {
+    "to": "METER REVIEW",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   }
+  ]
+ },
+ "rebuild_rounds": 20,
+ "left_weak": 0,
+ "trimmed": 0
+}

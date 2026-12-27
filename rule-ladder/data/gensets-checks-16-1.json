@@ -1,0 +1,5771 @@
+{
+"test": [
+{
+"id": "gensets-checks-16-1#0",
+"fields": {
+"job_value": 21898,
+"units": 9,
+"site_km": 56,
+"customer": "festival",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1893,
+"run_hours": 95,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. A controller software update during the hire wiped the hour meter, which restarted from zero. During the hire the unit was transported to a location other than the contracted one. The site team did not remove or fit any parts on the set.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1452,
+"run_hours": 101,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. The remote monitoring data matches the hour meter exactly, so it was not tampered with. The site foreman admitted that his team had substituted the water pump with a used one. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4289,
+"run_hours": 155,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. We confirmed that the running time display was wound back before the machine was returned. Yard was busy, sorry for the short note. The site foreman admitted that his team had substituted the water pump with a used one. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\".",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3500,
+"run_hours": 30,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The hour meter ran continuously and was never set back. Their manager stated that they will not be paying for repairs to the canopy. Job card attached. Our original control panel was taken out at the site and another one was installed. The customer used the set at an unapproved address after taking it away from the agreed site.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4967,
+"run_hours": 10,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The remote monitoring data matches the hour meter exactly, so it was not tampered with. The customer does not dispute the damage charge and has consented to payment. Called back, no answer first time.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3500,
+"run_hours": 20,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Our original control panel was taken out at the site and another one was installed. Photos are on the shared drive. The seal on the hour meter was unbroken, and the reading is genuine. The hirer returned the damage form unsigned with a letter refusing any charge.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 8,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 11,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-16-1#1",
+"fields": {
+"job_value": 19373,
+"units": 2,
+"site_km": 322,
+"customer": "hospital",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 2249,
+"run_hours": 181,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Tracking data shows no movement away from the agreed site at any time. Job card attached. Our original control panel was taken out at the site and another one was installed. No agreement was reached; the customer firmly rejects the claim for damage.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2175,
+"run_hours": 87,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We confirmed that the running time display was wound back before the machine was returned. We asked the customer to pay for the damage and they said no. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 317,
+"run_hours": 10,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. Tracking data shows no movement away from the agreed site at any time. There is no evidence that the hour counter was altered while on hire. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2000,
+"run_hours": 161,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The seal on the hour meter was unbroken, and the reading is genuine. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 459,
+"run_hours": 59,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. Job card attached. We confirmed that the running time display was wound back before the machine was returned.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3362,
+"run_hours": 64,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We checked whether the generator had been relocated, and it had not been. We checked for exchanged components and found none. Their manager stated that they will not be paying for repairs to the canopy. A controller software update during the hire wiped the hour meter, which restarted from zero. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 0,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 0,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 0,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": [
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#2",
+"fields": {
+"job_value": 19626,
+"units": 12,
+"site_km": 147,
+"customer": "festival",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 940,
+"run_hours": 85,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "A controller software update during the hire wiped the hour meter, which restarted from zero. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". A worker on site fitted a different circuit breaker in place of the one we supplied. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2911,
+"run_hours": 48,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. A controller software update during the hire wiped the hour meter, which restarted from zero. We checked for exchanged components and found none. The set remained chained in its original position until our driver collected it.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4256,
+"run_hours": 98,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "During the hire the unit was transported to a location other than the contracted one. Contact person is on leave until Monday. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5588,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". A controller software update during the hire wiped the hour meter, which restarted from zero.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5432,
+"run_hours": 187,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "During the hire a new hour counter was installed, so the old reading no longer continues. The hirer returned the damage form unsigned with a letter refusing any charge. Photos are on the shared drive. The set remained chained in its original position until our driver collected it. Every seal on the panel and engine cover was intact and all original parts were in place.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2000,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Job card attached. There is no evidence that the hour counter was altered while on hire. We checked whether the generator had been relocated, and it had not been. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 13,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 13,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 15,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 13,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 13,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 15,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#3",
+"fields": {
+"job_value": 5155,
+"units": 2,
+"site_km": 183,
+"customer": "festival",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3500,
+"run_hours": 0,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "We confirmed that the running time display was wound back before the machine was returned. Inspection shows that no component was substituted during the hire. Keys are on the board. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3366,
+"run_hours": 83,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The hirer returned the damage form unsigned with a letter refusing any charge. Job card attached. The hour meter ran continuously and was never set back.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 1986,
+"run_hours": 108,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. The remote monitoring data matches the hour meter exactly, so it was not tampered with. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". We checked for exchanged components and found none.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 501,
+"run_hours": 181,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The hour meter ran continuously and was never set back. Job card attached. No agreement was reached; the customer firmly rejects the claim for damage.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 139,
+"run_hours": 119,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Our original control panel was taken out at the site and another one was installed. The seal on the hour meter was unbroken, and the reading is genuine. The generator was found at a farm across the county, not at the agreed building site. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2000,
+"run_hours": 18,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Job card attached. A worker on site fitted a different circuit breaker in place of the one we supplied. We asked the customer to pay for the damage and they said no. The seal on the hour meter was unbroken, and the reading is genuine. The set remained chained in its original position until our driver collected it.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-16-1#4",
+"fields": {
+"job_value": 12614,
+"units": 15,
+"site_km": 236,
+"customer": "film crew",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1015,
+"run_hours": 129,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Job card attached. The set remained chained in its original position until our driver collected it. The customer admitted that the hour counter had been cleared while they had the set. A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1995,
+"run_hours": 125,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3245,
+"run_hours": 169,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Yard was busy, sorry for the short note. The customer admitted that the hour counter had been cleared while they had the set. The generator was found at a farm across the county, not at the agreed building site.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 466,
+"run_hours": 11,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "During the hire a new hour counter was installed, so the old reading no longer continues. Paint scratched on one corner, normal wear. The customer used the set at an unapproved address after taking it away from the agreed site. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\".",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 1528,
+"run_hours": 180,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. Called back, no answer first time. A worker on site fitted a different circuit breaker in place of the one we supplied. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1614,
+"run_hours": 39,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "We checked whether the generator had been relocated, and it had not been. Their manager stated that they will not be paying for repairs to the canopy. Serial numbers show that the radiator was exchanged by site personnel during the hire. Keys are on the board. During the hire a new hour counter was installed, so the old reading no longer continues.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 10,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 8,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": [
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#5",
+"fields": {
+"job_value": 21894,
+"units": 7,
+"site_km": 27,
+"customer": "hospital",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 900,
+"run_hours": 97,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The hour meter ran continuously and was never set back. Yard was busy, sorry for the short note. We checked for exchanged components and found none.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1136,
+"run_hours": 9,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. We asked the customer to pay for the damage and they said no. We checked for exchanged components and found none. A controller software update during the hire wiped the hour meter, which restarted from zero.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3246,
+"run_hours": 190,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Called back, no answer first time. Serial numbers show that the radiator was exchanged by site personnel during the hire. The generator was found at a farm across the county, not at the agreed building site. There is no evidence that the hour counter was altered while on hire.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2001,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. We checked for exchanged components and found none. Job card attached.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5707,
+"run_hours": 56,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The customer used the set at an unapproved address after taking it away from the agreed site. Paint scratched on one corner, normal wear. There is no evidence that the hour counter was altered while on hire. No agreement was reached; the customer firmly rejects the claim for damage. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2570,
+"run_hours": 106,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "A controller software update during the hire wiped the hour meter, which restarted from zero. We checked for exchanged components and found none. Contact person is on leave until Monday. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\".",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 4,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#6",
+"fields": {
+"job_value": 22913,
+"units": 4,
+"site_km": 338,
+"customer": "festival",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 3526,
+"run_hours": 54,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Yard was busy, sorry for the short note. Every seal on the panel and engine cover was intact and all original parts were in place. There is no evidence that the hour counter was altered while on hire. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2049,
+"run_hours": 46,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "A controller software update during the hire wiped the hour meter, which restarted from zero. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Tracking data shows no movement away from the agreed site at any time. Called back, no answer first time. A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3279,
+"run_hours": 9,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The unit was used only at the address stated in the hire agreement. A worker on site fitted a different circuit breaker in place of the one we supplied. The hirer returned the damage form unsigned with a letter refusing any charge. During the hire a new hour counter was installed, so the old reading no longer continues. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1438,
+"run_hours": 114,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. The site team did not remove or fit any parts on the set. The customer used the set at an unapproved address after taking it away from the agreed site.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 151,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "During the hire a new hour counter was installed, so the old reading no longer continues. The generator was found at a farm across the county, not at the agreed building site. The hirer returned the damage form unsigned with a letter refusing any charge. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 211,
+"run_hours": 0,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Checked against the hire sheet. We checked whether the generator had been relocated, and it had not been. Our original control panel was taken out at the site and another one was installed.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 14,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"deposit kept"
+]
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#7",
+"fields": {
+"job_value": 8820,
+"units": 16,
+"site_km": 266,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1677,
+"run_hours": 138,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "During the hire the unit was transported to a location other than the contracted one. There is no evidence that the hour counter was altered while on hire. Contact person is on leave until Monday. A worker on site fitted a different circuit breaker in place of the one we supplied. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 104,
+"run_hours": 178,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Job card attached. Every seal on the panel and engine cover was intact and all original parts were in place. Their accounts department has issued a purchase order to cover the damage repairs. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. A controller software update during the hire wiped the hour meter, which restarted from zero.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4783,
+"run_hours": 74,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The seal on the hour meter was unbroken, and the reading is genuine. Keys are on the board. No agreement was reached; the customer firmly rejects the claim for damage. The site foreman admitted that his team had substituted the water pump with a used one. The generator was found at a farm across the county, not at the agreed building site.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 251,
+"run_hours": 99,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "There is no evidence that the hour counter was altered while on hire. Contact person is on leave until Monday. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2457,
+"run_hours": 96,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The site team did not remove or fit any parts on the set. Their accounts department has issued a purchase order to cover the damage repairs. Keys are on the board. During the hire the unit was transported to a location other than the contracted one. A controller software update during the hire wiped the hour meter, which restarted from zero.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3655,
+"run_hours": 119,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "During the hire the unit was transported to a location other than the contracted one. Contact person is on leave until Monday. The site team did not remove or fit any parts on the set.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-16-1#8",
+"fields": {
+"job_value": 11311,
+"units": 11,
+"site_km": 291,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 1289,
+"run_hours": 136,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "There is no evidence that the hour counter was altered while on hire. Serial numbers show that the radiator was exchanged by site personnel during the hire. The customer does not dispute the damage charge and has consented to payment. Contact person is on leave until Monday. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 178,
+"run_hours": 72,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. The hour meter ran continuously and was never set back. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 74,
+"run_hours": 17,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. The site foreman admitted that his team had substituted the water pump with a used one. There is no evidence that the hour counter was altered while on hire. Photos are on the shared drive. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5136,
+"run_hours": 105,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The seal on the hour meter was unbroken, and the reading is genuine. Paint scratched on one corner, normal wear. Inspection shows that no component was substituted during the hire.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3501,
+"run_hours": 153,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. The generator was found at a farm across the county, not at the agreed building site. The remote monitoring data matches the hour meter exactly, so it was not tampered with. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 3735,
+"run_hours": 0,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The hirer acknowledged responsibility for the broken door and will settle the repair bill. The customer admitted that the hour counter had been cleared while they had the set. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 8,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 11,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": [
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#9",
+"fields": {
+"job_value": 13620,
+"units": 13,
+"site_km": 16,
+"customer": "festival",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 1511,
+"run_hours": 119,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The site team did not remove or fit any parts on the set. Yard was busy, sorry for the short note. Tracking data shows no movement away from the agreed site at any time. The customer admitted that the hour counter had been cleared while they had the set.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5167,
+"run_hours": 4,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The customer admitted that the hour counter had been cleared while they had the set. Job card attached. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3069,
+"run_hours": 47,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "We checked for exchanged components and found none. Their accounts department has issued a purchase order to cover the damage repairs. Contact person is on leave until Monday. The customer used the set at an unapproved address after taking it away from the agreed site. There is no evidence that the hour counter was altered while on hire.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1208,
+"run_hours": 58,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We asked the customer to pay for the damage and they said no. The remote monitoring data matches the hour meter exactly, so it was not tampered with. We checked for exchanged components and found none. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 958,
+"run_hours": 17,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We confirmed that the running time display was wound back before the machine was returned. Contact person is on leave until Monday. We checked for exchanged components and found none. The hirer returned the damage form unsigned with a letter refusing any charge.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3911,
+"run_hours": 16,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The remote monitoring data matches the hour meter exactly, so it was not tampered with. The site foreman admitted that his team had substituted the water pump with a used one. Paint scratched on one corner, normal wear. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\".",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 15,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 15,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#10",
+"fields": {
+"job_value": 13305,
+"units": 9,
+"site_km": 122,
+"customer": "builder",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 4499,
+"run_hours": 72,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Serial numbers show that the radiator was exchanged by site personnel during the hire. Paint scratched on one corner, normal wear. The hour meter ran continuously and was never set back. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 761,
+"run_hours": 174,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Yard was busy, sorry for the short note. Inspection shows that no component was substituted during the hire. We checked whether the generator had been relocated, and it had not been.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2705,
+"run_hours": 111,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The seal on the hour meter was unbroken, and the reading is genuine. The customer used the set at an unapproved address after taking it away from the agreed site. Photos are on the shared drive. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3499,
+"run_hours": 183,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. Paint scratched on one corner, normal wear. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5947,
+"run_hours": 65,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We confirmed that the running time display was wound back before the machine was returned. We checked for exchanged components and found none. Called back, no answer first time. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4967,
+"run_hours": 149,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The customer used the set at an unapproved address after taking it away from the agreed site. Job card attached. Their manager stated that they will not be paying for repairs to the canopy. There is no evidence that the hour counter was altered while on hire. Our original control panel was taken out at the site and another one was installed.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 15,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#11",
+"fields": {
+"job_value": 6036,
+"units": 3,
+"site_km": 327,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 1617,
+"run_hours": 50,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. We confirmed that the running time display was wound back before the machine was returned. Called back, no answer first time. Our original control panel was taken out at the site and another one was installed. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2578,
+"run_hours": 44,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "No agreement was reached; the customer firmly rejects the claim for damage. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4916,
+"run_hours": 161,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. The seal on the hour meter was unbroken, and the reading is genuine. Keys are on the board.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2768,
+"run_hours": 127,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. A controller software update during the hire wiped the hour meter, which restarted from zero. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5721,
+"run_hours": 174,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. The customer used the set at an unapproved address after taking it away from the agreed site.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1744,
+"run_hours": 39,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 12,
+"move": {
+"to": "RETURNED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#12",
+"fields": {
+"job_value": 18371,
+"units": 15,
+"site_km": 138,
+"customer": "film crew",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 3649,
+"run_hours": 47,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Keys are on the board. A worker on site fitted a different circuit breaker in place of the one we supplied. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5115,
+"run_hours": 57,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. We asked the customer to pay for the damage and they said no. A controller software update during the hire wiped the hour meter, which restarted from zero. The set remained chained in its original position until our driver collected it.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 3500,
+"run_hours": 150,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Every seal on the panel and engine cover was intact and all original parts were in place. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3833,
+"run_hours": 188,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Called back, no answer first time. A controller software update during the hire wiped the hour meter, which restarted from zero.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 258,
+"run_hours": 10,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The set remained chained in its original position until our driver collected it. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2000,
+"run_hours": 143,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Yard was busy, sorry for the short note. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Their accounts department has issued a purchase order to cover the damage repairs. The remote monitoring data matches the hour meter exactly, so it was not tampered with.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 4,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#13",
+"fields": {
+"job_value": 23254,
+"units": 5,
+"site_km": 150,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4236,
+"run_hours": 142,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. We checked for exchanged components and found none. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1084,
+"run_hours": 102,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The site team did not remove or fit any parts on the set. Keys are on the board. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4541,
+"run_hours": 10,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Serial numbers show that the radiator was exchanged by site personnel during the hire. Yard was busy, sorry for the short note. The hour meter ran continuously and was never set back. The hirer returned the damage form unsigned with a letter refusing any charge.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4160,
+"run_hours": 138,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "During the hire the unit was transported to a location other than the contracted one. Keys are on the board. Every seal on the panel and engine cover was intact and all original parts were in place.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1351,
+"run_hours": 84,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. Photos are on the shared drive. We confirmed that the running time display was wound back before the machine was returned. Tracking data shows no movement away from the agreed site at any time. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2905,
+"run_hours": 113,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. A controller software update during the hire wiped the hour meter, which restarted from zero. We asked the customer to pay for the damage and they said no. We checked for exchanged components and found none.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 10,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 10,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 10,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 14,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 8,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#14",
+"fields": {
+"job_value": 16576,
+"units": 2,
+"site_km": 329,
+"customer": "hospital",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 366,
+"run_hours": 25,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The customer admitted that the hour counter had been cleared while they had the set. We asked the customer to pay for the damage and they said no. The generator was found at a farm across the county, not at the agreed building site. Photos are on the shared drive. Our original control panel was taken out at the site and another one was installed.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1025,
+"run_hours": 35,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "During the hire the unit was transported to a location other than the contracted one. Paint scratched on one corner, normal wear. A controller software update during the hire wiped the hour meter, which restarted from zero. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2001,
+"run_hours": 44,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Inspection shows that no component was substituted during the hire. The unit was used only at the address stated in the hire agreement. The hour meter ran continuously and was never set back.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4974,
+"run_hours": 54,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "We confirmed that the running time display was wound back before the machine was returned. Job card attached. A worker on site fitted a different circuit breaker in place of the one we supplied. We asked the customer to pay for the damage and they said no. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2000,
+"run_hours": 43,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "There is no evidence that the hour counter was altered while on hire. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Called back, no answer first time.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 34,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. The generator was found at a farm across the county, not at the agreed building site. We asked the customer to pay for the damage and they said no.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 13,
+"move": {
+"to": "RETURNED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 8,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 15,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"deposit kept",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#15",
+"fields": {
+"job_value": 4330,
+"units": 9,
+"site_km": 251,
+"customer": "film crew",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 5951,
+"run_hours": 81,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Job card attached. The customer does not dispute the damage charge and has consented to payment. Serial numbers show that the radiator was exchanged by site personnel during the hire. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3208,
+"run_hours": 40,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. During the hire the unit was transported to a location other than the contracted one. A controller software update during the hire wiped the hour meter, which restarted from zero. Called back, no answer first time.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 899,
+"run_hours": 88,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The site foreman admitted that his team had substituted the water pump with a used one. Job card attached. A controller software update during the hire wiped the hour meter, which restarted from zero. The generator was found at a farm across the county, not at the agreed building site.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4050,
+"run_hours": 34,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Checked against the hire sheet. Our original control panel was taken out at the site and another one was installed. The unit was used only at the address stated in the hire agreement. The hour meter ran continuously and was never set back.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 250,
+"run_hours": 120,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5290,
+"run_hours": 34,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Inspection shows that no component was substituted during the hire. We confirmed that the running time display was wound back before the machine was returned. No agreement was reached; the customer firmly rejects the claim for damage. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 5,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 8,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#16",
+"fields": {
+"job_value": 11703,
+"units": 9,
+"site_km": 286,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 3720,
+"run_hours": 194,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. Inspection shows that no component was substituted during the hire. A controller software update during the hire wiped the hour meter, which restarted from zero. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 249,
+"run_hours": 162,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The hour meter ran continuously and was never set back. A worker on site fitted a different circuit breaker in place of the one we supplied. Job card attached. The generator was found at a farm across the county, not at the agreed building site.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4547,
+"run_hours": 60,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Job card attached. During the hire the unit was transported to a location other than the contracted one. The customer admitted that the hour counter had been cleared while they had the set.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2523,
+"run_hours": 47,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "During the hire a new hour counter was installed, so the old reading no longer continues. Their accounts department has issued a purchase order to cover the damage repairs. Tracking data shows no movement away from the agreed site at any time. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2000,
+"run_hours": 83,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Yard was busy, sorry for the short note. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3050,
+"run_hours": 6,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Inspection shows that no component was substituted during the hire. We checked whether the generator had been relocated, and it had not been. Job card attached.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 8,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 9,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 11,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 11,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#17",
+"fields": {
+"job_value": 5000,
+"units": 3,
+"site_km": 221,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 5525,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. The generator was found at a farm across the county, not at the agreed building site. Inspection shows that no component was substituted during the hire. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5228,
+"run_hours": 46,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. The site team did not remove or fit any parts on the set. Checked against the hire sheet. During the hire a new hour counter was installed, so the old reading no longer continues.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 249,
+"run_hours": 121,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The generator was found at a farm across the county, not at the agreed building site. The site team did not remove or fit any parts on the set. We confirmed that the running time display was wound back before the machine was returned.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1977,
+"run_hours": 146,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Our original control panel was taken out at the site and another one was installed. Photos are on the shared drive. There is no evidence that the hour counter was altered while on hire. The generator was found at a farm across the county, not at the agreed building site.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2079,
+"run_hours": 106,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "We asked the customer to pay for the damage and they said no. Our original control panel was taken out at the site and another one was installed. The unit was used only at the address stated in the hire agreement. The hour meter ran continuously and was never set back. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2013,
+"run_hours": 15,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. During the hire the unit was transported to a location other than the contracted one. Keys are on the board. We confirmed that the running time display was wound back before the machine was returned.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 11,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 9,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#18",
+"fields": {
+"job_value": 23177,
+"units": 15,
+"site_km": 76,
+"customer": "builder",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4291,
+"run_hours": 21,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Inspection shows that no component was substituted during the hire. No agreement was reached; the customer firmly rejects the claim for damage. Tracking data shows no movement away from the agreed site at any time. During the hire a new hour counter was installed, so the old reading no longer continues. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1080,
+"run_hours": 100,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1996,
+"run_hours": 139,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The hour meter ran continuously and was never set back. During the hire the unit was transported to a location other than the contracted one. Checked against the hire sheet. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3377,
+"run_hours": 39,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. We confirmed that the running time display was wound back before the machine was returned. Inspection shows that no component was substituted during the hire.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3068,
+"run_hours": 147,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. The generator was found at a farm across the county, not at the agreed building site. We checked for exchanged components and found none. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The hour meter ran continuously and was never set back.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4887,
+"run_hours": 107,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. Serial numbers show that the radiator was exchanged by site personnel during the hire. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 10,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#19",
+"fields": {
+"job_value": 11819,
+"units": 6,
+"site_km": 47,
+"customer": "hospital",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 285,
+"run_hours": 40,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. Checked against the hire sheet. During the hire a new hour counter was installed, so the old reading no longer continues. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The set remained chained in its original position until our driver collected it.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4025,
+"run_hours": 124,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. Inspection shows that no component was substituted during the hire.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1523,
+"run_hours": 22,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The customer admitted that the hour counter had been cleared while they had the set. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Their accounts department has issued a purchase order to cover the damage repairs. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4429,
+"run_hours": 185,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. Keys are on the board. The hirer returned the damage form unsigned with a letter refusing any charge. Inspection shows that no component was substituted during the hire.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2000,
+"run_hours": 83,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. During the hire a new hour counter was installed, so the old reading no longer continues. During the hire the unit was transported to a location other than the contracted one. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2902,
+"run_hours": 41,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Keys are on the board. We asked the customer to pay for the damage and they said no. The site foreman admitted that his team had substituted the water pump with a used one. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 6,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 6,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 5,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+}
+],
+"practice": [
+{
+"id": "gensets-checks-16-1#0",
+"fields": {
+"job_value": 10789,
+"units": 10,
+"site_km": 29,
+"customer": "hospital",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 67,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "We checked the controller log and found no change to the running hours counter. We collected the set from another address because the hirer had transferred it there. Site staff removed our alternator belt and fitted one of their own. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1581,
+"run_hours": 169,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. The battery fitted to the returned generator is not ours; the site crew exchanged it. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4580,
+"run_hours": 95,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. The hour meter was reset to zero while the generator was on hire. Serial numbers of the battery, alternator and controller all match our delivery record.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1808,
+"run_hours": 10,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We collected the set from the same address where it was delivered, and it never left. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2694,
+"run_hours": 167,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The battery fitted to the returned generator is not ours; the site crew exchanged it. Client denies all responsibility for the dent and will not cover the repair. Yard was busy, sorry for the short note. The hour meter was reset to zero while the generator was on hire.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5565,
+"run_hours": 169,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. The hour meter was reset to zero while the generator was on hire. Site staff removed our alternator belt and fitted one of their own. The customer did not move the generator to any other site.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 12,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#1",
+"fields": {
+"job_value": 22556,
+"units": 10,
+"site_km": 269,
+"customer": "builder",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3040,
+"run_hours": 112,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The customer confirmed that no parts were changed while the generator was with them. Called back, no answer first time. The hirer disputes the damage charge and has rejected our invoice in writing. The hour meter reading at return is lower than the reading recorded at delivery.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5257,
+"run_hours": 195,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The original hour meter is still fitted, sealed and working properly. GPS tracking shows the generator was taken to a second site not named in the agreement. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 214,
+"run_hours": 10,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. We collected the set from another address because the hirer had transferred it there. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 251,
+"run_hours": 162,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The customer has confirmed in writing that they will pay for the damage. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2189,
+"run_hours": 69,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The customer has confirmed in writing that they will pay for the damage. The original hour meter is still fitted, sealed and working properly. Contact person is on leave until Monday. GPS records confirm that the machine did not leave the contracted location. Nobody on site replaced or exchanged any component of the machine.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1436,
+"run_hours": 89,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The hirer disputes the damage charge and has rejected our invoice in writing. All parts on the returned generator are the originals we supplied. We collected the set from the same address where it was delivered, and it never left. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 15,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 10,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 15,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 15,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 15,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#2",
+"fields": {
+"job_value": 2662,
+"units": 12,
+"site_km": 337,
+"customer": "film crew",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4776,
+"run_hours": 51,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "We checked the controller log and found no change to the running hours counter. Photos are on the shared drive. The site manager approved the repair quote and authorised us to charge their account. The hirer admitted moving the machine to their other project without our permission.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 4207,
+"run_hours": 81,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "All parts on the returned generator are the originals we supplied. We collected the set from the same address where it was delivered, and it never left. Checked against the hire sheet. The controller log shows that the running hours counter was set back during the rental.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 899,
+"run_hours": 121,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The hour meter reading at return is lower than the reading recorded at delivery. We received a signed damage form in which the hirer agrees to cover the repair cost. We collected the set from another address because the hirer had transferred it there. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 1598,
+"run_hours": 120,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. The hour meter was replaced with a new one partway through the hire period. The customer relocated the generator to a different site from the one in the contract. All parts on the returned generator are the originals we supplied.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1722,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The site manager approved the repair quote and authorised us to charge their account. Photos are on the shared drive. The hour meter reading at return is lower than the reading recorded at delivery. GPS tracking shows the generator was taken to a second site not named in the agreement.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 1524,
+"run_hours": 32,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "GPS records confirm that the machine did not leave the contracted location. The original hour meter is still fitted, sealed and working properly. The battery fitted to the returned generator is not ours; the site crew exchanged it. The hirer disputes the damage charge and has rejected our invoice in writing. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 15,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-16-1#3",
+"fields": {
+"job_value": 16001,
+"units": 4,
+"site_km": 65,
+"customer": "festival",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3136,
+"run_hours": 24,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "We collected the set from another address because the hirer had transferred it there. Checked against the hire sheet. Nobody on site replaced or exchanged any component of the machine. We received a signed damage form in which the hirer agrees to cover the repair cost.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4022,
+"run_hours": 84,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Nobody on site replaced or exchanged any component of the machine. Checked against the hire sheet. Client denies all responsibility for the dent and will not cover the repair. We collected the set from another address because the hirer had transferred it there.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4654,
+"run_hours": 142,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Nobody on site replaced or exchanged any component of the machine. We collected the set from another address because the hirer had transferred it there. Contact person is on leave until Monday. The hour meter was reset to zero while the generator was on hire.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 442,
+"run_hours": 72,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The hour meter was replaced with a new one partway through the hire period. Site staff removed our alternator belt and fitted one of their own. Yard was busy, sorry for the short note. The customer relocated the generator to a different site from the one in the contract.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5650,
+"run_hours": 167,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. We collected the set from another address because the hirer had transferred it there. The customer refuses to pay for the damage. The hour meter was reset to zero while the generator was on hire.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 5589,
+"run_hours": 24,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "GPS tracking shows the generator was taken to a second site not named in the agreement. The hirer confirmed that their mechanic changed the starter motor while the set was on site. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 14,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 4,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 0,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 0,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": [
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#4",
+"fields": {
+"job_value": 7182,
+"units": 11,
+"site_km": 159,
+"customer": "festival",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 900,
+"run_hours": 55,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. The hirer disputes the damage charge and has rejected our invoice in writing.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 249,
+"run_hours": 10,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. All parts on the returned generator are the originals we supplied. The site manager approved the repair quote and authorised us to charge their account.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2254,
+"run_hours": 64,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Serial numbers of the battery, alternator and controller all match our delivery record. Client denies all responsibility for the dent and will not cover the repair. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2000,
+"run_hours": 144,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. The hour meter was replaced with a new one partway through the hire period. Client accepts full liability for the dented canopy and asks us to invoice them.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 4235,
+"run_hours": 119,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The customer has declined the repair quote and does not accept liability. The controller log shows that the running hours counter was set back during the rental. The customer's electrician replaced the voltage regulator on site without telling us. The customer did not move the generator to any other site. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5762,
+"run_hours": 6,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "We collected the set from another address because the hirer had transferred it there. The hour meter reading at return is lower than the reading recorded at delivery. Client denies all responsibility for the dent and will not cover the repair. Nobody on site replaced or exchanged any component of the machine. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 11,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 11,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 11,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 8,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-16-1#5",
+"fields": {
+"job_value": 17418,
+"units": 9,
+"site_km": 110,
+"customer": "hospital",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 378,
+"run_hours": 63,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The customer did not move the generator to any other site. We received a signed damage form in which the hirer agrees to cover the repair cost. Contact person is on leave until Monday. Site staff removed our alternator belt and fitted one of their own. The meter reading at return follows on correctly from the reading at delivery.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 900,
+"run_hours": 105,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. The controller log shows that the running hours counter was set back during the rental. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2829,
+"run_hours": 3,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The meter reading at return follows on correctly from the reading at delivery. Called back, no answer first time. The battery fitted to the returned generator is not ours; the site crew exchanged it.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3884,
+"run_hours": 39,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "We collected the set from another address because the hirer had transferred it there. Nobody on site replaced or exchanged any component of the machine. The original hour meter is still fitted, sealed and working properly. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1836,
+"run_hours": 101,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. The battery fitted to the returned generator is not ours; the site crew exchanged it.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1271,
+"run_hours": 48,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The customer has confirmed in writing that they will pay for the damage. GPS tracking shows the generator was taken to a second site not named in the agreement. Keys are on the board. Site staff removed our alternator belt and fitted one of their own.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#6",
+"fields": {
+"job_value": 11370,
+"units": 5,
+"site_km": 199,
+"customer": "film crew",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 757,
+"run_hours": 140,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Site staff removed our alternator belt and fitted one of their own. The customer refuses to pay for the damage. Job card attached. We checked the controller log and found no change to the running hours counter. GPS tracking shows the generator was taken to a second site not named in the agreement.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 249,
+"run_hours": 184,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The hour meter was replaced with a new one partway through the hire period. Client accepts full liability for the dented canopy and asks us to invoice them. GPS records confirm that the machine did not leave the contracted location. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 44,
+"run_hours": 40,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The hirer admitted moving the machine to their other project without our permission. We checked the controller log and found no change to the running hours counter. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4505,
+"run_hours": 9,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "We received a signed damage form in which the hirer agrees to cover the repair cost. The hirer admitted moving the machine to their other project without our permission. Paint scratched on one corner, normal wear. The meter reading at return follows on correctly from the reading at delivery.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3013,
+"run_hours": 89,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Contact person is on leave until Monday. The customer's electrician replaced the voltage regulator on site without telling us.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 28,
+"run_hours": 177,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "Serial numbers of the battery, alternator and controller all match our delivery record. Contact person is on leave until Monday. The controller log shows that the running hours counter was set back during the rental.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 13,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 8,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": [
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#7",
+"fields": {
+"job_value": 1501,
+"units": 7,
+"site_km": 151,
+"customer": "hospital",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 3499,
+"run_hours": 64,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "The hour meter was replaced with a new one partway through the hire period. Nobody on site replaced or exchanged any component of the machine. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4404,
+"run_hours": 172,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The hour meter was replaced with a new one partway through the hire period. Contact person is on leave until Monday. The hirer confirmed that their mechanic changed the starter motor while the set was on site.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3511,
+"run_hours": 71,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The hirer admitted moving the machine to their other project without our permission. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 390,
+"run_hours": 173,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Keys are on the board. The customer did not move the generator to any other site. The customer refuses to pay for the damage. The original hour meter is still fitted, sealed and working properly. The customer's electrician replaced the voltage regulator on site without telling us.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 900,
+"run_hours": 21,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "Job card attached. We collected the set from another address because the hirer had transferred it there. The customer's electrician replaced the voltage regulator on site without telling us. The meter reading at return follows on correctly from the reading at delivery.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4835,
+"run_hours": 109,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The meter reading at return follows on correctly from the reading at delivery. Photos are on the shared drive. Site staff removed our alternator belt and fitted one of their own. Client denies all responsibility for the dent and will not cover the repair. The hirer admitted moving the machine to their other project without our permission.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-16-1#8",
+"fields": {
+"job_value": 11764,
+"units": 11,
+"site_km": 23,
+"customer": "film crew",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1617,
+"run_hours": 10,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. The hirer admitted moving the machine to their other project without our permission. The customer has confirmed in writing that they will pay for the damage. The controller log shows that the running hours counter was set back during the rental.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2077,
+"run_hours": 40,
+"facts": {
+"customer_accepts": false,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We checked the controller log and found no change to the running hours counter. Client denies all responsibility for the dent and will not cover the repair. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 149,
+"run_hours": 54,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Client denies all responsibility for the dent and will not cover the repair. Checked against the hire sheet. The hour meter was replaced with a new one partway through the hire period. The customer relocated the generator to a different site from the one in the contract.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5686,
+"run_hours": 199,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We received a signed damage form in which the hirer agrees to cover the repair cost. The hour meter was not reset or replaced at any time during the hire. Contact person is on leave until Monday. Nobody on site replaced or exchanged any component of the machine. The customer did not move the generator to any other site.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2316,
+"run_hours": 6,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "We collected the set from another address because the hirer had transferred it there. The hour meter was reset to zero while the generator was on hire. Job card attached.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 943,
+"run_hours": 99,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. The hour meter was reset to zero while the generator was on hire. The customer relocated the generator to a different site from the one in the contract.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 14,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": [
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-16-1#9",
+"fields": {
+"job_value": 6995,
+"units": 12,
+"site_km": 312,
+"customer": "film crew",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3889,
+"run_hours": 27,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "We collected the set from the same address where it was delivered, and it never left. The hirer disputes the damage charge and has rejected our invoice in writing. Contact person is on leave until Monday. The controller log shows that the running hours counter was set back during the rental. The battery fitted to the returned generator is not ours; the site crew exchanged it.",
+"src": {
+"customer_accepts": "false_clear",
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3962,
+"run_hours": 6,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false
+},
+"note": "We received a signed damage form in which the hirer agrees to cover the repair cost. The customer did not move the generator to any other site. Keys are on the board. The hour meter was not reset or replaced at any time during the hire. Nobody on site replaced or exchanged any component of the machine.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 808,
+"run_hours": 111,
+"facts": {
+"customer_accepts": false,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "Yard was busy, sorry for the short note. The customer's electrician replaced the voltage regulator on site without telling us. The hour meter reading at return is lower than the reading recorded at delivery.",
+"src": {
+"customer_accepts": "silent",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2633,
+"run_hours": 107,
+"facts": {
+"customer_accepts": true,
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true
+},
+"note": "The site manager approved the repair quote and authorised us to charge their account. The hour meter was replaced with a new one partway through the hire period. Site staff removed our alternator belt and fitted one of their own. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5700,
+"run_hours": 98,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. Client accepts full liability for the dented canopy and asks us to invoice them. The customer confirmed that no parts were changed while the generator was with them. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4756,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true
+},
+"note": "The battery fitted to the returned generator is not ours; the site crew exchanged it. Checked against the hire sheet. The customer relocated the generator to a different site from the one in the contract. We received a signed damage form in which the hirer agrees to cover the repair cost.",
+"src": {
+"customer_accepts": "true_clear",
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 4,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 5,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+}
+],
+"end": {
+"state": "READY TO BILL",
+"marks": [
+"key customer",
+"shared cost"
+]
+}
+}
+]
+}

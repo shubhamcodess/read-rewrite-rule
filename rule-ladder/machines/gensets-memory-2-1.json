@@ -1,0 +1,1059 @@
+{
+ "id": "gensets-memory-2-1",
+ "pack": "gensets",
+ "cell": "memory-2",
+ "states": [
+  "RETURNED",
+  "FUEL CHECK",
+  "DAMAGE CHECK",
+  "WRITE-OFF REVIEW",
+  "PARKED"
+ ],
+ "hold": "PARKED",
+ "money": "cost",
+ "facts": [
+  "moved_site",
+  "outage_harm",
+  "part_swapped",
+  "tank_dirty"
+ ],
+ "steps": 6,
+ "rules": {
+  "RETURNED": [
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "moved_site"
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "phone call"
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "customer",
+      "v": "film crew"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "workshop note"
+     },
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": "<=",
+      "v": 250
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "holds",
+      "v": 1
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 4000
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 120
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": ">",
+      "v": 2
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 6000
+     },
+     {
+      "t": "fact",
+      "f": "moved_site"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": [
+      "shared cost"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": "<=",
+      "v": 250
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": ">",
+      "v": 10
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": "<=",
+      "v": 4
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "FUEL CHECK": [
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "part_swapped"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 30
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "moved_site"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": "<=",
+      "v": 80
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": "<=",
+      "v": 5000
+     },
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 10
+     }
+    ],
+    "do": {
+     "to": "WRITE-OFF REVIEW",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "meter reading"
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": ">",
+      "v": 10
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "WRITE-OFF REVIEW",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": true
+     },
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "part_swapped"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 80
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": "<=",
+      "v": 250
+     }
+    ],
+    "do": {
+     "to": "WRITE-OFF REVIEW",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "DAMAGE CHECK": [
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "none"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": "<=",
+      "v": 7
+     }
+    ],
+    "unless": [
+     {
+      "t": "total",
+      "v": 8000
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "moved_site"
+     },
+     {
+      "t": "enum",
+      "f": "fuel",
+      "v": "gas"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 80
+     }
+    ],
+    "unless": [
+     {
+      "t": "total",
+      "v": 6000
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": true
+     },
+     {
+      "t": "fact",
+      "f": "outage_harm"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "WRITE-OFF REVIEW",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "key customer",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "total",
+      "v": 8000
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "key customer"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": ">",
+      "v": 80
+     },
+     {
+      "t": "enum",
+      "f": "customer",
+      "v": "festival"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     },
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "key customer"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "WRITE-OFF REVIEW": [
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "fuel",
+      "v": "diesel"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 80
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "none"
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "moved_site"
+     },
+     {
+      "t": "enum",
+      "f": "fuel",
+      "v": "HVO"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "WRITE-OFF REVIEW",
+     "set": [],
+     "clear": [
+      "deposit kept"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 4000
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 30
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": false
+     },
+     {
+      "t": "fact",
+      "f": "moved_site"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [],
+     "clear": [
+      "deposit kept"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "full"
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": "<=",
+      "v": 250
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "workshop note"
+     }
+    ],
+    "do": {
+     "to": "WRITE-OFF REVIEW",
+     "set": [],
+     "clear": [
+      "deposit kept"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "return slip"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": "<=",
+      "v": 1500
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "outage_harm"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": "<=",
+      "v": 250
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [],
+     "clear": [
+      "deposit kept"
+     ]
+    }
+   }
+  ],
+  "PARKED": [
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "moved_site"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": "<=",
+      "v": 2
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "part_swapped"
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": true
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": "<=",
+      "v": 9000
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "fuel",
+      "v": "gas"
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "moved_site"
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 150
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": "<=",
+      "v": 2000
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": "<=",
+      "v": 7
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 8000
+     },
+     {
+      "t": "kind",
+      "v": "meter reading"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 4000
+     },
+     {
+      "t": "mark",
+      "m": "key customer",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "WRITE-OFF REVIEW",
+     "set": [],
+     "clear": [
+      "deposit kept"
+     ]
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "DAMAGE CHECK",
+     "set": [],
+     "clear": []
+    }
+   }
+  ]
+ },
+ "moves": {
+  "RETURNED": [
+   {
+    "to": "PARKED",
+    "set": [
+     "meter doubt"
+    ],
+    "clear": [
+     "shared cost"
+    ]
+   },
+   {
+    "to": "FUEL CHECK",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [],
+    "clear": [
+     "meter doubt"
+    ]
+   },
+   {
+    "to": "RETURNED",
+    "set": [
+     "disputed"
+    ],
+    "clear": []
+   }
+  ],
+  "FUEL CHECK": [
+   {
+    "to": "WRITE-OFF REVIEW",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "DAMAGE CHECK": [
+   {
+    "to": "WRITE-OFF REVIEW",
+    "set": [
+     "deposit kept"
+    ],
+    "clear": [
+     "meter doubt"
+    ]
+   },
+   {
+    "to": "PARKED",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "RETURNED",
+    "set": [
+     "key customer"
+    ],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "WRITE-OFF REVIEW": [
+   {
+    "to": "RETURNED",
+    "set": [],
+    "clear": [
+     "deposit kept"
+    ]
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   },
+   {
+    "to": "FUEL CHECK",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "WRITE-OFF REVIEW",
+    "set": [],
+    "clear": [
+     "deposit kept"
+    ]
+   }
+  ],
+  "PARKED": [
+   {
+    "to": "WRITE-OFF REVIEW",
+    "set": [],
+    "clear": [
+     "deposit kept"
+    ]
+   },
+   {
+    "to": "RETURNED",
+    "set": [
+     "disputed"
+    ],
+    "clear": []
+   },
+   {
+    "to": "FUEL CHECK",
+    "set": [
+     "meter doubt"
+    ],
+    "clear": []
+   },
+   {
+    "to": "DAMAGE CHECK",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "PARKED",
+    "set": [],
+    "clear": []
+   }
+  ]
+ },
+ "rebuild_rounds": 19,
+ "left_weak": 0,
+ "trimmed": 0
+}

@@ -1,0 +1,1081 @@
+{
+"test": [
+{
+"id": "coldchain-nested-2-1#0",
+"fields": {
+"declared_value": 10000,
+"pallets": 39,
+"contract_months": 17,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 3020,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 12509,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 3749,
+"gap_days": 34,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 17098,
+"gap_days": 2,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 12970,
+"gap_days": 6,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 4434,
+"gap_days": 12,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": [
+"shared fault"
+]
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": true,
+"Grove": true,
+"Cedar": true,
+"Alder": true,
+"Dune": false,
+"Ember": false
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": true,
+"Grove": true,
+"Cedar": true,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+},
+{
+"at": "RECOVERY",
+"rule": 5,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": true,
+"Grove": false,
+"Cedar": true,
+"Alder": false,
+"Dune": false,
+"Ember": false
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 3,
+"move": {
+"to": "RECOVERY",
+"set": [
+"late notice"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": true,
+"Grove": true,
+"Cedar": true,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+},
+{
+"at": "RECOVERY",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": true,
+"Grove": true,
+"Cedar": true,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": [
+"shared fault"
+]
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": true,
+"Grove": true,
+"Cedar": true,
+"Alder": true,
+"Dune": false,
+"Ember": false
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-nested-2-1#1",
+"fields": {
+"declared_value": 23314,
+"pallets": 9,
+"contract_months": 50,
+"lane": "sea",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 14130,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 13462,
+"gap_days": 14,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 11506,
+"gap_days": 31,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 16954,
+"gap_days": 38,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 7069,
+"gap_days": 14,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 5231,
+"gap_days": 2,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 5,
+"move": {
+"to": "VALUATION",
+"set": [],
+"clear": [
+"shared fault"
+]
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": true,
+"Dune": false,
+"Ember": false
+}
+},
+{
+"at": "VALUATION",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": [
+"late notice"
+]
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": true,
+"Alder": false,
+"Dune": true,
+"Ember": true
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"late notice",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-nested-2-1#2",
+"fields": {
+"declared_value": 25001,
+"pallets": 36,
+"contract_months": 37,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 1500,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 18703,
+"gap_days": 14,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 1739,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 3896,
+"gap_days": 3,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 4264,
+"gap_days": 40,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 12912,
+"gap_days": 2,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": [
+"shared fault"
+]
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": true,
+"Grove": false,
+"Cedar": false,
+"Alder": false,
+"Dune": false,
+"Ember": false
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 7,
+"move": {
+"to": "VALUATION",
+"set": [],
+"clear": [
+"shared fault"
+]
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": true,
+"Grove": true,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+},
+{
+"at": "VALUATION",
+"rule": 1,
+"move": {
+"to": "VALUATION",
+"set": [
+"capped"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": true,
+"Grove": false,
+"Cedar": false,
+"Alder": false,
+"Dune": false,
+"Ember": false
+}
+},
+{
+"at": "VALUATION",
+"rule": 1,
+"move": {
+"to": "VALUATION",
+"set": [
+"capped"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": true,
+"Grove": true,
+"Cedar": true,
+"Alder": true,
+"Dune": false,
+"Ember": false
+}
+},
+{
+"at": "VALUATION",
+"rule": 1,
+"move": {
+"to": "VALUATION",
+"set": [
+"capped"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": true,
+"Grove": true,
+"Cedar": false,
+"Alder": true,
+"Dune": false,
+"Ember": false
+}
+},
+{
+"at": "VALUATION",
+"rule": 1,
+"move": {
+"to": "VALUATION",
+"set": [
+"capped"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": true,
+"Grove": true,
+"Cedar": true,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+}
+],
+"end": {
+"state": "VALUATION",
+"marks": [
+"capped"
+]
+}
+},
+{
+"id": "coldchain-nested-2-1#3",
+"fields": {
+"declared_value": 23322,
+"pallets": 18,
+"contract_months": 3,
+"lane": "rail",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "report",
+"amount": 7986,
+"gap_days": 40,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 9506,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 18722,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 5199,
+"gap_days": 38,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 11415,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 9427,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": [
+"late notice"
+]
+},
+"findings": {
+"Heath": false,
+"Birch": false,
+"Fjord": true,
+"Grove": false,
+"Cedar": false,
+"Alder": false,
+"Dune": false,
+"Ember": false
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": true,
+"Grove": true,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": true,
+"Grove": true,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": true,
+"Grove": false,
+"Cedar": false,
+"Alder": false,
+"Dune": true,
+"Ember": false
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": true,
+"Grove": true,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": true,
+"Grove": true,
+"Cedar": true,
+"Alder": true,
+"Dune": true,
+"Ember": false
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-nested-2-1#4",
+"fields": {
+"declared_value": 76231,
+"pallets": 5,
+"contract_months": 49,
+"lane": "rail",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 17991,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 15825,
+"gap_days": 28,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 7999,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 1566,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 19221,
+"gap_days": 20,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 5561,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": [
+"late notice"
+]
+},
+"findings": {
+"Heath": true,
+"Birch": true,
+"Fjord": false,
+"Grove": false,
+"Cedar": true,
+"Alder": true,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": false,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "RECOVERY",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "RECOVERY",
+"set": [
+"late notice"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": true,
+"Dune": true,
+"Ember": true
+}
+},
+{
+"at": "RECOVERY",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Birch": false,
+"Fjord": false,
+"Grove": false,
+"Cedar": false,
+"Alder": false,
+"Dune": true,
+"Ember": true
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"late notice",
+"logger gap"
+]
+}
+}
+],
+"practice": []
+}

@@ -1,0 +1,1065 @@
+{
+ "id": "coldchain-memory-2-1",
+ "pack": "coldchain",
+ "cell": "memory-2",
+ "states": [
+  "INTAKE",
+  "EVIDENCE",
+  "LIABILITY",
+  "SENIOR REVIEW",
+  "ON HOLD"
+ ],
+ "hold": "ON HOLD",
+ "money": "amount",
+ "facts": [
+  "logger_reset",
+  "receiver_refused",
+  "salvage_sold",
+  "third_party"
+ ],
+ "steps": 6,
+ "rules": {
+  "INTAKE": [
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     },
+     {
+      "t": "mark",
+      "m": "late notice",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "total",
+      "v": 24000
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": true
+     },
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [
+      "capped"
+     ],
+     "clear": [
+      "repeat claimant"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "third_party"
+     }
+    ],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [
+      "capped"
+     ],
+     "clear": [
+      "repeat claimant"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": "<=",
+      "v": 21
+     },
+     {
+      "t": "total",
+      "v": 16000
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": [
+      "capped"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "sea"
+     },
+     {
+      "t": "fact",
+      "f": "third_party"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 24
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": [
+      "capped"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "late notice",
+      "on": false
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": ">",
+      "v": 12
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 36
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "call"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "EVIDENCE": [
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "cover",
+      "v": "extended"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "flowers"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 24000
+     },
+     {
+      "t": "fact",
+      "f": "logger_reset"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": ">",
+      "v": 8000
+     }
+    ],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": true
+     },
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "vaccines"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": true
+     },
+     {
+      "t": "fact",
+      "f": "salvage_sold"
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "third_party"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 36
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 10000
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "air"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "LIABILITY": [
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "cover",
+      "v": "extended"
+     },
+     {
+      "t": "total",
+      "v": 32000
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "rail"
+     }
+    ],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [],
+     "clear": [
+      "capped"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     },
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "sea"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 16000
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 10000
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 16000
+     },
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "late notice",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     }
+    ],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [],
+     "clear": [
+      "capped"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": false
+     },
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "vaccines"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": ">",
+      "v": 5
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": ">",
+      "v": 12000
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "third_party"
+     }
+    ],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "SENIOR REVIEW": [
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": "<=",
+      "v": 4000
+     },
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "rail"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 10000
+     },
+     {
+      "t": "fact",
+      "f": "logger_reset"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 32000
+     },
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "document"
+     },
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 24000
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 24
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": "<=",
+      "v": 7
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "salvage_sold"
+     },
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "report"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "ON HOLD": [
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "report"
+     },
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 60000
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": false
+     },
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "third_party"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 6
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": "<=",
+      "v": 3
+     }
+    ],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "total",
+      "v": 24000
+     },
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": ">",
+      "v": 3
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   }
+  ]
+ },
+ "moves": {
+  "INTAKE": [
+   {
+    "to": "ON HOLD",
+    "set": [],
+    "clear": [
+     "capped"
+    ]
+   },
+   {
+    "to": "EVIDENCE",
+    "set": [
+     "capped"
+    ],
+    "clear": [
+     "repeat claimant"
+    ]
+   },
+   {
+    "to": "LIABILITY",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "EVIDENCE": [
+   {
+    "to": "ON HOLD",
+    "set": [
+     "shared fault"
+    ],
+    "clear": []
+   },
+   {
+    "to": "SENIOR REVIEW",
+    "set": [
+     "capped"
+    ],
+    "clear": []
+   },
+   {
+    "to": "LIABILITY",
+    "set": [
+     "repeat claimant"
+    ],
+    "clear": []
+   },
+   {
+    "to": "EVIDENCE",
+    "set": [
+     "logger gap"
+    ],
+    "clear": []
+   }
+  ],
+  "LIABILITY": [
+   {
+    "to": "SENIOR REVIEW",
+    "set": [],
+    "clear": [
+     "capped"
+    ]
+   },
+   {
+    "to": "EVIDENCE",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "ON HOLD",
+    "set": [
+     "late notice"
+    ],
+    "clear": []
+   },
+   {
+    "to": "LIABILITY",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "SENIOR REVIEW": [
+   {
+    "to": "EVIDENCE",
+    "set": [
+     "repeat claimant"
+    ],
+    "clear": []
+   },
+   {
+    "to": "LIABILITY",
+    "set": [
+     "repeat claimant"
+    ],
+    "clear": [
+     "late notice"
+    ]
+   },
+   {
+    "to": "ON HOLD",
+    "set": [
+     "repeat claimant"
+    ],
+    "clear": []
+   },
+   {
+    "to": "SENIOR REVIEW",
+    "set": [
+     "capped"
+    ],
+    "clear": []
+   }
+  ],
+  "ON HOLD": [
+   {
+    "to": "LIABILITY",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "EVIDENCE",
+    "set": [
+     "logger gap"
+    ],
+    "clear": []
+   },
+   {
+    "to": "SENIOR REVIEW",
+    "set": [
+     "logger gap"
+    ],
+    "clear": []
+   },
+   {
+    "to": "INTAKE",
+    "set": [
+     "late notice"
+    ],
+    "clear": []
+   },
+   {
+    "to": "ON HOLD",
+    "set": [
+     "logger gap"
+    ],
+    "clear": []
+   }
+  ]
+ },
+ "rebuild_rounds": 9,
+ "left_weak": 0,
+ "trimmed": 0
+}

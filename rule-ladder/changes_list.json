@@ -1,0 +1,137 @@
+[
+ [
+  "coldchain-all-hard-0~limit",
+  2,
+  "State RECOVERY, rule 11. Before: 11. If the number of pallets is more than 12, move to LIABILITY and add the mark 'capped'. Exception: this rule does not apply if part of the damaged goods has already been sold on. That exception itself does not count if the months the shipper has been under contract is 36 or less. And that last point is ignored if the amount named in this event is more than 8,000 EUR. After: 11. If the number of pallets is more than 5, move to LIABILITY and add the mark 'capped'. Exception: this rule does not apply if part of the damaged goods has already been sold on. That exception itself does not count if the months the shipper has been under contract is 36 or less. And that last point is ignored if the amount named in this event is more than 8,000 EUR."
+ ],
+ [
+  "coldchain-all-hard-0~exception",
+  2,
+  "State RECOVERY, rule 2. Before: 2. If this event is a 'report', move to INTAKE and add the mark 'repeat claimant'. After: 2. If this event is a 'report', move to INTAKE and add the mark 'repeat claimant'. Exception: this rule does not apply if the file has the mark 'repeat claimant'."
+ ],
+ [
+  "coldchain-all-hard-0~rule",
+  2,
+  "State SENIOR REVIEW, rule 3. New rule: 3. If this event is a 'report', move to OFFER and add the mark 'shared fault'."
+ ],
+ [
+  "coldchain-checks-16-0~limit",
+  3,
+  "State OFFER, rule 5. Before: 5. If the declared value of the load is more than 40,000 EUR, move to RECOVERY. Exception: this rule does not apply if the file has the mark 'late notice'. After: 5. If the declared value of the load is more than 10,000 EUR, move to RECOVERY. Exception: this rule does not apply if the file has the mark 'late notice'."
+ ],
+ [
+  "coldchain-checks-16-0~exception",
+  2,
+  "State INTAKE, rule 2. Before: 2. If the file has the mark 'shared fault', stay in INTAKE and add the mark 'repeat claimant'. After: 2. If the file has the mark 'shared fault', stay in INTAKE and add the mark 'repeat claimant'. Exception: this rule does not apply if the temperature logger was restarted during the trip."
+ ],
+ [
+  "coldchain-checks-16-0~rule",
+  2,
+  "State OFFER, rule 10. New rule: 10. If the file does not have the mark 'repeat claimant', move to INTAKE and add the mark 'shared fault'."
+ ],
+ [
+  "coldchain-mid-0~limit",
+  2,
+  "State VALUATION, rule 4. Before: 4. If the amount named in this event is 4,000 EUR or less and this event is a 'inspection', move to RECOVERY. After: 4. If the amount named in this event is 12,000 EUR or less and this event is a 'inspection', move to RECOVERY."
+ ],
+ [
+  "coldchain-mid-0~exception",
+  9,
+  "State INTAKE, rule 2. Before: 2. If another company handled the goods on the way, move to RECOVERY and add the mark 'repeat claimant' and remove the mark 'shared fault'. After: 2. If another company handled the goods on the way, move to RECOVERY and add the mark 'repeat claimant' and remove the mark 'shared fault'. Exception: this rule does not apply if the number of pallets is 30 or less."
+ ],
+ [
+  "coldchain-mid-0~rule",
+  3,
+  "State ON HOLD, rule 5. New rule: 5. If the file has the mark 'repeat claimant' and the file does not have the mark 'shared fault', stay in ON HOLD."
+ ],
+ [
+  "coldchain-sensible-0~limit",
+  2,
+  "State INTAKE, rule 1. Before: 1. If the days since the previous event is more than 14, move to EVIDENCE and add the mark 'late notice'. Exception: this rule does not apply if the months the shipper has been under contract is more than 36. That exception itself does not count if the temperature logger was restarted during the trip. After: 1. If the days since the previous event is more than 21, move to EVIDENCE and add the mark 'late notice'. Exception: this rule does not apply if the months the shipper has been under contract is more than 36. That exception itself does not count if the temperature logger was restarted during the trip."
+ ],
+ [
+  "coldchain-sensible-0~exception",
+  2,
+  "State VALUATION, rule 1. Before: 1. If part of the damaged goods has already been sold on and the file does not have the mark 'capped', move to LIABILITY and add the mark 'capped'. After: 1. If part of the damaged goods has already been sold on and the file does not have the mark 'capped', move to LIABILITY and add the mark 'capped'. Exception: this rule does not apply if this event is a 'document'."
+ ],
+ [
+  "coldchain-sensible-0~rule",
+  2,
+  "State LIABILITY, rule 3. New rule: 3. If the file has been moved into ON HOLD at least 3 times before this event and the running total of all event amounts so far, this one included, is more than 32,000 EUR, move to VALUATION and add the mark 'shared fault'."
+ ],
+ [
+  "coldchain-text-messy-0~limit",
+  2,
+  "State EVIDENCE, rule 4. Before: 4. If the months the shipper has been under contract is more than 36, move to INTAKE and add the mark 'capped'. After: 4. If the months the shipper has been under contract is more than 24, move to INTAKE and add the mark 'capped'."
+ ],
+ [
+  "coldchain-text-messy-0~exception",
+  4,
+  "State COLD CHECK, rule 2. Before: 2. If the declared value of the load is more than 60,000 EUR, move to LIABILITY and add the mark 'late notice'. After: 2. If the declared value of the load is more than 60,000 EUR, move to LIABILITY and add the mark 'late notice'. Exception: this rule does not apply if the file does not have the mark 'repeat claimant'."
+ ],
+ [
+  "coldchain-text-messy-0~rule",
+  8,
+  "State INTAKE, rule 3. New rule: 3. If the driver was told about the cold problem before unloading, stay in INTAKE."
+ ],
+ [
+  "gensets-all-hard-0~limit",
+  3,
+  "State WRITE-OFF REVIEW, rule 12. Before: 12. If the number of generators on the job is 7 or less and the extra run hours reported in this event is more than 80, move to DAMAGE CHECK. After: 12. If the number of generators on the job is 2 or less and the extra run hours reported in this event is more than 80, move to DAMAGE CHECK."
+ ],
+ [
+  "gensets-all-hard-0~exception",
+  3,
+  "State WRITE-OFF REVIEW, rule 12. Before: 12. If the number of generators on the job is 7 or less and the extra run hours reported in this event is more than 80, move to DAMAGE CHECK. After: 12. If the number of generators on the job is 7 or less and the extra run hours reported in this event is more than 80, move to DAMAGE CHECK. Exception: this rule does not apply if the file has the mark 'deposit kept'."
+ ],
+ [
+  "gensets-all-hard-0~rule",
+  2,
+  "State PARKED, rule 4. New rule: 4. If the file does not have the mark 'disputed' and the number of generators on the job is 11 or less, move to RETURNED and add the mark 'key customer'."
+ ],
+ [
+  "gensets-checks-16-0~limit",
+  2,
+  "State MANAGER REVIEW, rule 3. Before: 3. If the file does not have the mark 'meter doubt' and the generator was moved to another site than agreed and the cost named in this event is more than 900 EUR, move to WRITE-OFF REVIEW and add the mark 'shared cost' and remove the mark 'disputed'. Exception: this rule does not apply if the agreed value of the hire job is 5,000 EUR or less. After: 3. If the file does not have the mark 'meter doubt' and the generator was moved to another site than agreed and the cost named in this event is more than 3,500 EUR, move to WRITE-OFF REVIEW and add the mark 'shared cost' and remove the mark 'disputed'. Exception: this rule does not apply if the agreed value of the hire job is 5,000 EUR or less."
+ ],
+ [
+  "gensets-checks-16-0~exception",
+  2,
+  "State DAMAGE CHECK, rule 4. Before: 4. If the cost named in this event is more than 900 EUR and the number of generators on the job is more than 4, move to RETURNED. After: 4. If the cost named in this event is more than 900 EUR and the number of generators on the job is more than 4, move to RETURNED. Exception: this rule does not apply if the distance to the site in km is more than 80."
+ ],
+ [
+  "gensets-checks-16-0~rule",
+  2,
+  "State RETURNED, rule 4. New rule: 4. If this event is a 'workshop note' and the service plan is 'full', move to DAMAGE CHECK and remove the mark 'deposit kept'."
+ ],
+ [
+  "gensets-mid-0~limit",
+  2,
+  "State RETURNED, rule 3. Before: 3. If the file does not have the mark 'meter doubt' and the cost named in this event is 3,500 EUR or less, stay in RETURNED. Exception: this rule does not apply if dirty or wrong fuel was found in the tank. After: 3. If the file does not have the mark 'meter doubt' and the cost named in this event is 250 EUR or less, stay in RETURNED. Exception: this rule does not apply if dirty or wrong fuel was found in the tank."
+ ],
+ [
+  "gensets-mid-0~exception",
+  2,
+  "State PARKED, rule 2. Before: 2. If the distance to the site in km is 150 or less and the customer agrees to pay for the damage, move to METER REVIEW and add the mark 'key customer'. After: 2. If the distance to the site in km is 150 or less and the customer agrees to pay for the damage, move to METER REVIEW and add the mark 'key customer'. Exception: this rule does not apply if the file does not have the mark 'disputed'."
+ ],
+ [
+  "gensets-mid-0~rule",
+  2,
+  "State COST SPLIT, rule 7. New rule: 7. If the file has the mark 'meter doubt' and the fuel type is 'diesel', move to METER REVIEW and add the mark 'key customer'."
+ ],
+ [
+  "gensets-text-messy-0~limit",
+  3,
+  "State DAMAGE CHECK, rule 3. Before: 3. If the agreed value of the hire job is 16,000 EUR or less, move to PARKED and add the mark 'meter doubt' and remove the mark 'key customer'. Exception: this rule does not apply if the distance to the site in km is 250 or less. After: 3. If the agreed value of the hire job is 5,000 EUR or less, move to PARKED and add the mark 'meter doubt' and remove the mark 'key customer'. Exception: this rule does not apply if the distance to the site in km is 250 or less."
+ ],
+ [
+  "gensets-text-messy-0~exception",
+  2,
+  "State DAMAGE CHECK, rule 4. Before: 4. If the generator was moved to another site than agreed, move to PARKED and add the mark 'key customer'. After: 4. If the generator was moved to another site than agreed, move to PARKED and add the mark 'key customer'. Exception: this rule does not apply if the file has the mark 'key customer'."
+ ],
+ [
+  "gensets-text-messy-0~rule",
+  3,
+  "State METER REVIEW, rule 1. New rule: 1. If this event is a 'workshop note', move to DAMAGE CHECK."
+ ]
+]

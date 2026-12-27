@@ -1,0 +1,5790 @@
+{
+"test": [
+{
+"id": "gensets-checks-3-1#0",
+"fields": {
+"job_value": 20673,
+"units": 8,
+"site_km": 202,
+"customer": "hospital",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 2584,
+"run_hours": 172,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. Microbial growth was present throughout the fuel tank when the unit came back to the depot. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5536,
+"run_hours": 132,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Contact person is on leave until Monday. Our original control panel was taken out at the site and another one was installed.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2856,
+"run_hours": 130,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "No agreement was reached; the customer firmly rejects the claim for damage. Serial numbers show that the radiator was exchanged by site personnel during the hire. The hirer reports no outages and no consequences to claim for. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2326,
+"run_hours": 147,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. Their manager stated that they will not be paying for repairs to the canopy. Yard was busy, sorry for the short note. Because the electricity failed during the hire, the customer's concrete pour was ruined.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 254,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Job card attached. Their accounts department has issued a purchase order to cover the damage repairs. Our technician confirmed that the tank interior was spotless and the diesel was good. Inspection shows that no component was substituted during the hire.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3591,
+"run_hours": 2,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The hirer returned the damage form unsigned with a letter refusing any charge. Paint scratched on one corner, normal wear. We asked the customer about losses from power failure and they said there were none. Our technician confirmed that the tank interior was spotless and the diesel was good.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#1",
+"fields": {
+"job_value": 10634,
+"units": 1,
+"site_km": 348,
+"customer": "festival",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 4135,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. We asked the customer about losses from power failure and they said there were none. Our original control panel was taken out at the site and another one was installed. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 148,
+"run_hours": 152,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Paint scratched on one corner, normal wear. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Every seal on the panel and engine cover was intact and all original parts were in place.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5754,
+"run_hours": 60,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "The laboratory found the tank sample to be within specification in every respect. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Serial numbers show that the radiator was exchanged by site personnel during the hire. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2081,
+"run_hours": 56,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "We checked for exchanged components and found none. Contact person is on leave until Monday. We checked for water in the fuel and there was none. The customer does not dispute the damage charge and has consented to payment. Loss of power from our set spoiled a full batch of the customer's vaccines.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5415,
+"run_hours": 173,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Their manager stated that they will not be paying for repairs to the canopy. Because the electricity failed during the hire, the customer's concrete pour was ruined. Inspection shows that no component was substituted during the hire. Job card attached.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4834,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Our technician confirmed that the tank interior was spotless and the diesel was good. Photos are on the shared drive. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#2",
+"fields": {
+"job_value": 9000,
+"units": 4,
+"site_km": 180,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 2265,
+"run_hours": 170,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Serial numbers show that the radiator was exchanged by site personnel during the hire. Job card attached. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The customer's driver filled the tank with the wrong fuel, and we found it at collection.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5487,
+"run_hours": 7,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Contact person is on leave until Monday. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Inspection result: tank contents failed the cleanliness check because of mud and water.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2001,
+"run_hours": 33,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. Contact person is on leave until Monday. The site foreman admitted that his team had substituted the water pump with a used one. Inspection result: tank contents failed the cleanliness check because of mud and water.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4639,
+"run_hours": 127,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "We checked for exchanged components and found none. We checked for water in the fuel and there was none. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5405,
+"run_hours": 119,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Contact person is on leave until Monday. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5522,
+"run_hours": 19,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Photos are on the shared drive. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Microbial growth was present throughout the fuel tank when the unit came back to the depot.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-3-1#3",
+"fields": {
+"job_value": 6889,
+"units": 11,
+"site_km": 317,
+"customer": "festival",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 499,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. The correct fuel was used throughout the hire and the tank came back clean. Contact person is on leave until Monday. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The set stopped once, but the customer had no loss because their backup supply took over.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2899,
+"run_hours": 143,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. Inspection result: tank contents failed the cleanliness check because of mud and water. Photos are on the shared drive. No agreement was reached; the customer firmly rejects the claim for damage. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 901,
+"run_hours": 46,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Inspection shows that no component was substituted during the hire. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Keys are on the board. The laboratory found the tank sample to be within specification in every respect. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1528,
+"run_hours": 116,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. Loss of power from our set spoiled a full batch of the customer's vaccines. The hirer returned the damage form unsigned with a letter refusing any charge.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2191,
+"run_hours": 144,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The hirer reports no outages and no consequences to claim for. Microbial growth was present throughout the fuel tank when the unit came back to the depot. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Checked against the hire sheet. A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5503,
+"run_hours": 11,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "No stock, equipment or trade was lost through any failure of the electricity supply. Photos are on the shared drive. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#4",
+"fields": {
+"job_value": 5000,
+"units": 11,
+"site_km": 1,
+"customer": "builder",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3755,
+"run_hours": 59,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "We checked for water in the fuel and there was none. A worker on site fitted a different circuit breaker in place of the one we supplied. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Called back, no answer first time.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4747,
+"run_hours": 69,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "No stock, equipment or trade was lost through any failure of the electricity supply. We checked for exchanged components and found none. Microbial growth was present throughout the fuel tank when the unit came back to the depot. Keys are on the board. No agreement was reached; the customer firmly rejects the claim for damage.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4494,
+"run_hours": 85,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Our original control panel was taken out at the site and another one was installed. Loss of power from our set spoiled a full batch of the customer's vaccines. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1438,
+"run_hours": 28,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Their manager stated that they will not be paying for repairs to the canopy. We checked for water in the fuel and there was none. A worker on site fitted a different circuit breaker in place of the one we supplied. Called back, no answer first time. Loss of power from our set spoiled a full batch of the customer's vaccines.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5815,
+"run_hours": 13,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The hirer acknowledged responsibility for the broken door and will settle the repair bill. Job card attached. Loss of power from our set spoiled a full batch of the customer's vaccines. The customer's driver filled the tank with the wrong fuel, and we found it at collection.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 684,
+"run_hours": 123,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "No agreement was reached; the customer firmly rejects the claim for damage. Because the electricity failed during the hire, the customer's concrete pour was ruined. The laboratory found the tank sample to be within specification in every respect. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#5",
+"fields": {
+"job_value": 4999,
+"units": 10,
+"site_km": 352,
+"customer": "festival",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 2643,
+"run_hours": 41,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Yard was busy, sorry for the short note. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. No agreement was reached; the customer firmly rejects the claim for damage. The set stopped once, but the customer had no loss because their backup supply took over.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2845,
+"run_hours": 65,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Inspection shows that no component was substituted during the hire. No agreement was reached; the customer firmly rejects the claim for damage. The set stopped once, but the customer had no loss because their backup supply took over. We checked for water in the fuel and there was none. Job card attached.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3241,
+"run_hours": 115,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. We asked the customer to pay for the damage and they said no. Contact person is on leave until Monday. Inspection shows that no component was substituted during the hire. Because the electricity failed during the hire, the customer's concrete pour was ruined.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3373,
+"run_hours": 79,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Job card attached. We asked the customer about losses from power failure and they said there were none. Their manager stated that they will not be paying for repairs to the canopy. The customer's driver filled the tank with the wrong fuel, and we found it at collection. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4916,
+"run_hours": 92,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "The hirer acknowledged responsibility for the broken door and will settle the repair bill. The customer had to close the shop and lost trade when the generator went down. A worker on site fitted a different circuit breaker in place of the one we supplied. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 906,
+"run_hours": 123,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"deposit kept",
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#6",
+"fields": {
+"job_value": 13515,
+"units": 6,
+"site_km": 150,
+"customer": "film crew",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 514,
+"run_hours": 43,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. We asked the customer about losses from power failure and they said there were none. Job card attached. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3823,
+"run_hours": 67,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Contact person is on leave until Monday. The site team did not remove or fit any parts on the set. Loss of power from our set spoiled a full batch of the customer's vaccines. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5981,
+"run_hours": 121,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. We asked the customer to pay for the damage and they said no.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1605,
+"run_hours": 80,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The customer's driver filled the tank with the wrong fuel, and we found it at collection. The hirer returned the damage form unsigned with a letter refusing any charge. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2821,
+"run_hours": 81,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Inspection result: tank contents failed the cleanliness check because of mud and water. We asked the customer about losses from power failure and they said there were none. The site foreman admitted that his team had substituted the water pump with a used one. Their manager stated that they will not be paying for repairs to the canopy. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2000,
+"run_hours": 9,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The hirer reports no outages and no consequences to claim for. Every seal on the panel and engine cover was intact and all original parts were in place. Contact person is on leave until Monday. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#7",
+"fields": {
+"job_value": 5000,
+"units": 1,
+"site_km": 61,
+"customer": "hospital",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3231,
+"run_hours": 117,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Keys are on the board. The customer's driver filled the tank with the wrong fuel, and we found it at collection. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 689,
+"run_hours": 121,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. Loss of power from our set spoiled a full batch of the customer's vaccines. Contact person is on leave until Monday. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 258,
+"run_hours": 193,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Paint scratched on one corner, normal wear. Serial numbers show that the radiator was exchanged by site personnel during the hire. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3807,
+"run_hours": 97,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "We asked the customer to pay for the damage and they said no. Every seal on the panel and engine cover was intact and all original parts were in place. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3500,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. Yard was busy, sorry for the short note. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2374,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "The hirer reports no outages and no consequences to claim for. Photos are on the shared drive. Serial numbers show that the radiator was exchanged by site personnel during the hire. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#8",
+"fields": {
+"job_value": 1500,
+"units": 12,
+"site_km": 80,
+"customer": "builder",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 4780,
+"run_hours": 78,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. A worker on site fitted a different circuit breaker in place of the one we supplied. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\".",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3486,
+"run_hours": 91,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The site team did not remove or fit any parts on the set. Job card attached.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 3655,
+"run_hours": 109,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Yard was busy, sorry for the short note. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5577,
+"run_hours": 40,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. Checked against the hire sheet. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4007,
+"run_hours": 65,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The site foreman admitted that his team had substituted the water pump with a used one. The set stopped once, but the customer had no loss because their backup supply took over. Job card attached. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Microbial growth was present throughout the fuel tank when the unit came back to the depot.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5448,
+"run_hours": 79,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "The correct fuel was used throughout the hire and the tank came back clean. The site foreman admitted that his team had substituted the water pump with a used one. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#9",
+"fields": {
+"job_value": 18340,
+"units": 4,
+"site_km": 73,
+"customer": "hospital",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 2523,
+"run_hours": 172,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "No agreement was reached; the customer firmly rejects the claim for damage. Because the electricity failed during the hire, the customer's concrete pour was ruined. Inspection result: tank contents failed the cleanliness check because of mud and water. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 606,
+"run_hours": 10,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Checked against the hire sheet. A worker on site fitted a different circuit breaker in place of the one we supplied. Microbial growth was present throughout the fuel tank when the unit came back to the depot. The customer had to close the shop and lost trade when the generator went down. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3841,
+"run_hours": 135,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet. Our technician confirmed that the tank interior was spotless and the diesel was good. Because the electricity failed during the hire, the customer's concrete pour was ruined. The hirer returned the damage form unsigned with a letter refusing any charge.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4863,
+"run_hours": 190,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "We checked for exchanged components and found none. The customer's driver filled the tank with the wrong fuel, and we found it at collection. Yard was busy, sorry for the short note. The customer does not dispute the damage charge and has consented to payment. The customer had to close the shop and lost trade when the generator went down.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4790,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. The set stopped once, but the customer had no loss because their backup supply took over. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2265,
+"run_hours": 73,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The laboratory found the tank sample to be within specification in every respect. The customer had to close the shop and lost trade when the generator went down. Contact person is on leave until Monday. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#10",
+"fields": {
+"job_value": 1763,
+"units": 10,
+"site_km": 244,
+"customer": "hospital",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 4186,
+"run_hours": 77,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. Contact person is on leave until Monday. Inspection shows that no component was substituted during the hire.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1011,
+"run_hours": 128,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. No stock, equipment or trade was lost through any failure of the electricity supply. Paint scratched on one corner, normal wear. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The laboratory found the tank sample to be within specification in every respect.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3500,
+"run_hours": 9,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Paint scratched on one corner, normal wear. No stock, equipment or trade was lost through any failure of the electricity supply. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Inspection result: tank contents failed the cleanliness check because of mud and water.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2001,
+"run_hours": 121,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "The site foreman admitted that his team had substituted the water pump with a used one. Keys are on the board. We checked for water in the fuel and there was none. No agreement was reached; the customer firmly rejects the claim for damage.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4231,
+"run_hours": 2,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Keys are on the board. The hirer returned the damage form unsigned with a letter refusing any charge. Serial numbers show that the radiator was exchanged by site personnel during the hire. The set stopped once, but the customer had no loss because their backup supply took over.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5464,
+"run_hours": 47,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Job card attached. The set stopped once, but the customer had no loss because their backup supply took over. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"key customer",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#11",
+"fields": {
+"job_value": 21498,
+"units": 8,
+"site_km": 247,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 5686,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. The hirer reports no outages and no consequences to claim for. Paint scratched on one corner, normal wear. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1714,
+"run_hours": 130,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "We checked for water in the fuel and there was none. Inspection shows that no component was substituted during the hire. Loss of power from our set spoiled a full batch of the customer's vaccines. Paint scratched on one corner, normal wear. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4229,
+"run_hours": 114,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. Every seal on the panel and engine cover was intact and all original parts were in place. No stock, equipment or trade was lost through any failure of the electricity supply.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 244,
+"run_hours": 29,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Our technician confirmed that the tank interior was spotless and the diesel was good. The set stopped once, but the customer had no loss because their backup supply took over.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4593,
+"run_hours": 92,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. The customer does not dispute the damage charge and has consented to payment. Called back, no answer first time.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1631,
+"run_hours": 165,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. Serial numbers show that the radiator was exchanged by site personnel during the hire. The customer's driver filled the tank with the wrong fuel, and we found it at collection. Paint scratched on one corner, normal wear. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"deposit kept",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#12",
+"fields": {
+"job_value": 1499,
+"units": 4,
+"site_km": 275,
+"customer": "builder",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 5740,
+"run_hours": 104,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "No agreement was reached; the customer firmly rejects the claim for damage. A worker on site fitted a different circuit breaker in place of the one we supplied. Yard was busy, sorry for the short note. The customer's driver filled the tank with the wrong fuel, and we found it at collection. The customer had to close the shop and lost trade when the generator went down.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 195,
+"run_hours": 46,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Microbial growth was present throughout the fuel tank when the unit came back to the depot. Contact person is on leave until Monday. Because the electricity failed during the hire, the customer's concrete pour was ruined. The hirer returned the damage form unsigned with a letter refusing any charge. Our original control panel was taken out at the site and another one was installed.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 899,
+"run_hours": 40,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The site foreman admitted that his team had substituted the water pump with a used one. Checked against the hire sheet. Their manager stated that they will not be paying for repairs to the canopy. Microbial growth was present throughout the fuel tank when the unit came back to the depot.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1761,
+"run_hours": 98,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Yard was busy, sorry for the short note. We checked for exchanged components and found none. Inspection result: tank contents failed the cleanliness check because of mud and water. Their accounts department has issued a purchase order to cover the damage repairs. No stock, equipment or trade was lost through any failure of the electricity supply.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1317,
+"run_hours": 121,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The customer's driver filled the tank with the wrong fuel, and we found it at collection. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Yard was busy, sorry for the short note. No stock, equipment or trade was lost through any failure of the electricity supply. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1440,
+"run_hours": 20,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Inspection result: tank contents failed the cleanliness check because of mud and water. The site team did not remove or fit any parts on the set. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#13",
+"fields": {
+"job_value": 4999,
+"units": 10,
+"site_km": 30,
+"customer": "hospital",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3909,
+"run_hours": 80,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "We checked for exchanged components and found none. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. Keys are on the board.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 915,
+"run_hours": 42,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. The laboratory found the tank sample to be within specification in every respect. Their accounts department has issued a purchase order to cover the damage repairs. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3794,
+"run_hours": 35,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The correct fuel was used throughout the hire and the tank came back clean. The customer does not dispute the damage charge and has consented to payment. The hirer reports no outages and no consequences to claim for. Job card attached. We checked for exchanged components and found none.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1557,
+"run_hours": 52,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Keys are on the board. The laboratory found the tank sample to be within specification in every respect. The hirer reports no outages and no consequences to claim for. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3408,
+"run_hours": 150,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The site team did not remove or fit any parts on the set. Because the electricity failed during the hire, the customer's concrete pour was ruined. Job card attached.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5697,
+"run_hours": 120,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Contact person is on leave until Monday. The customer's driver filled the tank with the wrong fuel, and we found it at collection. The site team did not remove or fit any parts on the set. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-3-1#14",
+"fields": {
+"job_value": 22070,
+"units": 3,
+"site_km": 79,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 51,
+"run_hours": 10,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Keys are on the board. The correct fuel was used throughout the hire and the tank came back clean. The site team did not remove or fit any parts on the set. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5690,
+"run_hours": 81,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. The hirer reports no outages and no consequences to claim for. We checked for water in the fuel and there was none. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3945,
+"run_hours": 146,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The site team did not remove or fit any parts on the set. The customer's driver filled the tank with the wrong fuel, and we found it at collection. Called back, no answer first time.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3074,
+"run_hours": 30,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Photos are on the shared drive. Our technician confirmed that the tank interior was spotless and the diesel was good. We asked the customer to pay for the damage and they said no. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4229,
+"run_hours": 147,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "We asked the customer to pay for the damage and they said no. Keys are on the board. The customer had to close the shop and lost trade when the generator went down. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 114,
+"run_hours": 131,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Our original control panel was taken out at the site and another one was installed. The hirer reports no outages and no consequences to claim for. Contact person is on leave until Monday. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#15",
+"fields": {
+"job_value": 4999,
+"units": 12,
+"site_km": 150,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 1761,
+"run_hours": 115,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Yard was busy, sorry for the short note. The customer's driver filled the tank with the wrong fuel, and we found it at collection. Because the electricity failed during the hire, the customer's concrete pour was ruined. A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 250,
+"run_hours": 115,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Because the electricity failed during the hire, the customer's concrete pour was ruined. We checked for exchanged components and found none. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5747,
+"run_hours": 168,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Keys are on the board. We asked the customer about losses from power failure and they said there were none.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 1698,
+"run_hours": 144,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. Their manager stated that they will not be paying for repairs to the canopy. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1662,
+"run_hours": 60,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Job card attached.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2013,
+"run_hours": 161,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Job card attached. Serial numbers show that the radiator was exchanged by site personnel during the hire. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#16",
+"fields": {
+"job_value": 8845,
+"units": 7,
+"site_km": 159,
+"customer": "festival",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 945,
+"run_hours": 123,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Paint scratched on one corner, normal wear. The customer had to close the shop and lost trade when the generator went down. The customer does not dispute the damage charge and has consented to payment. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1184,
+"run_hours": 165,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "We asked the customer about losses from power failure and they said there were none. We asked the customer to pay for the damage and they said no. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 70,
+"run_hours": 194,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. Yard was busy, sorry for the short note. We checked for water in the fuel and there was none. The customer had to close the shop and lost trade when the generator went down.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3444,
+"run_hours": 93,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. Yard was busy, sorry for the short note. A worker on site fitted a different circuit breaker in place of the one we supplied. The set stopped once, but the customer had no loss because their backup supply took over.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5809,
+"run_hours": 190,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2109,
+"run_hours": 73,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. No stock, equipment or trade was lost through any failure of the electricity supply. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#17",
+"fields": {
+"job_value": 9604,
+"units": 12,
+"site_km": 397,
+"customer": "hospital",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 432,
+"run_hours": 56,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Keys are on the board. Loss of power from our set spoiled a full batch of the customer's vaccines. Serial numbers show that the radiator was exchanged by site personnel during the hire. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 4727,
+"run_hours": 180,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. Our original control panel was taken out at the site and another one was installed. We checked for water in the fuel and there was none.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 900,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The hirer reports no outages and no consequences to claim for. The site team did not remove or fit any parts on the set. The laboratory found the tank sample to be within specification in every respect.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3208,
+"run_hours": 157,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "We asked the customer to pay for the damage and they said no. We checked for water in the fuel and there was none. Because the electricity failed during the hire, the customer's concrete pour was ruined. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2606,
+"run_hours": 136,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. The customer had to close the shop and lost trade when the generator went down. Contact person is on leave until Monday. Inspection shows that no component was substituted during the hire.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5694,
+"run_hours": 176,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Called back, no answer first time. Every seal on the panel and engine cover was intact and all original parts were in place. Inspection result: tank contents failed the cleanliness check because of mud and water. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#18",
+"fields": {
+"job_value": 8319,
+"units": 7,
+"site_km": 81,
+"customer": "hospital",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 1451,
+"run_hours": 59,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The customer's driver filled the tank with the wrong fuel, and we found it at collection. Checked against the hire sheet. No stock, equipment or trade was lost through any failure of the electricity supply. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5934,
+"run_hours": 69,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Paint scratched on one corner, normal wear. The customer's driver filled the tank with the wrong fuel, and we found it at collection. Inspection shows that no component was substituted during the hire. Their accounts department has issued a purchase order to cover the damage repairs. The set stopped once, but the customer had no loss because their backup supply took over.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 251,
+"run_hours": 5,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. The customer does not dispute the damage charge and has consented to payment. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 393,
+"run_hours": 48,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Serial numbers show that the radiator was exchanged by site personnel during the hire. No agreement was reached; the customer firmly rejects the claim for damage. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3501,
+"run_hours": 183,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The customer's driver filled the tank with the wrong fuel, and we found it at collection. Because the electricity failed during the hire, the customer's concrete pour was ruined. Called back, no answer first time.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 251,
+"run_hours": 75,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#19",
+"fields": {
+"job_value": 8921,
+"units": 11,
+"site_km": 314,
+"customer": "festival",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3965,
+"run_hours": 95,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. Our original control panel was taken out at the site and another one was installed. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The customer had to close the shop and lost trade when the generator went down.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 3113,
+"run_hours": 48,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Job card attached. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. No stock, equipment or trade was lost through any failure of the electricity supply. A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2554,
+"run_hours": 144,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Keys are on the board. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3905,
+"run_hours": 102,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Checked against the hire sheet. Microbial growth was present throughout the fuel tank when the unit came back to the depot. The customer had to close the shop and lost trade when the generator went down.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 250,
+"run_hours": 183,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. The customer does not dispute the damage charge and has consented to payment. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3370,
+"run_hours": 170,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Keys are on the board. We asked the customer to pay for the damage and they said no. The customer had to close the shop and lost trade when the generator went down.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"deposit kept",
+"shared cost"
+]
+}
+}
+],
+"practice": [
+{
+"id": "gensets-checks-3-1#0",
+"fields": {
+"job_value": 20235,
+"units": 3,
+"site_km": 316,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1356,
+"run_hours": 186,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Paint scratched on one corner, normal wear. A power cut while the set was on hire forced the customer to cancel a paid event. Serial numbers of the battery, alternator and controller all match our delivery record. The site manager approved the repair quote and authorised us to charge their account.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2816,
+"run_hours": 102,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. The hirer's servers were damaged because the power supply dropped out during the hire. The site manager approved the repair quote and authorised us to charge their account. Keys are on the board. All parts on the returned generator are the originals we supplied.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5931,
+"run_hours": 111,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The customer has declined the repair quote and does not accept liability. The fuel sample taken from the tank contained water and a thick layer of sediment. The customer's electrician replaced the voltage regulator on site without telling us. Photos are on the shared drive. There was no power cut at any time during the hire.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1637,
+"run_hours": 198,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The site manager approved the repair quote and authorised us to charge their account. Keys are on the board. The generator ran without interruption and the customer suffered no loss.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 163,
+"run_hours": 11,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Photos are on the shared drive. The customer refuses to pay for the damage. There was no power cut at any time during the hire. The battery fitted to the returned generator is not ours; the site crew exchanged it. On return inspection we found contaminated diesel in the generator's tank.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2740,
+"run_hours": 104,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The customer has declined the repair quote and does not accept liability. The hirer's servers were damaged because the power supply dropped out during the hire. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "FUEL CHECK",
+"marks": [
+"deposit kept",
+"disputed",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#1",
+"fields": {
+"job_value": 19365,
+"units": 1,
+"site_km": 136,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 2146,
+"run_hours": 19,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Paint scratched on one corner, normal wear. Client denies all responsibility for the dent and will not cover the repair. The customer confirmed that no parts were changed while the generator was with them. Fuel sample passed all checks: no water, no sediment, right fuel type.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1758,
+"run_hours": 41,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. Paint scratched on one corner, normal wear. No contamination of any kind was found in the generator's fuel tank. The hirer confirmed that their mechanic changed the starter motor while the set was on site.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5508,
+"run_hours": 5,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The fuel in the tank was tested on return and found to be clean diesel. All parts on the returned generator are the originals we supplied. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1138,
+"run_hours": 94,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "The customer suffered a production loss when the generator stopped supplying power. Paint scratched on one corner, normal wear. The customer's electrician replaced the voltage regulator on site without telling us. The fuel in the tank was tested on return and found to be clean diesel.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 989,
+"run_hours": 64,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The generator failed during the hire and the customer lost all the food in their cold store. Checked against the hire sheet. No contamination of any kind was found in the generator's fuel tank. Client denies all responsibility for the dent and will not cover the repair. The customer confirmed that no parts were changed while the generator was with them.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1340,
+"run_hours": 87,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "A power cut while the set was on hire forced the customer to cancel a paid event. Photos are on the shared drive. Client denies all responsibility for the dent and will not cover the repair. All parts on the returned generator are the originals we supplied.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#2",
+"fields": {
+"job_value": 5032,
+"units": 14,
+"site_km": 182,
+"customer": "festival",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 4945,
+"run_hours": 81,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The customer confirmed that no parts were changed while the generator was with them. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. Job card attached.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 899,
+"run_hours": 12,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The customer refuses to pay for the damage. Called back, no answer first time.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5469,
+"run_hours": 115,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The generator failed during the hire and the customer lost all the food in their cold store. On return inspection we found contaminated diesel in the generator's tank. Nobody on site replaced or exchanged any component of the machine. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 389,
+"run_hours": 83,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Yard was busy, sorry for the short note. The customer confirmed that no parts were changed while the generator was with them. There was no power cut at any time during the hire. Client accepts full liability for the dented canopy and asks us to invoice them. The fuel sample taken from the tank contained water and a thick layer of sediment.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 145,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Power was supplied continuously, and nothing of the customer's was affected. Checked against the hire sheet. We received a signed damage form in which the hirer agrees to cover the repair cost.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 64,
+"run_hours": 106,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Petrol had been put into the diesel tank and was still there when we collected the set. Keys are on the board. The customer refuses to pay for the damage.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#3",
+"fields": {
+"job_value": 1500,
+"units": 6,
+"site_km": 81,
+"customer": "builder",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 696,
+"run_hours": 93,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Site staff removed our alternator belt and fitted one of their own. We received a signed damage form in which the hirer agrees to cover the repair cost. Photos are on the shared drive. The customer suffered a production loss when the generator stopped supplying power.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5817,
+"run_hours": 119,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Checked against the hire sheet. Client accepts full liability for the dented canopy and asks us to invoice them. Serial numbers of the battery, alternator and controller all match our delivery record. There was no power cut at any time during the hire. The fuel sample taken from the tank contained water and a thick layer of sediment.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4285,
+"run_hours": 141,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. The hirer's servers were damaged because the power supply dropped out during the hire. Keys are on the board. Serial numbers of the battery, alternator and controller all match our delivery record.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 3104,
+"run_hours": 87,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The battery fitted to the returned generator is not ours; the site crew exchanged it. Yard was busy, sorry for the short note. On return inspection we found contaminated diesel in the generator's tank.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2921,
+"run_hours": 35,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The hirer disputes the damage charge and has rejected our invoice in writing. A power cut while the set was on hire forced the customer to cancel a paid event. The customer's electrician replaced the voltage regulator on site without telling us. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. Job card attached.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3803,
+"run_hours": 109,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Contact person is on leave until Monday. We received a signed damage form in which the hirer agrees to cover the repair cost. The hirer confirmed that their mechanic changed the starter motor while the set was on site.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#4",
+"fields": {
+"job_value": 18996,
+"units": 1,
+"site_km": 63,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 437,
+"run_hours": 32,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The site manager approved the repair quote and authorised us to charge their account. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. Nobody on site replaced or exchanged any component of the machine. Called back, no answer first time.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 230,
+"run_hours": 165,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The hirer disputes the damage charge and has rejected our invoice in writing. The generator ran without interruption and the customer suffered no loss. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2152,
+"run_hours": 4,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Petrol had been put into the diesel tank and was still there when we collected the set. The hirer confirmed that their mechanic changed the starter motor while the set was on site. Keys are on the board.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5488,
+"run_hours": 155,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Nobody on site replaced or exchanged any component of the machine. Fuel sample passed all checks: no water, no sediment, right fuel type. The customer refuses to pay for the damage. The hirer's servers were damaged because the power supply dropped out during the hire. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4742,
+"run_hours": 8,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Site staff removed our alternator belt and fitted one of their own. Paint scratched on one corner, normal wear. On return inspection we found contaminated diesel in the generator's tank.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5646,
+"run_hours": 189,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Paint scratched on one corner, normal wear. Client accepts full liability for the dented canopy and asks us to invoice them. The hirer's servers were damaged because the power supply dropped out during the hire.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-checks-3-1#5",
+"fields": {
+"job_value": 17122,
+"units": 5,
+"site_km": 78,
+"customer": "festival",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 278,
+"run_hours": 137,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The hirer confirmed that their mechanic changed the starter motor while the set was on site. The hirer's servers were damaged because the power supply dropped out during the hire. The hirer disputes the damage charge and has rejected our invoice in writing. On return inspection we found contaminated diesel in the generator's tank. Called back, no answer first time.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2902,
+"run_hours": 147,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "On return inspection we found contaminated diesel in the generator's tank. A power cut while the set was on hire forced the customer to cancel a paid event. The customer has confirmed in writing that they will pay for the damage. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2714,
+"run_hours": 190,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The battery fitted to the returned generator is not ours; the site crew exchanged it. The customer has confirmed in writing that they will pay for the damage. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. Photos are on the shared drive. The customer suffered a production loss when the generator stopped supplying power.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3355,
+"run_hours": 92,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "The customer has confirmed in writing that they will pay for the damage. Keys are on the board. The customer confirmed that no parts were changed while the generator was with them.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 446,
+"run_hours": 71,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. The hirer's servers were damaged because the power supply dropped out during the hire. The hirer confirmed that their mechanic changed the starter motor while the set was on site. Client accepts full liability for the dented canopy and asks us to invoice them. The tank was inspected at collection and contained only the correct grade of fuel.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4583,
+"run_hours": 112,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Serial numbers of the battery, alternator and controller all match our delivery record. Paint scratched on one corner, normal wear. Client denies all responsibility for the dent and will not cover the repair.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#6",
+"fields": {
+"job_value": 8120,
+"units": 11,
+"site_km": 385,
+"customer": "festival",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 41,
+"run_hours": 88,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. The customer's electrician replaced the voltage regulator on site without telling us. Client denies all responsibility for the dent and will not cover the repair.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4105,
+"run_hours": 156,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Checked against the hire sheet. The customer suffered a production loss when the generator stopped supplying power. Site staff removed our alternator belt and fitted one of their own. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5795,
+"run_hours": 82,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The fuel sample taken from the tank contained water and a thick layer of sediment. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5543,
+"run_hours": 20,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Petrol had been put into the diesel tank and was still there when we collected the set. The customer's electrician replaced the voltage regulator on site without telling us. Keys are on the board. Client denies all responsibility for the dent and will not cover the repair.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1311,
+"run_hours": 99,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The hirer's servers were damaged because the power supply dropped out during the hire. On return inspection we found contaminated diesel in the generator's tank. The hirer disputes the damage charge and has rejected our invoice in writing. Keys are on the board. All parts on the returned generator are the originals we supplied.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3905,
+"run_hours": 179,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "All parts on the returned generator are the originals we supplied. A power cut while the set was on hire forced the customer to cancel a paid event. On return inspection we found contaminated diesel in the generator's tank. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#7",
+"fields": {
+"job_value": 4340,
+"units": 16,
+"site_km": 218,
+"customer": "festival",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 3739,
+"run_hours": 30,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Job card attached. The site manager approved the repair quote and authorised us to charge their account. The customer's electrician replaced the voltage regulator on site without telling us. Power was supplied continuously, and nothing of the customer's was affected.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2524,
+"run_hours": 137,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. On return inspection we found contaminated diesel in the generator's tank. Paint scratched on one corner, normal wear. Site staff removed our alternator belt and fitted one of their own.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4376,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. Called back, no answer first time. The customer confirmed that no parts were changed while the generator was with them.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 711,
+"run_hours": 200,
+"facts": {
+"customer_accepts": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Job card attached. The site manager approved the repair quote and authorised us to charge their account. The generator ran without interruption and the customer suffered no loss. On return inspection we found contaminated diesel in the generator's tank. The customer's electrician replaced the voltage regulator on site without telling us.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1660,
+"run_hours": 77,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "On return inspection we found contaminated diesel in the generator's tank. The generator failed during the hire and the customer lost all the food in their cold store. Keys are on the board.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1927,
+"run_hours": 165,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Keys are on the board. The generator ran without interruption and the customer suffered no loss. Client denies all responsibility for the dent and will not cover the repair. The fuel in the tank was tested on return and found to be clean diesel.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"shared cost"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#8",
+"fields": {
+"job_value": 4990,
+"units": 14,
+"site_km": 93,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 3918,
+"run_hours": 127,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Job card attached. On return inspection we found contaminated diesel in the generator's tank. The generator failed during the hire and the customer lost all the food in their cold store.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5466,
+"run_hours": 121,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. The customer confirmed that the short outage did not cause them any damage or cost. The customer has declined the repair quote and does not accept liability.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4184,
+"run_hours": 88,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Site staff removed our alternator belt and fitted one of their own. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2558,
+"run_hours": 148,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "A power cut while the set was on hire forced the customer to cancel a paid event. The battery fitted to the returned generator is not ours; the site crew exchanged it. Fuel sample passed all checks: no water, no sediment, right fuel type. Checked against the hire sheet. The customer has confirmed in writing that they will pay for the damage.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 876,
+"run_hours": 56,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Petrol had been put into the diesel tank and was still there when we collected the set. The customer has confirmed in writing that they will pay for the damage. The generator failed during the hire and the customer lost all the food in their cold store. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3500,
+"run_hours": 150,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet. The tank was inspected at collection and contained only the correct grade of fuel.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-checks-3-1#9",
+"fields": {
+"job_value": 1095,
+"units": 16,
+"site_km": 115,
+"customer": "film crew",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 2000,
+"run_hours": 78,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "A power cut while the set was on hire forced the customer to cancel a paid event. On return inspection we found contaminated diesel in the generator's tank. Yard was busy, sorry for the short note. The site manager approved the repair quote and authorised us to charge their account. All parts on the returned generator are the originals we supplied.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2973,
+"run_hours": 118,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "The customer suffered a production loss when the generator stopped supplying power. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. Job card attached.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 341,
+"run_hours": 200,
+"facts": {
+"customer_accepts": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "We received a signed damage form in which the hirer agrees to cover the repair cost. A power cut while the set was on hire forced the customer to cancel a paid event. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4196,
+"run_hours": 143,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The customer refuses to pay for the damage. The fuel sample taken from the tank contained water and a thick layer of sediment. Job card attached. Site staff removed our alternator belt and fitted one of their own.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2543,
+"run_hours": 34,
+"facts": {
+"customer_accepts": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "The hirer disputes the damage charge and has rejected our invoice in writing. Petrol had been put into the diesel tank and was still there when we collected the set. The hirer confirmed that their mechanic changed the starter motor while the set was on site. A power cut while the set was on hire forced the customer to cancel a paid event. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 729,
+"run_hours": 154,
+"facts": {
+"customer_accepts": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Keys are on the board. The customer's electrician replaced the voltage regulator on site without telling us. On return inspection we found contaminated diesel in the generator's tank.",
+"src": {
+"customer_accepts": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "FUEL CHECK",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "FUEL CHECK",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"meter doubt"
+]
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed"
+]
+}
+}
+]
+}

@@ -1,0 +1,4427 @@
+{
+"test": [
+{
+"id": "coldchain-text-fields-1#0",
+"fields": {
+"declared_value": 51296,
+"pallets": 20,
+"contract_months": 45,
+"lane": "air",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 14858,
+"gap_days": 11,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 9408,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 1974,
+"gap_days": 1,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 1500,
+"gap_days": 29,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 17023,
+"gap_days": 33,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 18781,
+"gap_days": 5,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": [
+"logger gap"
+]
+}
+},
+{
+"at": "OFFER",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#1",
+"fields": {
+"declared_value": 77481,
+"pallets": 1,
+"contract_months": 13,
+"lane": "rail",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 15647,
+"gap_days": 31,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 696,
+"gap_days": 38,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 17226,
+"gap_days": 37,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 18652,
+"gap_days": 2,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 17417,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 13417,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#2",
+"fields": {
+"declared_value": 66182,
+"pallets": 21,
+"contract_months": 15,
+"lane": "sea",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 19353,
+"gap_days": 19,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 572,
+"gap_days": 33,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 15948,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 3999,
+"gap_days": 31,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 15127,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 440,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 5,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "OFFER",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#3",
+"fields": {
+"declared_value": 9999,
+"pallets": 11,
+"contract_months": 17,
+"lane": "air",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 5221,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 2519,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 18234,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 3276,
+"gap_days": 39,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 19872,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 10133,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 3,
+"move": {
+"to": "RECOVERY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 3,
+"move": {
+"to": "RECOVERY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 3,
+"move": {
+"to": "OFFER",
+"set": [
+"shared fault"
+],
+"clear": [
+"repeat claimant"
+]
+}
+}
+],
+"end": {
+"state": "OFFER",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#4",
+"fields": {
+"declared_value": 51558,
+"pallets": 2,
+"contract_months": 58,
+"lane": "sea",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 18889,
+"gap_days": 22,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 7483,
+"gap_days": 10,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 10160,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 5636,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 16533,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 4001,
+"gap_days": 31,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 4,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#5",
+"fields": {
+"declared_value": 68138,
+"pallets": 15,
+"contract_months": 3,
+"lane": "rail",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 12000,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 8991,
+"gap_days": 31,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 19285,
+"gap_days": 3,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 5077,
+"gap_days": 1,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 11999,
+"gap_days": 31,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 11516,
+"gap_days": 27,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#6",
+"fields": {
+"declared_value": 14906,
+"pallets": 15,
+"contract_months": 54,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 4001,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 10761,
+"gap_days": 15,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 17227,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 12725,
+"gap_days": 35,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 1500,
+"gap_days": 27,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 3546,
+"gap_days": 9,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#7",
+"fields": {
+"declared_value": 82705,
+"pallets": 6,
+"contract_months": 3,
+"lane": "rail",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 4976,
+"gap_days": 34,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 13506,
+"gap_days": 1,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 4001,
+"gap_days": 26,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 3733,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 16898,
+"gap_days": 2,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 8185,
+"gap_days": 9,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 2,
+"move": {
+"to": "RECOVERY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 5,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#8",
+"fields": {
+"declared_value": 26058,
+"pallets": 5,
+"contract_months": 21,
+"lane": "sea",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 6929,
+"gap_days": 1,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 2571,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 5599,
+"gap_days": 17,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 17324,
+"gap_days": 16,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 15884,
+"gap_days": 40,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 10179,
+"gap_days": 12,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 2,
+"move": {
+"to": "RECOVERY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 2,
+"move": {
+"to": "OFFER",
+"set": [
+"shared fault"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "OFFER",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#9",
+"fields": {
+"declared_value": 41107,
+"pallets": 28,
+"contract_months": 23,
+"lane": "sea",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 19157,
+"gap_days": 22,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 1399,
+"gap_days": 28,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 6935,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 5679,
+"gap_days": 35,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 4113,
+"gap_days": 10,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 4001,
+"gap_days": 40,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#10",
+"fields": {
+"declared_value": 12005,
+"pallets": 13,
+"contract_months": 59,
+"lane": "air",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 14851,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 16678,
+"gap_days": 5,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 2351,
+"gap_days": 28,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 19516,
+"gap_days": 36,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 5287,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 15056,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 6,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#11",
+"fields": {
+"declared_value": 61929,
+"pallets": 14,
+"contract_months": 8,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "report",
+"amount": 14033,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 5864,
+"gap_days": 27,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 16619,
+"gap_days": 23,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 3907,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 13078,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 9304,
+"gap_days": 39,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#12",
+"fields": {
+"declared_value": 15471,
+"pallets": 24,
+"contract_months": 12,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 2891,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 7065,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 7846,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 3385,
+"gap_days": 8,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 18259,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 4000,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#13",
+"fields": {
+"declared_value": 68967,
+"pallets": 5,
+"contract_months": 13,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 10494,
+"gap_days": 40,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 12593,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 19534,
+"gap_days": 33,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 2784,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 16037,
+"gap_days": 38,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 15742,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 5,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#14",
+"fields": {
+"declared_value": 68404,
+"pallets": 1,
+"contract_months": 42,
+"lane": "sea",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 16866,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 7514,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 1784,
+"gap_days": 33,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 5670,
+"gap_days": 20,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 4872,
+"gap_days": 3,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 16493,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#15",
+"fields": {
+"declared_value": 31372,
+"pallets": 16,
+"contract_months": 56,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 12000,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 4994,
+"gap_days": 28,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 2346,
+"gap_days": 9,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 16257,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 12000,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 19048,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#16",
+"fields": {
+"declared_value": 62325,
+"pallets": 21,
+"contract_months": 24,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "report",
+"amount": 18985,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 8000,
+"gap_days": 32,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 7915,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 8715,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 10554,
+"gap_days": 8,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 18462,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 6,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#17",
+"fields": {
+"declared_value": 50122,
+"pallets": 4,
+"contract_months": 4,
+"lane": "rail",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 5589,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 7631,
+"gap_days": 40,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 8205,
+"gap_days": 1,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 14447,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 8001,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 18806,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": [
+"logger gap"
+]
+}
+},
+{
+"at": "OFFER",
+"rule": 2,
+"move": {
+"to": "RECOVERY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 3,
+"move": {
+"to": "OFFER",
+"set": [
+"shared fault"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "OFFER",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": [
+"logger gap"
+]
+}
+}
+],
+"end": {
+"state": "OFFER",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#18",
+"fields": {
+"declared_value": 14903,
+"pallets": 23,
+"contract_months": 37,
+"lane": "rail",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "report",
+"amount": 19570,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 6061,
+"gap_days": 10,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 11239,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 12000,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 919,
+"gap_days": 12,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 18034,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 4,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#19",
+"fields": {
+"declared_value": 64083,
+"pallets": 13,
+"contract_months": 30,
+"lane": "air",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 11999,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 13847,
+"gap_days": 11,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 1181,
+"gap_days": 12,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 2832,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 11423,
+"gap_days": 28,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 15763,
+"gap_days": 36,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 2,
+"move": {
+"to": "OFFER",
+"set": [
+"shared fault"
+],
+"clear": [
+"repeat claimant"
+]
+}
+}
+],
+"end": {
+"state": "OFFER",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+}
+],
+"practice": [
+{
+"id": "coldchain-text-fields-1#0",
+"fields": {
+"declared_value": 56371,
+"pallets": 30,
+"contract_months": 18,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 8000,
+"gap_days": 28,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 17391,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 12113,
+"gap_days": 17,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 3085,
+"gap_days": 39,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 2896,
+"gap_days": 34,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 11233,
+"gap_days": 35,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#1",
+"fields": {
+"declared_value": 72322,
+"pallets": 17,
+"contract_months": 45,
+"lane": "sea",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "report",
+"amount": 18771,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 11398,
+"gap_days": 16,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 14660,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 4730,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 6962,
+"gap_days": 22,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 7795,
+"gap_days": 15,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#2",
+"fields": {
+"declared_value": 82754,
+"pallets": 34,
+"contract_months": 14,
+"lane": "road",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 13740,
+"gap_days": 37,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 16100,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 314,
+"gap_days": 32,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 1355,
+"gap_days": 18,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 1002,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 12698,
+"gap_days": 32,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 2,
+"move": {
+"to": "RECOVERY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 5,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#3",
+"fields": {
+"declared_value": 7008,
+"pallets": 28,
+"contract_months": 13,
+"lane": "sea",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "report",
+"amount": 16389,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 3999,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 378,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 14811,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 17657,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 11682,
+"gap_days": 16,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": [
+"logger gap"
+]
+}
+},
+{
+"at": "OFFER",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": [
+"logger gap"
+]
+}
+},
+{
+"at": "OFFER",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#4",
+"fields": {
+"declared_value": 64101,
+"pallets": 34,
+"contract_months": 49,
+"lane": "road",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 13690,
+"gap_days": 37,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 6690,
+"gap_days": 35,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 2695,
+"gap_days": 1,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "inspection",
+"amount": 5038,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 8731,
+"gap_days": 5,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 4001,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#5",
+"fields": {
+"declared_value": 60656,
+"pallets": 38,
+"contract_months": 12,
+"lane": "road",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 7540,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 12937,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 9155,
+"gap_days": 36,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 7722,
+"gap_days": 35,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 2783,
+"gap_days": 20,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 1500,
+"gap_days": 4,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 5,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 5,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#6",
+"fields": {
+"declared_value": 10001,
+"pallets": 23,
+"contract_months": 43,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 9488,
+"gap_days": 9,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 12001,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "document",
+"amount": 10093,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 17152,
+"gap_days": 14,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 14524,
+"gap_days": 10,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 10814,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 3,
+"move": {
+"to": "RECOVERY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 3,
+"move": {
+"to": "OFFER",
+"set": [
+"shared fault"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "OFFER",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#7",
+"fields": {
+"declared_value": 81831,
+"pallets": 29,
+"contract_months": 52,
+"lane": "road",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 9721,
+"gap_days": 3,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 14608,
+"gap_days": 16,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 5285,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "inspection",
+"amount": 3129,
+"gap_days": 2,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 4000,
+"gap_days": 19,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 12564,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 4,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#8",
+"fields": {
+"declared_value": 84132,
+"pallets": 24,
+"contract_months": 32,
+"lane": "sea",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 13267,
+"gap_days": 20,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 7596,
+"gap_days": 26,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 8563,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 9413,
+"gap_days": 22,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+},
+{
+"kind": "report",
+"amount": 14572,
+"gap_days": 4,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 827,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "RECOVERY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 6,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-fields-1#9",
+"fields": {
+"declared_value": 9999,
+"pallets": 36,
+"contract_months": 23,
+"lane": "rail",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 15808,
+"gap_days": 10,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 7957,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "document",
+"amount": 3525,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+}
+},
+{
+"kind": "call",
+"amount": 13582,
+"gap_days": 33,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+}
+},
+{
+"kind": "report",
+"amount": 1500,
+"gap_days": 34,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+}
+},
+{
+"kind": "call",
+"amount": 19770,
+"gap_days": 40,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "OFFER",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "OFFER",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "RECOVERY",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "RECOVERY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RECOVERY",
+"marks": [
+"shared fault"
+]
+}
+}
+]
+}

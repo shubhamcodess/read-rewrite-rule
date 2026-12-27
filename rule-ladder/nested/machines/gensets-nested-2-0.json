@@ -1,0 +1,1227 @@
+{
+ "id": "gensets-nested-2-0",
+ "pack": "gensets",
+ "cell": "nested-2",
+ "states": [
+  "RETURNED",
+  "FUEL CHECK",
+  "METER REVIEW",
+  "READY TO BILL",
+  "PARKED"
+ ],
+ "hold": "PARKED",
+ "money": "cost",
+ "facts": [
+  "customer_accepts",
+  "meter_reset",
+  "part_swapped",
+  "tank_dirty"
+ ],
+ "steps": 6,
+ "rules": {
+  "RETURNED": [
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Birch",
+      "on": true
+     },
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": ">",
+      "v": 80
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": true
+     },
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "READY TO BILL",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": ">",
+      "v": 80
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": [
+      "key customer"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "return slip"
+     },
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": [
+      "key customer"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": true
+     },
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "none"
+     }
+    ],
+    "do": {
+     "to": "READY TO BILL",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": "<=",
+      "v": 900
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "FUEL CHECK": [
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "meter_reset"
+     }
+    ],
+    "unless": [
+     {
+      "t": "finding",
+      "n": "Birch",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": true
+     },
+     {
+      "t": "finding",
+      "n": "Birch",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "standard"
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": "<=",
+      "v": 9000
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": "<=",
+      "v": 80
+     },
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "part_swapped"
+     },
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "cost",
+      "op": "<=",
+      "v": 2000
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared cost",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "customer_accepts"
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 40
+     }
+    ],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "METER REVIEW": [
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": true
+     },
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "full"
+     }
+    ],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [
+      "key customer"
+     ],
+     "clear": [
+      "shared cost"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     },
+     {
+      "t": "kind",
+      "v": "workshop note"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [
+      "key customer"
+     ],
+     "clear": [
+      "shared cost"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "customer_accepts"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": ">",
+      "v": 4
+     }
+    ],
+    "unless": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Birch",
+      "on": false
+     },
+     {
+      "t": "fact",
+      "f": "tank_dirty"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "key customer",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "fuel",
+      "v": "gas"
+     }
+    ],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [
+      "key customer"
+     ],
+     "clear": [
+      "shared cost"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": ">",
+      "v": 40
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": ">",
+      "v": 2
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "METER REVIEW",
+     "set": [
+      "key customer"
+     ],
+     "clear": [
+      "shared cost"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "customer_accepts"
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "READY TO BILL": [
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Birch",
+      "on": true
+     },
+     {
+      "t": "enum",
+      "f": "plan",
+      "v": "standard"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 150
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Birch",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "site_km",
+      "op": ">",
+      "v": 250
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": ">",
+      "v": 5000
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": true
+     },
+     {
+      "t": "kind",
+      "v": "return slip"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Birch",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "units",
+      "op": ">",
+      "v": 4
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [],
+     "clear": [
+      "meter doubt"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": false
+     },
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "deposit kept",
+      "on": true
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "meter doubt",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "READY TO BILL",
+     "set": [],
+     "clear": [
+      "key customer"
+     ]
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "meter doubt"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "PARKED": [
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Birch",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "fuel",
+      "v": "HVO"
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "meter_reset"
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "run_hours",
+      "op": "<=",
+      "v": 40
+     }
+    ],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": false
+     },
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "job_value",
+      "op": "<=",
+      "v": 16000
+     },
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "return slip"
+     }
+    ],
+    "do": {
+     "to": "RETURNED",
+     "set": [
+      "shared cost"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "FUEL CHECK",
+     "set": [
+      "disputed"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "disputed",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "PARKED",
+     "set": [
+      "deposit kept"
+     ],
+     "clear": []
+    }
+   }
+  ]
+ },
+ "moves": {
+  "RETURNED": [
+   {
+    "to": "PARKED",
+    "set": [
+     "deposit kept"
+    ],
+    "clear": []
+   },
+   {
+    "to": "PARKED",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   },
+   {
+    "to": "FUEL CHECK",
+    "set": [
+     "deposit kept"
+    ],
+    "clear": []
+   },
+   {
+    "to": "READY TO BILL",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "RETURNED",
+    "set": [
+     "deposit kept"
+    ],
+    "clear": [
+     "key customer"
+    ]
+   }
+  ],
+  "FUEL CHECK": [
+   {
+    "to": "METER REVIEW",
+    "set": [],
+    "clear": [
+     "meter doubt"
+    ]
+   },
+   {
+    "to": "PARKED",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "FUEL CHECK",
+    "set": [
+     "meter doubt"
+    ],
+    "clear": []
+   }
+  ],
+  "METER REVIEW": [
+   {
+    "to": "RETURNED",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "FUEL CHECK",
+    "set": [
+     "deposit kept"
+    ],
+    "clear": []
+   },
+   {
+    "to": "METER REVIEW",
+    "set": [
+     "key customer"
+    ],
+    "clear": [
+     "shared cost"
+    ]
+   }
+  ],
+  "READY TO BILL": [
+   {
+    "to": "RETURNED",
+    "set": [
+     "meter doubt"
+    ],
+    "clear": []
+   },
+   {
+    "to": "FUEL CHECK",
+    "set": [],
+    "clear": [
+     "meter doubt"
+    ]
+   },
+   {
+    "to": "READY TO BILL",
+    "set": [],
+    "clear": [
+     "key customer"
+    ]
+   }
+  ],
+  "PARKED": [
+   {
+    "to": "RETURNED",
+    "set": [
+     "shared cost"
+    ],
+    "clear": []
+   },
+   {
+    "to": "FUEL CHECK",
+    "set": [
+     "disputed"
+    ],
+    "clear": []
+   },
+   {
+    "to": "PARKED",
+    "set": [
+     "deposit kept"
+    ],
+    "clear": []
+   }
+  ]
+ },
+ "defs": {
+  "Dune": {
+   "level": 1,
+   "how": "any",
+   "checks": [
+    {
+     "t": "kind",
+     "v": "workshop note"
+    },
+    {
+     "t": "num",
+     "src": "rec",
+     "f": "units",
+     "op": ">",
+     "v": 11
+    }
+   ]
+  },
+  "Alder": {
+   "level": 1,
+   "how": "any",
+   "checks": [
+    {
+     "t": "mark",
+     "m": "deposit kept",
+     "on": true
+    },
+    {
+     "t": "fact",
+     "f": "tank_dirty"
+    }
+   ]
+  },
+  "Grove": {
+   "level": 1,
+   "how": "all",
+   "checks": [
+    {
+     "t": "mark",
+     "m": "disputed",
+     "on": false
+    },
+    {
+     "t": "kind",
+     "v": "workshop note"
+    }
+   ]
+  },
+  "Fjord": {
+   "level": 1,
+   "how": "all",
+   "checks": [
+    {
+     "t": "mark",
+     "m": "disputed",
+     "on": false
+    },
+    {
+     "t": "num",
+     "src": "ev",
+     "f": "run_hours",
+     "op": ">",
+     "v": 80
+    }
+   ]
+  },
+  "Heath": {
+   "level": 2,
+   "how": "any",
+   "checks": [
+    {
+     "t": "finding",
+     "n": "Dune",
+     "on": true
+    },
+    {
+     "t": "kind",
+     "v": "phone call"
+    }
+   ]
+  },
+  "Birch": {
+   "level": 2,
+   "how": "all",
+   "checks": [
+    {
+     "t": "kind",
+     "v": "workshop note"
+    },
+    {
+     "t": "finding",
+     "n": "Alder",
+     "on": true
+    }
+   ]
+  },
+  "Ember": {
+   "level": 2,
+   "how": "any",
+   "checks": [
+    {
+     "t": "finding",
+     "n": "Grove",
+     "on": true
+    },
+    {
+     "t": "finding",
+     "n": "Dune",
+     "on": true
+    }
+   ]
+  },
+  "Cedar": {
+   "level": 2,
+   "how": "any",
+   "checks": [
+    {
+     "t": "finding",
+     "n": "Fjord",
+     "on": true
+    },
+    {
+     "t": "finding",
+     "n": "Alder",
+     "on": true
+    }
+   ]
+  }
+ },
+ "shown": [
+  "Cedar",
+  "Grove",
+  "Fjord",
+  "Heath",
+  "Alder",
+  "Ember",
+  "Dune",
+  "Birch"
+ ],
+ "checks": {
+  "yes_share": {
+   "Dune": 0.46,
+   "Alder": 0.7,
+   "Grove": 0.19,
+   "Fjord": 0.42,
+   "Heath": 0.64,
+   "Birch": 0.17,
+   "Ember": 0.46,
+   "Cedar": 0.81
+  },
+  "files_changed_if_turned": {
+   "Dune": 0.772,
+   "Alder": 0.797,
+   "Grove": 0.367,
+   "Fjord": 0.345,
+   "Heath": 0.566,
+   "Birch": 0.946,
+   "Ember": 0.59,
+   "Cedar": 0.716
+  },
+  "commonest_move": 0.47
+ },
+ "seed": 168
+}

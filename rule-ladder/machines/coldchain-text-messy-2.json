@@ -1,0 +1,1076 @@
+{
+ "id": "coldchain-text-messy-2",
+ "pack": "coldchain",
+ "cell": "text-messy",
+ "states": [
+  "INTAKE",
+  "COLD CHECK",
+  "LIABILITY",
+  "SENIOR REVIEW",
+  "ON HOLD"
+ ],
+ "hold": "ON HOLD",
+ "money": "amount",
+ "facts": [
+  "driver_warned",
+  "logger_reset",
+  "salvage_sold",
+  "seal_broken"
+ ],
+ "steps": 6,
+ "rules": {
+  "INTAKE": [
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 36
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": ">",
+      "v": 21
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 24
+     },
+     {
+      "t": "mark",
+      "m": "late notice",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "salvage_sold"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "late notice",
+      "on": false
+     },
+     {
+      "t": "kind",
+      "v": "report"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     },
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "inspection"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "logger_reset"
+     },
+     {
+      "t": "mark",
+      "m": "late notice",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 10000
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 36
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "COLD CHECK": [
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": true
+     },
+     {
+      "t": "kind",
+      "v": "call"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 12
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "vaccines"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "dairy"
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "rail"
+     },
+     {
+      "t": "kind",
+      "v": "call"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 25000
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 12
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 12
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "shared fault"
+     ],
+     "clear": [
+      "capped"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": ">",
+      "v": 30
+     }
+    ],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "shared fault"
+     ],
+     "clear": [
+      "capped"
+     ]
+    }
+   }
+  ],
+  "LIABILITY": [
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "logger_reset"
+     },
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     },
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "rail"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 12
+     },
+     {
+      "t": "enum",
+      "f": "cover",
+      "v": "named-peril"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 12
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "inspection"
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     },
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": false
+     },
+     {
+      "t": "fact",
+      "f": "logger_reset"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 36
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": [
+      "late notice"
+     ]
+    }
+   }
+  ],
+  "SENIOR REVIEW": [
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 60000
+     },
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": [
+      "logger gap"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": true
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 36
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": "<=",
+      "v": 7
+     },
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": [
+      "logger gap"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "logger_reset"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 12
+     },
+     {
+      "t": "fact",
+      "f": "salvage_sold"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 12
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": [
+      "logger gap"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     },
+     {
+      "t": "kind",
+      "v": "inspection"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "document"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 40000
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 30
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": [
+      "logger gap"
+     ]
+    }
+   }
+  ],
+  "ON HOLD": [
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": ">",
+      "v": 12
+     },
+     {
+      "t": "mark",
+      "m": "late notice",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "cover",
+      "v": "named-peril"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [],
+     "clear": [
+      "repeat claimant"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": ">",
+      "v": 21
+     },
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": ">",
+      "v": 5
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "late notice"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "sea"
+     },
+     {
+      "t": "fact",
+      "f": "salvage_sold"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "sea"
+     }
+    ],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": [
+      "shared fault"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": ">",
+      "v": 5
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": [
+      "shared fault"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "cover",
+      "v": "basic"
+     },
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 40000
+     }
+    ],
+    "do": {
+     "to": "SENIOR REVIEW",
+     "set": [],
+     "clear": [
+      "repeat claimant"
+     ]
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": [
+      "shared fault"
+     ]
+    }
+   }
+  ]
+ },
+ "moves": {
+  "INTAKE": [
+   {
+    "to": "COLD CHECK",
+    "set": [
+     "capped"
+    ],
+    "clear": []
+   },
+   {
+    "to": "LIABILITY",
+    "set": [
+     "repeat claimant"
+    ],
+    "clear": []
+   },
+   {
+    "to": "INTAKE",
+    "set": [],
+    "clear": [
+     "late notice"
+    ]
+   }
+  ],
+  "COLD CHECK": [
+   {
+    "to": "SENIOR REVIEW",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "ON HOLD",
+    "set": [
+     "late notice"
+    ],
+    "clear": []
+   },
+   {
+    "to": "COLD CHECK",
+    "set": [
+     "shared fault"
+    ],
+    "clear": [
+     "capped"
+    ]
+   }
+  ],
+  "LIABILITY": [
+   {
+    "to": "ON HOLD",
+    "set": [],
+    "clear": [
+     "late notice"
+    ]
+   },
+   {
+    "to": "COLD CHECK",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "LIABILITY",
+    "set": [
+     "repeat claimant"
+    ],
+    "clear": []
+   }
+  ],
+  "SENIOR REVIEW": [
+   {
+    "to": "INTAKE",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "ON HOLD",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "COLD CHECK",
+    "set": [],
+    "clear": [
+     "logger gap"
+    ]
+   },
+   {
+    "to": "LIABILITY",
+    "set": [
+     "late notice"
+    ],
+    "clear": []
+   }
+  ],
+  "ON HOLD": [
+   {
+    "to": "SENIOR REVIEW",
+    "set": [],
+    "clear": [
+     "repeat claimant"
+    ]
+   },
+   {
+    "to": "COLD CHECK",
+    "set": [
+     "capped"
+    ],
+    "clear": []
+   },
+   {
+    "to": "INTAKE",
+    "set": [
+     "logger gap"
+    ],
+    "clear": [
+     "shared fault"
+    ]
+   },
+   {
+    "to": "ON HOLD",
+    "set": [
+     "late notice"
+    ],
+    "clear": []
+   }
+  ]
+ },
+ "rebuild_rounds": 3,
+ "left_weak": 0,
+ "trimmed": 0
+}

@@ -1,0 +1,5694 @@
+{
+"test": [
+{
+"id": "coldchain-text-messy-0#0",
+"fields": {
+"declared_value": 87982,
+"pallets": 12,
+"contract_months": 28,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "document",
+"amount": 3636,
+"gap_days": 29,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Their system shows refused because the booking slot had expired, they rebooked it and took the whole load that evening. gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Photos are on the shared drive.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 16448,
+"gap_days": 29,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. QA lady at the other end put a big red X on the paperwork and pointed at the exit. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. Called back, no answer first time.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 7987,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. QA lady at the other end put a big red X on the paperwork and pointed at the exit.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 18313,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Weather was fine all day. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 2341,
+"gap_days": 28,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Paperwork came in one bundle. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. Told the fella it was reading way over, he said just get it off me anyway, so we did.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 5122,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Asked if we could sell the bad ones for animal feed, vet said no way, all went in the skip. left a voicemail for the driver about the cold problem, wrong number it turns out, he unloaded none the wiser. Copy of the CMR attached. sl brkn o/a, wrote it on the pod, driver shrugged. Their system shows refused because the booking slot had expired, they rebooked it and took the whole load that evening.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#1",
+"fields": {
+"declared_value": 29223,
+"pallets": 10,
+"contract_months": 3,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 4663,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Photos are on the shared drive. chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. Customer said its your chicken not ours, and that was that, nothing came off the truck.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 18890,
+"gap_days": 14,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. File checked against the booking. you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 2584,
+"gap_days": 8,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Contact person is on leave until Monday. chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. QA lady at the other end put a big red X on the paperwork and pointed at the exit.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 2981,
+"gap_days": 15,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "spare seal in the cab was snapped, the one actually on the doors was perfect when he checked in. Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot. Still got the full load on, they wont have it. Where do you want me to go?? Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. Called back, no answer first time.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 4000,
+"gap_days": 11,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "left a voicemail for the driver about the cold problem, wrong number it turns out, he unloaded none the wiser. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look. Called back, no answer first time. QA lady at the other end put a big red X on the paperwork and pointed at the exit.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 17720,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Paperwork came in one bundle. Only half a bolt left in the door when she got here. Other half nowhere to be seen. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. Customer said its your chicken not ours, and that was that, nothing came off the truck.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": [
+"repeat claimant"
+]
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#2",
+"fields": {
+"declared_value": 13538,
+"pallets": 21,
+"contract_months": 48,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 19012,
+"gap_days": 12,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Paperwork came in one bundle. goods in rejected the first pallet, rechecked it with a proper probe, apologised and accepted everything. chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 16629,
+"gap_days": 14,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at. Photos are on the shared drive.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 18255,
+"gap_days": 27,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Driver got the temperature warning by text, sent when he was already back on the motorway with an empty trailer. QA lady at the other end put a big red X on the paperwork and pointed at the exit. Contact person is on leave until Monday. Asked if we could sell the bad ones for animal feed, vet said no way, all went in the skip.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 12954,
+"gap_days": 31,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "juice company took two boxes as free samples, didnt buy any, the whole damaged lot is still sat in the chiller. Told the fella it was reading way over, he said just get it off me anyway, so we did. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. Customer said its your chicken not ours, and that was that, nothing came off the truck. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 12672,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. Contact person is on leave until Monday. Driver got the temperature warning by text, sent when he was already back on the motorway with an empty trailer.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 5899,
+"gap_days": 40,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "left a voicemail for the driver about the cold problem, wrong number it turns out, he unloaded none the wiser. Still got the full load on, they wont have it. Where do you want me to go?? you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. Called back, no answer first time.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#3",
+"fields": {
+"declared_value": 44684,
+"pallets": 11,
+"contract_months": 5,
+"lane": "road",
+"cover": "extended",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 7753,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. Contact person is on leave until Monday. QA lady at the other end put a big red X on the paperwork and pointed at the exit.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 4000,
+"gap_days": 29,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Weather was fine all day. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. Receiver refused to pay the freight bill, but the goods themselves were accepted and used.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 1409,
+"gap_days": 35,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Copy of the CMR attached. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor. I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. Receiver refused to pay the freight bill, but the goods themselves were accepted and used. sl brkn o/a, wrote it on the pod, driver shrugged.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 12667,
+"gap_days": 38,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Still got the full load on, they wont have it. Where do you want me to go?? chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. Photos are on the shared drive. Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 18552,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Dock was busy, sorry for the short note. Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look. Still got the full load on, they wont have it. Where do you want me to go??",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 11153,
+"gap_days": 19,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "spare seal in the cab was snapped, the one actually on the doors was perfect when he checked in. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. File checked against the booking. goods in rejected the first pallet, rechecked it with a proper probe, apologised and accepted everything.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": []
+}
+},
+{
+"id": "coldchain-text-messy-0#4",
+"fields": {
+"declared_value": 2174,
+"pallets": 29,
+"contract_months": 10,
+"lane": "rail",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 16211,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look. Paperwork came in one bundle. Told the fella it was reading way over, he said just get it off me anyway, so we did.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 6584,
+"gap_days": 9,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "File checked against the booking. Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. Asked if we could sell the bad ones for animal feed, vet said no way, all went in the skip.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 8000,
+"gap_days": 22,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "goods in rejected the first pallet, rechecked it with a proper probe, apologised and accepted everything. Told the fella it was reading way over, he said just get it off me anyway, so we did. Asked if we could sell the bad ones for animal feed, vet said no way, all went in the skip. Called back, no answer first time.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 9873,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "QA lady at the other end put a big red X on the paperwork and pointed at the exit. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 15395,
+"gap_days": 5,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "File checked against the booking. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. goods in rejected the first pallet, rechecked it with a proper probe, apologised and accepted everything.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 488,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. Photos are on the shared drive.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#5",
+"fields": {
+"declared_value": 24999,
+"pallets": 30,
+"contract_months": 41,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 15175,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Copy of the CMR attached. sl brkn o/a, wrote it on the pod, driver shrugged. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor. Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 1386,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. File checked against the booking. Driver got the temperature warning by text, sent when he was already back on the motorway with an empty trailer.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 10677,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. QA lady at the other end put a big red X on the paperwork and pointed at the exit. Driver got the temperature warning by text, sent when he was already back on the motorway with an empty trailer.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 19716,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. Driver got the temperature warning by text, sent when he was already back on the motorway with an empty trailer. File checked against the booking. Still got the full load on, they wont have it. Where do you want me to go?? Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 1500,
+"gap_days": 40,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "tried them twice, second time the manager came out and said no means no, so its heading home. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. Photos are on the shared drive. Told the fella it was reading way over, he said just get it off me anyway, so we did.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 5025,
+"gap_days": 12,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "QA lady at the other end put a big red X on the paperwork and pointed at the exit. Paperwork came in one bundle. Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#6",
+"fields": {
+"declared_value": 7611,
+"pallets": 19,
+"contract_months": 1,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 16286,
+"gap_days": 33,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Receiver refused to pay the freight bill, but the goods themselves were accepted and used. Copy of the CMR attached. Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 17082,
+"gap_days": 21,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Receiver refused to pay the freight bill, but the goods themselves were accepted and used. File checked against the booking. you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. Told the fella it was reading way over, he said just get it off me anyway, so we did.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 11999,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "File checked against the booking. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. Customer said its your chicken not ours, and that was that, nothing came off the truck.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 18035,
+"gap_days": 2,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Photos are on the shared drive. spare seal in the cab was snapped, the one actually on the doors was perfect when he checked in. Their system shows refused because the booking slot had expired, they rebooked it and took the whole load that evening.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 647,
+"gap_days": 35,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Customer said its your chicken not ours, and that was that, nothing came off the truck. chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. Paperwork came in one bundle. Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 2149,
+"gap_days": 25,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "QA lady at the other end put a big red X on the paperwork and pointed at the exit. juice company took two boxes as free samples, didnt buy any, the whole damaged lot is still sat in the chiller. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#7",
+"fields": {
+"declared_value": 72437,
+"pallets": 30,
+"contract_months": 6,
+"lane": "air",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 12000,
+"gap_days": 28,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "spare seal in the cab was snapped, the one actually on the doors was perfect when he checked in. Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot. File checked against the booking. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. tried them twice, second time the manager came out and said no means no, so its heading home.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 14159,
+"gap_days": 29,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look. I wrote refused on the sheet by mistake, should say received, they've got the lot. File checked against the booking. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 9585,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. Contact person is on leave until Monday.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 7999,
+"gap_days": 40,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Asked if we could sell the bad ones for animal feed, vet said no way, all went in the skip. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. File checked against the booking. QA lady at the other end put a big red X on the paperwork and pointed at the exit. Told the fella it was reading way over, he said just get it off me anyway, so we did.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 9870,
+"gap_days": 34,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. Their system shows refused because the booking slot had expired, they rebooked it and took the whole load that evening. Told the fella it was reading way over, he said just get it off me anyway, so we did. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. File checked against the booking.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 12377,
+"gap_days": 37,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Weather was fine all day. sl brkn o/a, wrote it on the pod, driver shrugged.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#8",
+"fields": {
+"declared_value": 24999,
+"pallets": 40,
+"contract_months": 21,
+"lane": "rail",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 7999,
+"gap_days": 10,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. tried them twice, second time the manager came out and said no means no, so its heading home. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 10819,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. Photos are on the shared drive. Customer said its your chicken not ours, and that was that, nothing came off the truck.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 111,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Only half a bolt left in the door when she got here. Other half nowhere to be seen. Weather was fine all day.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 1235,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Called back, no answer first time. Customer said its your chicken not ours, and that was that, nothing came off the truck. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 7543,
+"gap_days": 8,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Copy of the CMR attached. gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 16868,
+"gap_days": 9,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. Receiver refused to pay the freight bill, but the goods themselves were accepted and used. Paperwork came in one bundle. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#9",
+"fields": {
+"declared_value": 84161,
+"pallets": 24,
+"contract_months": 55,
+"lane": "sea",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 17275,
+"gap_days": 21,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "juice company took two boxes as free samples, didnt buy any, the whole damaged lot is still sat in the chiller. Dock was busy, sorry for the short note. gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 10640,
+"gap_days": 19,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Customer said its your chicken not ours, and that was that, nothing came off the truck. Dock was busy, sorry for the short note. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 13979,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Copy of the CMR attached. sl brkn o/a, wrote it on the pod, driver shrugged. QA lady at the other end put a big red X on the paperwork and pointed at the exit.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 1500,
+"gap_days": 37,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. sl brkn o/a, wrote it on the pod, driver shrugged. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 12019,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Dock was busy, sorry for the short note. I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 8009,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "left a voicemail for the driver about the cold problem, wrong number it turns out, he unloaded none the wiser. goods in rejected the first pallet, rechecked it with a proper probe, apologised and accepted everything. gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Weather was fine all day.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"late notice",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#10",
+"fields": {
+"declared_value": 28523,
+"pallets": 28,
+"contract_months": 8,
+"lane": "road",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 16996,
+"gap_days": 14,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Photos are on the shared drive. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor. I wrote refused on the sheet by mistake, should say received, they've got the lot.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 1500,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "File checked against the booking.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 5200,
+"gap_days": 10,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "I wrote refused on the sheet by mistake, should say received, they've got the lot. Copy of the CMR attached. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 18613,
+"gap_days": 18,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Customer said its your chicken not ours, and that was that, nothing came off the truck. Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. Contact person is on leave until Monday. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 5995,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "QA lady at the other end put a big red X on the paperwork and pointed at the exit. Contact person is on leave until Monday. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 19768,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 5,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 5,
+"move": {
+"to": "INTAKE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#11",
+"fields": {
+"declared_value": 69621,
+"pallets": 11,
+"contract_months": 36,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 13360,
+"gap_days": 28,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Still got the full load on, they wont have it. Where do you want me to go?? Copy of the CMR attached. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 16035,
+"gap_days": 1,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot. Contact person is on leave until Monday. Customer said its your chicken not ours, and that was that, nothing came off the truck. Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 8000,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "File checked against the booking. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 1500,
+"gap_days": 17,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Still got the full load on, they wont have it. Where do you want me to go?? Told the fella it was reading way over, he said just get it off me anyway, so we did. Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. Called back, no answer first time. you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 8071,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Shift lead says he told the driver first, then admitted he only told him once everything was on the floor. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. Paperwork came in one bundle. Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. Still got the full load on, they wont have it. Where do you want me to go??",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 15641,
+"gap_days": 33,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. QA lady at the other end put a big red X on the paperwork and pointed at the exit. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#12",
+"fields": {
+"declared_value": 2406,
+"pallets": 16,
+"contract_months": 35,
+"lane": "road",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "document",
+"amount": 12000,
+"gap_days": 6,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. Copy of the CMR attached. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 4000,
+"gap_days": 17,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "tried them twice, second time the manager came out and said no means no, so its heading home. Photos are on the shared drive. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. Driver got the temperature warning by text, sent when he was already back on the motorway with an empty trailer.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 7424,
+"gap_days": 2,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "I wrote refused on the sheet by mistake, should say received, they've got the lot. Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look. Copy of the CMR attached.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 11057,
+"gap_days": 12,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at. File checked against the booking. Receiver refused to pay the freight bill, but the goods themselves were accepted and used.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 3176,
+"gap_days": 34,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "left a voicemail for the driver about the cold problem, wrong number it turns out, he unloaded none the wiser. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at. Still got the full load on, they wont have it. Where do you want me to go?? Photos are on the shared drive.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 8807,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Weather was fine all day. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. sl brkn o/a, wrote it on the pod, driver shrugged. tried them twice, second time the manager came out and said no means no, so its heading home.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#13",
+"fields": {
+"declared_value": 74205,
+"pallets": 5,
+"contract_months": 12,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "document",
+"amount": 1501,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Paperwork came in one bundle. I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. QA lady at the other end put a big red X on the paperwork and pointed at the exit. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 19807,
+"gap_days": 14,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. juice company took two boxes as free samples, didnt buy any, the whole damaged lot is still sat in the chiller. Note for driver re temperature was printed before unloading but found still in the printer after he'd gone.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 284,
+"gap_days": 6,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Paperwork came in one bundle. Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later. sl brkn o/a, wrote it on the pod, driver shrugged.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 14188,
+"gap_days": 19,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Dock was busy, sorry for the short note. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at. Only half a bolt left in the door when she got here. Other half nowhere to be seen.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 16021,
+"gap_days": 14,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "File checked against the booking. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. tried them twice, second time the manager came out and said no means no, so its heading home. Only half a bolt left in the door when she got here. Other half nowhere to be seen. Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 1302,
+"gap_days": 34,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later. Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#14",
+"fields": {
+"declared_value": 4031,
+"pallets": 9,
+"contract_months": 40,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 6620,
+"gap_days": 25,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Told the fella it was reading way over, he said just get it off me anyway, so we did. you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. Their system shows refused because the booking slot had expired, they rebooked it and took the whole load that evening. Copy of the CMR attached.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 12001,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. Their system shows refused because the booking slot had expired, they rebooked it and took the whole load that evening.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 8859,
+"gap_days": 38,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot. Still got the full load on, they wont have it. Where do you want me to go?? Contact person is on leave until Monday. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 7657,
+"gap_days": 32,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Shift lead says he told the driver first, then admitted he only told him once everything was on the floor. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. Customer said its your chicken not ours, and that was that, nothing came off the truck. Called back, no answer first time.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 6377,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. QA lady at the other end put a big red X on the paperwork and pointed at the exit.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 13816,
+"gap_days": 16,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "tried them twice, second time the manager came out and said no means no, so its heading home. Told the fella it was reading way over, he said just get it off me anyway, so we did. File checked against the booking. spare seal in the cab was snapped, the one actually on the doors was perfect when he checked in.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": [
+"repeat claimant"
+]
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#15",
+"fields": {
+"declared_value": 24999,
+"pallets": 31,
+"contract_months": 13,
+"lane": "air",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "document",
+"amount": 17032,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "QA lady at the other end put a big red X on the paperwork and pointed at the exit. Photos are on the shared drive.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 14157,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. Photos are on the shared drive.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 16084,
+"gap_days": 1,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Contact person is on leave until Monday. Driver got the temperature warning by text, sent when he was already back on the motorway with an empty trailer. sl brkn o/a, wrote it on the pod, driver shrugged. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 18908,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Still got the full load on, they wont have it. Where do you want me to go?? Contact person is on leave until Monday.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 19244,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Paperwork came in one bundle. I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. Still got the full load on, they wont have it. Where do you want me to go?? Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 14691,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "sl brkn o/a, wrote it on the pod, driver shrugged. Called back, no answer first time. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. Receiver refused to pay the freight bill, but the goods themselves were accepted and used.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"late notice",
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#16",
+"fields": {
+"declared_value": 46848,
+"pallets": 5,
+"contract_months": 53,
+"lane": "road",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 18003,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "File checked against the booking. Only half a bolt left in the door when she got here. Other half nowhere to be seen. juice company took two boxes as free samples, didnt buy any, the whole damaged lot is still sat in the chiller.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 8795,
+"gap_days": 2,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Customs were going to cut the seal for a check but waved it on, so it turned up just as we'd closed it. QA lady at the other end put a big red X on the paperwork and pointed at the exit. juice company took two boxes as free samples, didnt buy any, the whole damaged lot is still sat in the chiller. Paperwork came in one bundle. Told the fella it was reading way over, he said just get it off me anyway, so we did.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 10778,
+"gap_days": 5,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor. Called back, no answer first time. QA lady at the other end put a big red X on the paperwork and pointed at the exit. Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 11122,
+"gap_days": 11,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "sl brkn o/a, wrote it on the pod, driver shrugged. Paperwork came in one bundle. tried them twice, second time the manager came out and said no means no, so its heading home.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 3574,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. boss flogged the warm yoghurts to his mate w/ the farm shop, only the top layers left for you to look at. left a voicemail for the driver about the cold problem, wrong number it turns out, he unloaded none the wiser. Contact person is on leave until Monday. Customer said its your chicken not ours, and that was that, nothing came off the truck.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 15904,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Weather was fine all day. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. goods in rejected the first pallet, rechecked it with a proper probe, apologised and accepted everything.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#17",
+"fields": {
+"declared_value": 73032,
+"pallets": 36,
+"contract_months": 12,
+"lane": "sea",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 9615,
+"gap_days": 19,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Called back, no answer first time. Made driver initial the temp sheet b4 we broke the load, he wasnt happy but he did it. juice company took two boxes as free samples, didnt buy any, the whole damaged lot is still sat in the chiller. sl brkn o/a, wrote it on the pod, driver shrugged.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 3825,
+"gap_days": 11,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. Photos are on the shared drive. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. Security wouldnt wave him thru at first cos the tag on the back had been chopped, got the boss down to look.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 2964,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Asked if we could sell the bad ones for animal feed, vet said no way, all went in the skip. Still got the full load on, they wont have it. Where do you want me to go?? Told the fella it was reading way over, he said just get it off me anyway, so we did. Photos are on the shared drive.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 5168,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "QA lady at the other end put a big red X on the paperwork and pointed at the exit. File checked against the booking. spare seal in the cab was snapped, the one actually on the doors was perfect when he checked in.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 2282,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least. sl brkn o/a, wrote it on the pod, driver shrugged. Contact person is on leave until Monday.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 3587,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. Called back, no answer first time. Shift lead says he told the driver first, then admitted he only told him once everything was on the floor.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "LIABILITY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#18",
+"fields": {
+"declared_value": 11974,
+"pallets": 12,
+"contract_months": 18,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "report",
+"amount": 17915,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. File checked against the booking. The dodgy boxes at the back? Discount shop round the corner has them on the shelf now, we got something for them at least.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 6759,
+"gap_days": 31,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "tried them twice, second time the manager came out and said no means no, so its heading home. chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. Photos are on the shared drive.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 1927,
+"gap_days": 2,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Called back, no answer first time. QA lady at the other end put a big red X on the paperwork and pointed at the exit. The trader says he bought some of the damaged goods off us, he didn't, his invoice is for empty pallets. Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 6925,
+"gap_days": 23,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "chap was arguing with us about the probe being wrong, whole load still sat on his trailer at that point. tried them twice, second time the manager came out and said no means no, so its heading home. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. Called back, no answer first time.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 19364,
+"gap_days": 9,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Called back, no answer first time. Customer claims seal was broken when it got there, gate photo clearly shows it closed and untouched, so no. QA lady at the other end put a big red X on the paperwork and pointed at the exit. you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 19582,
+"gap_days": 5,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. File checked against the booking. Receiver refused to pay the freight bill, but the goods themselves were accepted and used.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"late notice",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#19",
+"fields": {
+"declared_value": 66207,
+"pallets": 37,
+"contract_months": 41,
+"lane": "air",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 15620,
+"gap_days": 38,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Only half a bolt left in the door when she got here. Other half nowhere to be seen. Paperwork came in one bundle. juice company took two boxes as free samples, didnt buy any, the whole damaged lot is still sat in the chiller. I wrote refused on the sheet by mistake, should say received, they've got the lot.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 18719,
+"gap_days": 10,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "you'll be short on the count, the bruised ones were let go to a soup factory, receipt in the folder. Paperwork came in one bundle. Only half a bolt left in the door when she got here. Other half nowhere to be seen. tried them twice, second time the manager came out and said no means no, so its heading home.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 8569,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Paperwork came in one bundle. sl brkn o/a, wrote it on the pod, driver shrugged. I put 'sold' on the stock sheet for the damaged cases, my mistake, should read 'on hold', none have left. I wrote refused on the sheet by mistake, should say received, they've got the lot.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 3999,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Note for driver re temperature was printed before unloading but found still in the printer after he'd gone. gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. I wrote refused on the sheet by mistake, should say received, they've got the lot. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 12000,
+"gap_days": 36,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Driver heard it from me at the gate, fridge unit was dead and the stuff inside was sweating. Tipped it an hour later. The rubber door seal has an old tear, but the numbered security seal arrived whole and matched the papers. Called back, no answer first time. Got a bit back on the worst of it, pet food outfit came with a van and settled up on the spot.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 2279,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "tried them twice, second time the manager came out and said no means no, so its heading home. Copy of the CMR attached. spare seal in the cab was snapped, the one actually on the doors was perfect when he checked in.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "LIABILITY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 5,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice",
+"shared fault"
+]
+}
+}
+],
+"practice": [
+{
+"id": "coldchain-text-messy-0#0",
+"fields": {
+"declared_value": 2474,
+"pallets": 27,
+"contract_months": 14,
+"lane": "rail",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "document",
+"amount": 13921,
+"gap_days": 39,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "First note says seal broken on arrival, but that was the trailer in the next bay, this one was fine. Paperwork came in one bundle. drvr knew. i said mate this is like a sauna before we touched a single pallet. whole lot is back in our yard, customer didnt want to know once they'd smelt it. couldnt let it all rot so shifted what we could to the jam people, inv attached.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 17788,
+"gap_days": 39,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "couldnt let it all rot so shifted what we could to the jam people, inv attached. whole lot is back in our yard, customer didnt want to know once they'd smelt it. Contact person is on leave until Monday. thought the seal was cut, turned out it was just covered in ice, wiped it off and it was solid. he stood next to me when i read the temps out, went white, nothing was off the truck yet.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 5469,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "goods in said not a chance, wouldnt even give him a bay, turned him round at the gate. Paperwork came in one bundle. Had a salvage buyer lined up for the damaged pallets but he pulled out, so it's all still here.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 11294,
+"gap_days": 12,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "First note says seal broken on arrival, but that was the trailer in the next bay, this one was fine. Was going to warn the driver about the temps but the forklift lads had already emptied it by then. whole lot is back in our yard, customer didnt want to know once they'd smelt it. couldnt let it all rot so shifted what we could to the jam people, inv attached. Copy of the CMR attached.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 12000,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "rear doors tied shut w/ a bit of wire when it rolled up, the numbered tag was lying on the bumper in halves. Photos are on the shared drive. whole lot is back in our yard, customer didnt want to know once they'd smelt it. slvg: 4 plts gone to processor, pd, rest still in chiller 2.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 3999,
+"gap_days": 8,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "thought the seal was cut, turned out it was just covered in ice, wiped it off and it was solid. stuck the probe in, showed him the number, he swore and rang his boss. then we started tipping. File checked against the booking. customer refused to sign the delivery note, not the goods, all of it is in their fridge now. slvg: 4 plts gone to processor, pd, rest still in chiller 2.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"late notice",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#1",
+"fields": {
+"declared_value": 25000,
+"pallets": 39,
+"contract_months": 31,
+"lane": "rail",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 18050,
+"gap_days": 15,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Photos are on the shared drive. Number on the paperwork matched but the thing was just dangling off the hasp when he backed in, pics attached. he stood next to me when i read the temps out, went white, nothing was off the truck yet. rej by cnee, all plts, driver now looking for somewhere to park up with it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 4001,
+"gap_days": 10,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Dock was busy, sorry for the short note. slvg: 4 plts gone to processor, pd, rest still in chiller 2. rear doors tied shut w/ a bit of wire when it rolled up, the numbered tag was lying on the bumper in halves. he stood next to me when i read the temps out, went white, nothing was off the truck yet.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 7999,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "thought the seal was cut, turned out it was just covered in ice, wiped it off and it was solid. Weather was fine all day. Rejected load on the board is the salad one, ours was taken in full, just later than planned.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 2216,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "couldnt let it all rot so shifted what we could to the jam people, inv attached. driver was told before unloading alright, told which bay to use. nobody said a word about the warm pallets. Photos are on the shared drive. First note says seal broken on arrival, but that was the trailer in the next bay, this one was fine.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 9205,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "I wrote that I warned the driver beforehand, sorry, wrong truck, this one only found out from the office afterwards. Called back, no answer first time.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 19019,
+"gap_days": 1,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Paperwork came in one bundle. I wrote that I warned the driver beforehand, sorry, wrong truck, this one only found out from the office afterwards. rear doors tied shut w/ a bit of wire when it rolled up, the numbered tag was lying on the bumper in halves.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#2",
+"fields": {
+"declared_value": 72065,
+"pallets": 20,
+"contract_months": 6,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "report",
+"amount": 12779,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "They kept threatening to turn it away, in the end they grumbled and put it all in stock. File checked against the booking. couldnt let it all rot so shifted what we could to the jam people, inv attached. didnt need the bolt cutters this time, somebody had beaten us to it before it even got to the gate.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 18592,
+"gap_days": 6,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Copy of the CMR attached. drvr knew. i said mate this is like a sauna before we touched a single pallet. couldnt let it all rot so shifted what we could to the jam people, inv attached. Receiver was going to refuse the lot, but after a chat with their buyer they took every pallet in. Number on the paperwork matched but the thing was just dangling off the hasp when he backed in, pics attached.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 12745,
+"gap_days": 3,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Had words w/ the driver at the back doors about how warm it was in there, only got the forklift out after. customer refused to sign the delivery note, not the goods, all of it is in their fridge now. Paperwork came in one bundle. Had a salvage buyer lined up for the damaged pallets but he pulled out, so it's all still here.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 5240,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "whole lot is back in our yard, customer didnt want to know once they'd smelt it. Seal was cut by our own lad at the dock, after we'd checked it was whole and written the number down. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 457,
+"gap_days": 35,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Weather was fine all day. Had a salvage buyer lined up for the damaged pallets but he pulled out, so it's all still here. I wrote that I warned the driver beforehand, sorry, wrong truck, this one only found out from the office afterwards.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 2896,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Had words w/ the driver at the back doors about how warm it was in there, only got the forklift out after. a few pallets of the soft stuff went to the pig farmer, he paid cash and took it away same afternoon. Contact person is on leave until Monday.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#3",
+"fields": {
+"declared_value": 78061,
+"pallets": 16,
+"contract_months": 6,
+"lane": "air",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 6233,
+"gap_days": 32,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Weather was fine all day. Rejected load on the board is the salad one, ours was taken in full, just later than planned. Email says part of the damaged load was sold, that refers to the earlier claim on the berries, not this one. rear doors tied shut w/ a bit of wire when it rolled up, the numbered tag was lying on the bumper in halves.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 3189,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "First note says seal broken on arrival, but that was the trailer in the next bay, this one was fine. Called back, no answer first time. whole lot is back in our yard, customer didnt want to know once they'd smelt it.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 13731,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Broken seal reported by the night shift, later withdrawn: they had been looking at last week's photos of a different truck. We did warn a driver about high temps that morning, but that was the fish load, not this one. Had a salvage buyer lined up for the damaged pallets but he pulled out, so it's all still here. They kept threatening to turn it away, in the end they grumbled and put it all in stock. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 11607,
+"gap_days": 18,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Photos are on the shared drive. goods in said not a chance, wouldnt even give him a bay, turned him round at the gate. Had words w/ the driver at the back doors about how warm it was in there, only got the forklift out after.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 16862,
+"gap_days": 19,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "sold some off cheap, yeah, but that was the good stock that was short on date, not the damaged lot. rear doors tied shut w/ a bit of wire when it rolled up, the numbered tag was lying on the bumper in halves. Paperwork came in one bundle. I wrote that I warned the driver beforehand, sorry, wrong truck, this one only found out from the office afterwards. rej by cnee, all plts, driver now looking for somewhere to park up with it.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 12841,
+"gap_days": 2,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "stuck the probe in, showed him the number, he swore and rang his boss. then we started tipping. slvg: 4 plts gone to processor, pd, rest still in chiller 2. File checked against the booking. rej by cnee, all plts, driver now looking for somewhere to park up with it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": []
+}
+},
+{
+"id": "coldchain-text-messy-0#4",
+"fields": {
+"declared_value": 88708,
+"pallets": 40,
+"contract_months": 27,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 10713,
+"gap_days": 14,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "sold some off cheap, yeah, but that was the good stock that was short on date, not the damaged lot. Contact person is on leave until Monday. They kept threatening to turn it away, in the end they grumbled and put it all in stock. Had words w/ the driver at the back doors about how warm it was in there, only got the forklift out after. Seal was cut by our own lad at the dock, after we'd checked it was whole and written the number down.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 2649,
+"gap_days": 14,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "driver was told before unloading alright, told which bay to use. nobody said a word about the warm pallets. Copy of the CMR attached. slvg: 4 plts gone to processor, pd, rest still in chiller 2.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 15306,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Salvage sale agreed in principle for next week, nothing has moved and nothing is signed yet. Seal was cut by our own lad at the dock, after we'd checked it was whole and written the number down. File checked against the booking. rej by cnee, all plts, driver now looking for somewhere to park up with it.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 18320,
+"gap_days": 31,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Email says part of the damaged load was sold, that refers to the earlier claim on the berries, not this one. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 9002,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "a few pallets of the soft stuff went to the pig farmer, he paid cash and took it away same afternoon. didnt need the bolt cutters this time, somebody had beaten us to it before it even got to the gate. Photos are on the shared drive. whole lot is back in our yard, customer didnt want to know once they'd smelt it. I wrote that I warned the driver beforehand, sorry, wrong truck, this one only found out from the office afterwards.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 2547,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "didnt need the bolt cutters this time, somebody had beaten us to it before it even got to the gate. Dock was busy, sorry for the short note. whole lot is back in our yard, customer didnt want to know once they'd smelt it. couldnt let it all rot so shifted what we could to the jam people, inv attached.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#5",
+"fields": {
+"declared_value": 40000,
+"pallets": 40,
+"contract_months": 1,
+"lane": "sea",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 6961,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "he stood next to me when i read the temps out, went white, nothing was off the truck yet. they took one look, slammed the doors and told him to take it back where it came from. sold some off cheap, yeah, but that was the good stock that was short on date, not the damaged lot. File checked against the booking.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 1558,
+"gap_days": 35,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "they took one look, slammed the doors and told him to take it back where it came from. Paperwork came in one bundle. First note says seal broken on arrival, but that was the trailer in the next bay, this one was fine. Had a salvage buyer lined up for the damaged pallets but he pulled out, so it's all still here.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 2253,
+"gap_days": 8,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "rear doors tied shut w/ a bit of wire when it rolled up, the numbered tag was lying on the bumper in halves. Receiver was going to refuse the lot, but after a chat with their buyer they took every pallet in. Dock was busy, sorry for the short note. stuck the probe in, showed him the number, he swore and rang his boss. then we started tipping.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 1762,
+"gap_days": 4,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "stuck the probe in, showed him the number, he swore and rang his boss. then we started tipping. File checked against the booking. rear doors tied shut w/ a bit of wire when it rolled up, the numbered tag was lying on the bumper in halves. rej by cnee, all plts, driver now looking for somewhere to park up with it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 8679,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Rejected load on the board is the salad one, ours was taken in full, just later than planned. File checked against the booking. couldnt let it all rot so shifted what we could to the jam people, inv attached. truck pulls in, i go to snip the tag like always and its already hanging there in two bits.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 6818,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "whole lot is back in our yard, customer didnt want to know once they'd smelt it. Weather was fine all day. Surveyor wants to see everything but honestly about a third is gone, market trader had it off us cheap.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped",
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#6",
+"fields": {
+"declared_value": 10000,
+"pallets": 29,
+"contract_months": 1,
+"lane": "road",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 5545,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "slvg: 4 plts gone to processor, pd, rest still in chiller 2. First note says seal broken on arrival, but that was the trailer in the next bay, this one was fine. Copy of the CMR attached.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 7804,
+"gap_days": 34,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. Broken seal reported by the night shift, later withdrawn: they had been looking at last week's photos of a different truck. Rejected load on the board is the salad one, ours was taken in full, just later than planned.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "call",
+"amount": 10468,
+"gap_days": 15,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. he stood next to me when i read the temps out, went white, nothing was off the truck yet.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 1091,
+"gap_days": 6,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "slvg: 4 plts gone to processor, pd, rest still in chiller 2. goods in said not a chance, wouldnt even give him a bay, turned him round at the gate. Copy of the CMR attached. Had words w/ the driver at the back doors about how warm it was in there, only got the forklift out after.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 12702,
+"gap_days": 17,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "stuck the probe in, showed him the number, he swore and rang his boss. then we started tipping. Paperwork came in one bundle. rej by cnee, all plts, driver now looking for somewhere to park up with it. Email says part of the damaged load was sold, that refers to the earlier claim on the berries, not this one.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 14401,
+"gap_days": 17,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Photos are on the shared drive. First note says seal broken on arrival, but that was the trailer in the next bay, this one was fine. drvr knew. i said mate this is like a sauna before we touched a single pallet. customer refused to sign the delivery note, not the goods, all of it is in their fridge now. Surveyor wants to see everything but honestly about a third is gone, market trader had it off us cheap.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": []
+}
+},
+{
+"id": "coldchain-text-messy-0#7",
+"fields": {
+"declared_value": 10001,
+"pallets": 20,
+"contract_months": 36,
+"lane": "air",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 6002,
+"gap_days": 30,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. Had a salvage buyer lined up for the damaged pallets but he pulled out, so it's all still here. goods in said not a chance, wouldnt even give him a bay, turned him round at the gate. he stood next to me when i read the temps out, went white, nothing was off the truck yet.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 4000,
+"gap_days": 38,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Was going to warn the driver about the temps but the forklift lads had already emptied it by then. Had a salvage buyer lined up for the damaged pallets but he pulled out, so it's all still here. Receiver was going to refuse the lot, but after a chat with their buyer they took every pallet in. Photos are on the shared drive.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 8000,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Weather was fine all day. couldnt let it all rot so shifted what we could to the jam people, inv attached. Broken seal reported by the night shift, later withdrawn: they had been looking at last week's photos of a different truck. they took one look, slammed the doors and told him to take it back where it came from.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "report",
+"amount": 12531,
+"gap_days": 12,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "didnt need the bolt cutters this time, somebody had beaten us to it before it even got to the gate. Dock was busy, sorry for the short note. couldnt let it all rot so shifted what we could to the jam people, inv attached. They kept threatening to turn it away, in the end they grumbled and put it all in stock.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 5179,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "Weather was fine all day. Was going to warn the driver about the temps but the forklift lads had already emptied it by then. customer refused to sign the delivery note, not the goods, all of it is in their fridge now. couldnt let it all rot so shifted what we could to the jam people, inv attached. truck pulls in, i go to snip the tag like always and its already hanging there in two bits.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "report",
+"amount": 4531,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "truck pulls in, i go to snip the tag like always and its already hanging there in two bits. drvr knew. i said mate this is like a sauna before we touched a single pallet. sold some off cheap, yeah, but that was the good stock that was short on date, not the damaged lot. Copy of the CMR attached.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "silent",
+"salvage_sold": "false_messy",
+"seal_broken": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": [
+"repeat claimant"
+]
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#8",
+"fields": {
+"declared_value": 19414,
+"pallets": 17,
+"contract_months": 5,
+"lane": "rail",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 1500,
+"gap_days": 23,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "File checked against the booking. They kept threatening to turn it away, in the end they grumbled and put it all in stock. drvr knew. i said mate this is like a sauna before we touched a single pallet.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 4001,
+"gap_days": 23,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "truck pulls in, i go to snip the tag like always and its already hanging there in two bits. rej by cnee, all plts, driver now looking for somewhere to park up with it. Contact person is on leave until Monday. Had words w/ the driver at the back doors about how warm it was in there, only got the forklift out after.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 6228,
+"gap_days": 9,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "couldnt let it all rot so shifted what we could to the jam people, inv attached. stuck the probe in, showed him the number, he swore and rang his boss. then we started tipping. Copy of the CMR attached. whole lot is back in our yard, customer didnt want to know once they'd smelt it.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 14027,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. a few pallets of the soft stuff went to the pig farmer, he paid cash and took it away same afternoon. thought the seal was cut, turned out it was just covered in ice, wiped it off and it was solid.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "document",
+"amount": 8332,
+"gap_days": 12,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "couldnt let it all rot so shifted what we could to the jam people, inv attached. Had words w/ the driver at the back doors about how warm it was in there, only got the forklift out after. Photos are on the shared drive. they took one look, slammed the doors and told him to take it back where it came from.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 9276,
+"gap_days": 22,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. slvg: 4 plts gone to processor, pd, rest still in chiller 2. whole lot is back in our yard, customer didnt want to know once they'd smelt it. stuck the probe in, showed him the number, he swore and rang his boss. then we started tipping. thought the seal was cut, turned out it was just covered in ice, wiped it off and it was solid.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"late notice",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-text-messy-0#9",
+"fields": {
+"declared_value": 65977,
+"pallets": 13,
+"contract_months": 35,
+"lane": "sea",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 4872,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"seal_broken": true
+},
+"note": "I wrote that I warned the driver beforehand, sorry, wrong truck, this one only found out from the office afterwards. a few pallets of the soft stuff went to the pig farmer, he paid cash and took it away same afternoon. File checked against the booking. Rejected load on the board is the salad one, ours was taken in full, just later than planned. Number on the paperwork matched but the thing was just dangling off the hasp when he backed in, pics attached.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "document",
+"amount": 17574,
+"gap_days": 6,
+"facts": {
+"driver_warned": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "drvr knew. i said mate this is like a sauna before we touched a single pallet. Receiver was going to refuse the lot, but after a chat with their buyer they took every pallet in. Weather was fine all day. First note says seal broken on arrival, but that was the trailer in the next bay, this one was fine.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "false_messy",
+"salvage_sold": "silent",
+"seal_broken": "false_messy"
+}
+},
+{
+"kind": "inspection",
+"amount": 17105,
+"gap_days": 11,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Paperwork came in one bundle. whole lot is back in our yard, customer didnt want to know once they'd smelt it. Salvage sale agreed in principle for next week, nothing has moved and nothing is signed yet. he stood next to me when i read the temps out, went white, nothing was off the truck yet.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "false_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 6001,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"seal_broken": true
+},
+"note": "Contact person is on leave until Monday. truck pulls in, i go to snip the tag like always and its already hanging there in two bits.",
+"src": {
+"driver_warned": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"seal_broken": "true_messy"
+}
+},
+{
+"kind": "call",
+"amount": 588,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"seal_broken": false
+},
+"note": "Surveyor wants to see everything but honestly about a third is gone, market trader had it off us cheap. Called back, no answer first time. driver was told before unloading alright, told which bay to use. nobody said a word about the warm pallets. goods in said not a chance, wouldnt even give him a bay, turned him round at the gate.",
+"src": {
+"driver_warned": "false_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "true_messy",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 6074,
+"gap_days": 32,
+"facts": {
+"driver_warned": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"seal_broken": false
+},
+"note": "Copy of the CMR attached. he stood next to me when i read the temps out, went white, nothing was off the truck yet. they took one look, slammed the doors and told him to take it back where it came from.",
+"src": {
+"driver_warned": "true_messy",
+"receiver_refused": "true_messy",
+"salvage_sold": "silent",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 5,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice",
+"logger gap",
+"shared fault"
+]
+}
+}
+]
+}

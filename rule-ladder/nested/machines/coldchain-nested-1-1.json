@@ -1,0 +1,1138 @@
+{
+ "id": "coldchain-nested-1-1",
+ "pack": "coldchain",
+ "cell": "nested-1",
+ "states": [
+  "INTAKE",
+  "EVIDENCE",
+  "COLD CHECK",
+  "RECOVERY",
+  "ON HOLD"
+ ],
+ "hold": "ON HOLD",
+ "money": "amount",
+ "facts": [
+  "driver_warned",
+  "receiver_refused",
+  "seal_broken",
+  "third_party"
+ ],
+ "steps": 6,
+ "rules": {
+  "INTAKE": [
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": false
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 25000
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "rail"
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "inspection"
+     },
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "inspection"
+     },
+     {
+      "t": "finding",
+      "n": "Grove",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 6
+     },
+     {
+      "t": "mark",
+      "m": "late notice",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": false
+     },
+     {
+      "t": "kind",
+      "v": "inspection"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     },
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "capped"
+     ],
+     "clear": [
+      "repeat claimant"
+     ]
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "EVIDENCE": [
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 12
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "fish"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     },
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": ">",
+      "v": 8000
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "road"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "rail"
+     },
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "vaccines"
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "repeat claimant"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 24
+     },
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     }
+    ],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "COLD CHECK": [
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": false
+     },
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 24
+     }
+    ],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": false
+     },
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RECOVERY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 24
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 40000
+     },
+     {
+      "t": "finding",
+      "n": "Grove",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 12
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": "<=",
+      "v": 21
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 40000
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 6
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "RECOVERY": [
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "road"
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 5
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Grove",
+      "on": true
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 25000
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "late notice"
+     ],
+     "clear": [
+      "shared fault"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Heath",
+      "on": true
+     },
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "vaccines"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "sea"
+     },
+     {
+      "t": "finding",
+      "n": "Grove",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 20
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "late notice"
+     ],
+     "clear": [
+      "shared fault"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": false
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "third_party"
+     }
+    ],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "ON HOLD": [
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     }
+    ],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     },
+     {
+      "t": "finding",
+      "n": "Cedar",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 6
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": "<=",
+      "v": 14
+     }
+    ],
+    "unless": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "document"
+     },
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "finding",
+      "n": "Ember",
+      "on": true
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 12
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 60000
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "seal_broken"
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": "<=",
+      "v": 3
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": true
+     }
+    ],
+    "do": {
+     "to": "EVIDENCE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "COLD CHECK",
+     "set": [
+      "capped"
+     ],
+     "clear": []
+    }
+   }
+  ]
+ },
+ "moves": {
+  "INTAKE": [
+   {
+    "to": "ON HOLD",
+    "set": [
+     "capped"
+    ],
+    "clear": []
+   },
+   {
+    "to": "RECOVERY",
+    "set": [
+     "shared fault"
+    ],
+    "clear": []
+   },
+   {
+    "to": "COLD CHECK",
+    "set": [
+     "repeat claimant"
+    ],
+    "clear": []
+   },
+   {
+    "to": "INTAKE",
+    "set": [
+     "capped"
+    ],
+    "clear": [
+     "repeat claimant"
+    ]
+   }
+  ],
+  "EVIDENCE": [
+   {
+    "to": "COLD CHECK",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "RECOVERY",
+    "set": [
+     "repeat claimant"
+    ],
+    "clear": []
+   },
+   {
+    "to": "ON HOLD",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "EVIDENCE",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "COLD CHECK": [
+   {
+    "to": "EVIDENCE",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "RECOVERY",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "INTAKE",
+    "set": [
+     "capped"
+    ],
+    "clear": []
+   },
+   {
+    "to": "COLD CHECK",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "RECOVERY": [
+   {
+    "to": "INTAKE",
+    "set": [
+     "logger gap"
+    ],
+    "clear": []
+   },
+   {
+    "to": "EVIDENCE",
+    "set": [
+     "capped"
+    ],
+    "clear": []
+   },
+   {
+    "to": "RECOVERY",
+    "set": [
+     "late notice"
+    ],
+    "clear": [
+     "shared fault"
+    ]
+   }
+  ],
+  "ON HOLD": [
+   {
+    "to": "COLD CHECK",
+    "set": [
+     "capped"
+    ],
+    "clear": []
+   },
+   {
+    "to": "EVIDENCE",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "ON HOLD",
+    "set": [],
+    "clear": []
+   }
+  ]
+ },
+ "defs": {
+  "Grove": {
+   "level": 1,
+   "how": "any",
+   "checks": [
+    {
+     "t": "kind",
+     "v": "report"
+    },
+    {
+     "t": "fact",
+     "f": "receiver_refused"
+    }
+   ]
+  },
+  "Heath": {
+   "level": 1,
+   "how": "all",
+   "checks": [
+    {
+     "t": "num",
+     "src": "rec",
+     "f": "contract_months",
+     "op": ">",
+     "v": 12
+    },
+    {
+     "t": "mark",
+     "m": "capped",
+     "on": true
+    }
+   ]
+  },
+  "Cedar": {
+   "level": 1,
+   "how": "any",
+   "checks": [
+    {
+     "t": "kind",
+     "v": "call"
+    },
+    {
+     "t": "enum",
+     "f": "lane",
+     "v": "air"
+    }
+   ]
+  },
+  "Ember": {
+   "level": 1,
+   "how": "any",
+   "checks": [
+    {
+     "t": "mark",
+     "m": "logger gap",
+     "on": true
+    },
+    {
+     "t": "kind",
+     "v": "inspection"
+    }
+   ]
+  }
+ },
+ "shown": [
+  "Heath",
+  "Grove",
+  "Ember",
+  "Cedar"
+ ],
+ "checks": {
+  "yes_share": {
+   "Grove": 0.55,
+   "Heath": 0.5,
+   "Cedar": 0.43,
+   "Ember": 0.37
+  },
+  "files_changed_if_turned": {
+   "Grove": 0.428,
+   "Heath": 0.606,
+   "Cedar": 1.0,
+   "Ember": 0.748
+  },
+  "commonest_move": 0.48
+ },
+ "seed": 30
+}

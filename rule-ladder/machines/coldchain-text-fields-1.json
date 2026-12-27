@@ -1,0 +1,979 @@
+{
+ "id": "coldchain-text-fields-1",
+ "pack": "coldchain",
+ "cell": "text-fields",
+ "states": [
+  "INTAKE",
+  "LIABILITY",
+  "OFFER",
+  "RECOVERY",
+  "ON HOLD"
+ ],
+ "hold": "ON HOLD",
+ "money": "amount",
+ "facts": [
+  "driver_warned",
+  "receiver_refused",
+  "salvage_sold",
+  "third_party"
+ ],
+ "steps": 6,
+ "rules": {
+  "INTAKE": [
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 60000
+     }
+    ],
+    "do": {
+     "to": "OFFER",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "OFFER",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 25000
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 36
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": ">",
+      "v": 4000
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "report"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "inspection"
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "cover",
+      "v": "named-peril"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 60000
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "OFFER",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": "<=",
+      "v": 36
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": [
+      "late notice"
+     ]
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "LIABILITY": [
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "call"
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": ">",
+      "v": 12000
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 12
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     },
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "OFFER",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "third_party"
+     },
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "call"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": true
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "salvage_sold"
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "repeat claimant",
+      "on": false
+     },
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "OFFER",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": ">",
+      "v": 12
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": ">",
+      "v": 3
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "OFFER": [
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "cover",
+      "v": "extended"
+     }
+    ],
+    "do": {
+     "to": "INTAKE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": true
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "capped",
+      "on": false
+     },
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": false
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": ">",
+      "v": 3
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "enum",
+      "f": "lane",
+      "v": "air"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 25000
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RECOVERY",
+     "set": [
+      "logger gap"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": false
+     },
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": "<=",
+      "v": 4000
+     }
+    ],
+    "do": {
+     "to": "INTAKE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "INTAKE",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "third_party"
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": "<=",
+      "v": 7
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "contract_months",
+      "op": ">",
+      "v": 36
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "ON HOLD",
+     "set": [
+      "shared fault"
+     ],
+     "clear": []
+    }
+   }
+  ],
+  "RECOVERY": [
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "inspection"
+     },
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": "<=",
+      "v": 12000
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": "<=",
+      "v": 1500
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [
+     {
+      "t": "mark",
+      "m": "logger gap",
+      "on": false
+     }
+    ],
+    "do": {
+     "to": "OFFER",
+     "set": [
+      "shared fault"
+     ],
+     "clear": [
+      "repeat claimant"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": ">",
+      "v": 4000
+     },
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "OFFER",
+     "set": [
+      "shared fault"
+     ],
+     "clear": [
+      "repeat claimant"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": ">",
+      "v": 10000
+     },
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "do": {
+     "to": "ON HOLD",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "gap_days",
+      "op": ">",
+      "v": 21
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "report"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   }
+  ],
+  "ON HOLD": [
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "inspection"
+     }
+    ],
+    "unless": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 12
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "call"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "declared_value",
+      "op": "<=",
+      "v": 60000
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "OFFER",
+     "set": [],
+     "clear": [
+      "logger gap"
+     ]
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "fact",
+      "f": "receiver_refused"
+     },
+     {
+      "t": "fact",
+      "f": "driver_warned"
+     }
+    ],
+    "unless": [
+     {
+      "t": "kind",
+      "v": "document"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "call"
+     },
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "flowers"
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "RECOVERY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "kind",
+      "v": "call"
+     },
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": "<=",
+      "v": 5
+     }
+    ],
+    "unless": [
+     {
+      "t": "enum",
+      "f": "cargo",
+      "v": "fish"
+     }
+    ],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "ev",
+      "f": "amount",
+      "op": ">",
+      "v": 8000
+     },
+     {
+      "t": "mark",
+      "m": "shared fault",
+      "on": false
+     }
+    ],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [
+     {
+      "t": "num",
+      "src": "rec",
+      "f": "pallets",
+      "op": ">",
+      "v": 12
+     },
+     {
+      "t": "kind",
+      "v": "report"
+     }
+    ],
+    "unless": [
+     {
+      "t": "fact",
+      "f": "salvage_sold"
+     }
+    ],
+    "do": {
+     "to": "RECOVERY",
+     "set": [],
+     "clear": []
+    }
+   },
+   {
+    "if": [],
+    "unless": [],
+    "do": {
+     "to": "LIABILITY",
+     "set": [],
+     "clear": []
+    }
+   }
+  ]
+ },
+ "moves": {
+  "INTAKE": [
+   {
+    "to": "ON HOLD",
+    "set": [],
+    "clear": [
+     "late notice"
+    ]
+   },
+   {
+    "to": "OFFER",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "INTAKE",
+    "set": [
+     "shared fault"
+    ],
+    "clear": []
+   }
+  ],
+  "LIABILITY": [
+   {
+    "to": "OFFER",
+    "set": [
+     "logger gap"
+    ],
+    "clear": []
+   },
+   {
+    "to": "RECOVERY",
+    "set": [
+     "shared fault"
+    ],
+    "clear": []
+   },
+   {
+    "to": "LIABILITY",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "OFFER": [
+   {
+    "to": "INTAKE",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "ON HOLD",
+    "set": [
+     "shared fault"
+    ],
+    "clear": []
+   },
+   {
+    "to": "RECOVERY",
+    "set": [
+     "logger gap"
+    ],
+    "clear": []
+   }
+  ],
+  "RECOVERY": [
+   {
+    "to": "OFFER",
+    "set": [
+     "shared fault"
+    ],
+    "clear": [
+     "repeat claimant"
+    ]
+   },
+   {
+    "to": "ON HOLD",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "LIABILITY",
+    "set": [],
+    "clear": []
+   }
+  ],
+  "ON HOLD": [
+   {
+    "to": "LIABILITY",
+    "set": [],
+    "clear": []
+   },
+   {
+    "to": "OFFER",
+    "set": [],
+    "clear": [
+     "logger gap"
+    ]
+   },
+   {
+    "to": "RECOVERY",
+    "set": [],
+    "clear": []
+   }
+  ]
+ },
+ "rebuild_rounds": 38,
+ "left_weak": 0,
+ "trimmed": 0
+}

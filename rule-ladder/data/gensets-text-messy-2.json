@@ -1,0 +1,5968 @@
+{
+"test": [
+{
+"id": "gensets-text-messy-2#0",
+"fields": {
+"job_value": 4999,
+"units": 14,
+"site_km": 59,
+"customer": "hospital",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 5228,
+"run_hours": 79,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "lads stuck it on their own low loader n took it up to the quarry, never told us. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. Photos are on the shared drive. looks like a different belt but its the one we fitted at last service, checked the log. Cust on phone: ice cream van stock all soup after our set conked out, nothing left to sell.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 251,
+"run_hours": 91,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "breaker is a brand we never stock, their spark grinned n said u can keep that one. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. the sludge was in the drip tray under the set, tank itself dipped clean. lads stuck it on their own low loader n took it up to the quarry, never told us. Paint scratched on one corner, normal wear.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 292,
+"run_hours": 103,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Called back, no answer first time. hired for the car park job, ended up at some festival field, I loaded it there myself. Pulled the drain plug and got a cupful of sand before any juice came through. Lovely.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2150,
+"run_hours": 184,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Job card attached.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3499,
+"run_hours": 20,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "del to north yard, coll from south yard, cust says they 'borrowed it across' for another job. part swapped by site = other job number, scrap that note, this set is all original. Called back, no answer first time.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2756,
+"run_hours": 41,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. Keys are on the board. Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. breaker is a brand we never stock, their spark grinned n said u can keep that one.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#1",
+"fields": {
+"job_value": 17902,
+"units": 6,
+"site_km": 82,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 2001,
+"run_hours": 87,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. the sludge was in the drip tray under the set, tank itself dipped clean. Yard was busy, sorry for the short note. Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 250,
+"run_hours": 27,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. hired for the car park job, ended up at some festival field, I loaded it there myself. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 712,
+"run_hours": 21,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "They swapped the whole generator for a bigger one from us, no parts changed on either. went dark at the wedding, caterer couldnt cook, bride's dad had to pay for takeaway for everyone. Contact person is on leave until Monday.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2431,
+"run_hours": 73,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "hired for the car park job, ended up at some festival field, I loaded it there myself. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Called back, no answer first time. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 5030,
+"run_hours": 186,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "power dropped for a blink, thought the servers had gone, all came back up, nothing lost. Outside of tank filthy, mud everywhere, but the fuel inside is clear and correct. driver went to the wrong site first, generator was at the right address all along. Contact person is on leave until Monday.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2605,
+"run_hours": 71,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "looks like a different belt but its the one we fitted at last service, checked the log. hired for the car park job, ended up at some festival field, I loaded it there myself. Contact person is on leave until Monday. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. tnk smpl NG, cloudy + rust flakes settled at bottom, sent for flushing.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#2",
+"fields": {
+"job_value": 18758,
+"units": 11,
+"site_km": 360,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4116,
+"run_hours": 161,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "other genny on their account went to the quarry, this one stopped where we dropped it. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Paint scratched on one corner, normal wear. Lost a day's trade in the power cut, she said, but that was before they hired our set.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 3113,
+"run_hours": 74,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Yard was busy, sorry for the short note. Booked a tank flush for bad diesel, then the sample came back good so flush cancelled. Lost a day's trade in the power cut, she said, but that was before they hired our set. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 901,
+"run_hours": 46,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "other genny on their account went to the quarry, this one stopped where we dropped it. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. Customer asked if his electrician could change the breaker, in the end he didn't bother. Yard was busy, sorry for the short note. went dark at the wedding, caterer couldnt cook, bride's dad had to pay for takeaway for everyone.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 204,
+"run_hours": 183,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 4651,
+"run_hours": 59,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. Cust on phone: ice cream van stock all soup after our set conked out, nothing left to sell. Checked against the hire sheet. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 668,
+"run_hours": 167,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Job card attached. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. looks like a different belt but its the one we fitted at last service, checked the log.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#3",
+"fields": {
+"job_value": 18403,
+"units": 11,
+"site_km": 144,
+"customer": "festival",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 4837,
+"run_hours": 42,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Paint scratched on one corner, normal wear. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3510,
+"run_hours": 176,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet. Site moved = their office moved, new postal address only, the set didn't go anywhere. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. They swapped the whole generator for a bigger one from us, no parts changed on either.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5729,
+"run_hours": 188,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. Paint scratched on one corner, normal wear. breaker is a brand we never stock, their spark grinned n said u can keep that one. Site moved = their office moved, new postal address only, the set didn't go anywhere.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2447,
+"run_hours": 120,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "power dropped for a blink, thought the servers had gone, all came back up, nothing lost. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Paint scratched on one corner, normal wear.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5026,
+"run_hours": 10,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Someone there's had the panel off, our controller's gone and theirs is wired in with choc block. Pulled the drain plug and got a cupful of sand before any juice came through. Lovely. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5452,
+"run_hours": 42,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Heard it had been taken to a festival, went and looked, still sat at the agreed yard. Pulled the drain plug and got a cupful of sand before any juice came through. Lovely. Yard was busy, sorry for the short note. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. Customer asked if his electrician could change the breaker, in the end he didn't bother.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#4",
+"fields": {
+"job_value": 5000,
+"units": 1,
+"site_km": 283,
+"customer": "film crew",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4708,
+"run_hours": 181,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. Keys are on the board. looks like a different belt but its the one we fitted at last service, checked the log. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2341,
+"run_hours": 176,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. the sludge was in the drip tray under the set, tank itself dipped clean. other genny on their account went to the quarry, this one stopped where we dropped it. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 3568,
+"run_hours": 37,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "other genny on their account went to the quarry, this one stopped where we dropped it. the sludge was in the drip tray under the set, tank itself dipped clean. Job card attached. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 3500,
+"run_hours": 41,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. lads stuck it on their own low loader n took it up to the quarry, never told us. power dropped for a blink, thought the servers had gone, all came back up, nothing lost.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 4177,
+"run_hours": 60,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Heard it had been taken to a festival, went and looked, still sat at the agreed yard. Photos are on the shared drive. power dropped for a blink, thought the servers had gone, all came back up, nothing lost. Customer asked if his electrician could change the breaker, in the end he didn't bother.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5045,
+"run_hours": 58,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "hired for the car park job, ended up at some festival field, I loaded it there myself. Someone there's had the panel off, our controller's gone and theirs is wired in with choc block. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. Contact person is on leave until Monday. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"deposit kept",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#5",
+"fields": {
+"job_value": 19416,
+"units": 4,
+"site_km": 371,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 182,
+"run_hours": 155,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Contact person is on leave until Monday. breaker is a brand we never stock, their spark grinned n said u can keep that one. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. other genny on their account went to the quarry, this one stopped where we dropped it.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4367,
+"run_hours": 59,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. hired for the car park job, ended up at some festival field, I loaded it there myself. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5889,
+"run_hours": 159,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "power dropped for a blink, thought the servers had gone, all came back up, nothing lost. Called back, no answer first time. the sludge was in the drip tray under the set, tank itself dipped clean. Site moved = their office moved, new postal address only, the set didn't go anywhere.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5886,
+"run_hours": 132,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "went dark at the wedding, caterer couldnt cook, bride's dad had to pay for takeaway for everyone. Contact person is on leave until Monday. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 5673,
+"run_hours": 43,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. Called back, no answer first time.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 5457,
+"run_hours": 121,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "tnk smpl NG, cloudy + rust flakes settled at bottom, sent for flushing. Lost a day's trade in the power cut, she said, but that was before they hired our set. They swapped the whole generator for a bigger one from us, no parts changed on either. Called back, no answer first time.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#6",
+"fields": {
+"job_value": 6034,
+"units": 14,
+"site_km": 340,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 88,
+"run_hours": 152,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Lost a day's trade in the power cut, she said, but that was before they hired our set. Photos are on the shared drive.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 398,
+"run_hours": 145,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok. Heard it had been taken to a festival, went and looked, still sat at the agreed yard. Job card attached. looks like a different belt but its the one we fitted at last service, checked the log.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 4832,
+"run_hours": 168,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Outside of tank filthy, mud everywhere, but the fuel inside is clear and correct. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 250,
+"run_hours": 78,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. the sludge was in the drip tray under the set, tank itself dipped clean. Checked against the hire sheet. driver went to the wrong site first, generator was at the right address all along.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2993,
+"run_hours": 123,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. Lost a day's trade in the power cut, she said, but that was before they hired our set. looks like a different belt but its the one we fitted at last service, checked the log. the sludge was in the drip tray under the set, tank itself dipped clean.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 139,
+"run_hours": 10,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"deposit kept",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#7",
+"fields": {
+"job_value": 23327,
+"units": 5,
+"site_km": 2,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 2001,
+"run_hours": 22,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "looks like a different belt but its the one we fitted at last service, checked the log. lads stuck it on their own low loader n took it up to the quarry, never told us. Checked against the hire sheet. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. Booked a tank flush for bad diesel, then the sample came back good so flush cancelled.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 591,
+"run_hours": 197,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Cust on phone: ice cream van stock all soup after our set conked out, nothing left to sell. Contact person is on leave until Monday. del to north yard, coll from south yard, cust says they 'borrowed it across' for another job.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2762,
+"run_hours": 182,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet. They swapped the whole generator for a bigger one from us, no parts changed on either. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. hired for the car park job, ended up at some festival field, I loaded it there myself.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 5289,
+"run_hours": 86,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Paint scratched on one corner, normal wear. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Lost a day's trade in the power cut, she said, but that was before they hired our set. Heard it had been taken to a festival, went and looked, still sat at the agreed yard.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 250,
+"run_hours": 28,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "part swapped by site = other job number, scrap that note, this set is all original. Photos are on the shared drive. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 4908,
+"run_hours": 14,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. Checked against the hire sheet.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-text-messy-2#8",
+"fields": {
+"job_value": 633,
+"units": 12,
+"site_km": 250,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 249,
+"run_hours": 199,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Someone there's had the panel off, our controller's gone and theirs is wired in with choc block. Yard was busy, sorry for the short note. Pulled the drain plug and got a cupful of sand before any juice came through. Lovely.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3500,
+"run_hours": 10,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "lads stuck it on their own low loader n took it up to the quarry, never told us. Outside of tank filthy, mud everywhere, but the fuel inside is clear and correct. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. Someone there's had the panel off, our controller's gone and theirs is wired in with choc block. Photos are on the shared drive.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3085,
+"run_hours": 120,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Checked against the hire sheet. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. Someone there's had the panel off, our controller's gone and theirs is wired in with choc block. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 486,
+"run_hours": 181,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Paint scratched on one corner, normal wear. breaker is a brand we never stock, their spark grinned n said u can keep that one. the sludge was in the drip tray under the set, tank itself dipped clean. driver went to the wrong site first, generator was at the right address all along.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1082,
+"run_hours": 8,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "breaker is a brand we never stock, their spark grinned n said u can keep that one. it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. del to north yard, coll from south yard, cust says they 'borrowed it across' for another job. Photos are on the shared drive.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5374,
+"run_hours": 141,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "part swapped by site = other job number, scrap that note, this set is all original. Called back, no answer first time. the sludge was in the drip tray under the set, tank itself dipped clean. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. driver went to the wrong site first, generator was at the right address all along.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#9",
+"fields": {
+"job_value": 22915,
+"units": 6,
+"site_km": 150,
+"customer": "film crew",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 5328,
+"run_hours": 64,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. Site moved = their office moved, new postal address only, the set didn't go anywhere. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok. Paint scratched on one corner, normal wear. Customer asked if his electrician could change the breaker, in the end he didn't bother.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2001,
+"run_hours": 120,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "breaker is a brand we never stock, their spark grinned n said u can keep that one. Yard was busy, sorry for the short note. the sludge was in the drip tray under the set, tank itself dipped clean.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 250,
+"run_hours": 164,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Contact person is on leave until Monday. They swapped the whole generator for a bigger one from us, no parts changed on either. tnk smpl NG, cloudy + rust flakes settled at bottom, sent for flushing. went dark at the wedding, caterer couldnt cook, bride's dad had to pay for takeaway for everyone.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1201,
+"run_hours": 158,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. They swapped the whole generator for a bigger one from us, no parts changed on either. Job card attached.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 112,
+"run_hours": 146,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "hired for the car park job, ended up at some festival field, I loaded it there myself. Pulled the drain plug and got a cupful of sand before any juice came through. Lovely. Contact person is on leave until Monday. breaker is a brand we never stock, their spark grinned n said u can keep that one. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2000,
+"run_hours": 147,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Paint scratched on one corner, normal wear. went dark at the wedding, caterer couldnt cook, bride's dad had to pay for takeaway for everyone.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#10",
+"fields": {
+"job_value": 6832,
+"units": 1,
+"site_km": 30,
+"customer": "festival",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 2249,
+"run_hours": 146,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. They swapped the whole generator for a bigger one from us, no parts changed on either. del to north yard, coll from south yard, cust says they 'borrowed it across' for another job. Photos are on the shared drive.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 249,
+"run_hours": 80,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Contact person is on leave until Monday. it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. breaker is a brand we never stock, their spark grinned n said u can keep that one. Outside of tank filthy, mud everywhere, but the fuel inside is clear and correct. lads stuck it on their own low loader n took it up to the quarry, never told us.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 2406,
+"run_hours": 79,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Checked against the hire sheet. it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. tnk smpl NG, cloudy + rust flakes settled at bottom, sent for flushing.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 3204,
+"run_hours": 131,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Heard it had been taken to a festival, went and looked, still sat at the agreed yard. Yard was busy, sorry for the short note. it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 637,
+"run_hours": 39,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. lads stuck it on their own low loader n took it up to the quarry, never told us. Checked against the hire sheet. went dark at the wedding, caterer couldnt cook, bride's dad had to pay for takeaway for everyone.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 3454,
+"run_hours": 97,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. Photos are on the shared drive. the sludge was in the drip tray under the set, tank itself dipped clean. Site moved = their office moved, new postal address only, the set didn't go anywhere.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#11",
+"fields": {
+"job_value": 3024,
+"units": 3,
+"site_km": 116,
+"customer": "festival",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 5250,
+"run_hours": 61,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Keys are on the board. it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. hired for the car park job, ended up at some festival field, I loaded it there myself. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin. Booked a tank flush for bad diesel, then the sample came back good so flush cancelled.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1214,
+"run_hours": 40,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Paint scratched on one corner, normal wear. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. Pulled the drain plug and got a cupful of sand before any juice came through. Lovely. lads stuck it on their own low loader n took it up to the quarry, never told us.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 900,
+"run_hours": 151,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "other genny on their account went to the quarry, this one stopped where we dropped it. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. Job card attached. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. Customer asked if his electrician could change the breaker, in the end he didn't bother.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4830,
+"run_hours": 25,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Someone there's had the panel off, our controller's gone and theirs is wired in with choc block. Job card attached.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 4606,
+"run_hours": 120,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet. hired for the car park job, ended up at some festival field, I loaded it there myself. They swapped the whole generator for a bigger one from us, no parts changed on either.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4975,
+"run_hours": 171,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "del to north yard, coll from south yard, cust says they 'borrowed it across' for another job. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok. Keys are on the board. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#12",
+"fields": {
+"job_value": 3898,
+"units": 3,
+"site_km": 6,
+"customer": "film crew",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 1328,
+"run_hours": 56,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "the sludge was in the drip tray under the set, tank itself dipped clean. breaker is a brand we never stock, their spark grinned n said u can keep that one. power dropped for a blink, thought the servers had gone, all came back up, nothing lost. del to north yard, coll from south yard, cust says they 'borrowed it across' for another job. Checked against the hire sheet.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2000,
+"run_hours": 10,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "looks like a different belt but its the one we fitted at last service, checked the log. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. Keys are on the board.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2254,
+"run_hours": 186,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Lost a day's trade in the power cut, she said, but that was before they hired our set. breaker is a brand we never stock, their spark grinned n said u can keep that one. Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 901,
+"run_hours": 10,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok. looks like a different belt but its the one we fitted at last service, checked the log. lads stuck it on their own low loader n took it up to the quarry, never told us. Contact person is on leave until Monday.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2219,
+"run_hours": 98,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Cust on phone: ice cream van stock all soup after our set conked out, nothing left to sell. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. Keys are on the board.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 2578,
+"run_hours": 105,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Pulled the drain plug and got a cupful of sand before any juice came through. Lovely. other genny on their account went to the quarry, this one stopped where we dropped it. Paint scratched on one corner, normal wear. breaker is a brand we never stock, their spark grinned n said u can keep that one.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#13",
+"fields": {
+"job_value": 17407,
+"units": 7,
+"site_km": 386,
+"customer": "hospital",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1564,
+"run_hours": 66,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok. Yard was busy, sorry for the short note. Heard it had been taken to a festival, went and looked, still sat at the agreed yard.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2701,
+"run_hours": 21,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. Booked a tank flush for bad diesel, then the sample came back good so flush cancelled. lads stuck it on their own low loader n took it up to the quarry, never told us. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2824,
+"run_hours": 120,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet. del to north yard, coll from south yard, cust says they 'borrowed it across' for another job. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 2248,
+"run_hours": 34,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "They swapped the whole generator for a bigger one from us, no parts changed on either. Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. Called back, no answer first time.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 870,
+"run_hours": 161,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Site moved = their office moved, new postal address only, the set didn't go anywhere. Yard was busy, sorry for the short note. Booked a tank flush for bad diesel, then the sample came back good so flush cancelled. Cust on phone: ice cream van stock all soup after our set conked out, nothing left to sell.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 761,
+"run_hours": 132,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. Called back, no answer first time. Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. tnk smpl NG, cloudy + rust flakes settled at bottom, sent for flushing. Someone there's had the panel off, our controller's gone and theirs is wired in with choc block.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#14",
+"fields": {
+"job_value": 2234,
+"units": 12,
+"site_km": 385,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 5571,
+"run_hours": 40,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. Keys are on the board.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2271,
+"run_hours": 26,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Someone there's had the panel off, our controller's gone and theirs is wired in with choc block. Paint scratched on one corner, normal wear. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 79,
+"run_hours": 0,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Job card attached. tnk smpl NG, cloudy + rust flakes settled at bottom, sent for flushing. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5022,
+"run_hours": 39,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "lads stuck it on their own low loader n took it up to the quarry, never told us. Contact person is on leave until Monday. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3499,
+"run_hours": 99,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "other genny on their account went to the quarry, this one stopped where we dropped it. Keys are on the board. Someone there's had the panel off, our controller's gone and theirs is wired in with choc block.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4053,
+"run_hours": 145,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Lost a day's trade in the power cut, she said, but that was before they hired our set. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin. hired for the car park job, ended up at some festival field, I loaded it there myself. Job card attached.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"key customer",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#15",
+"fields": {
+"job_value": 12242,
+"units": 8,
+"site_km": 312,
+"customer": "film crew",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4567,
+"run_hours": 98,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "hired for the car park job, ended up at some festival field, I loaded it there myself. Lost a day's trade in the power cut, she said, but that was before they hired our set. Keys are on the board.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2199,
+"run_hours": 177,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. Booked a tank flush for bad diesel, then the sample came back good so flush cancelled. breaker is a brand we never stock, their spark grinned n said u can keep that one. Photos are on the shared drive.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1999,
+"run_hours": 103,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "other genny on their account went to the quarry, this one stopped where we dropped it. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. Paint scratched on one corner, normal wear.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 118,
+"run_hours": 21,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Site moved = their office moved, new postal address only, the set didn't go anywhere. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper. Contact person is on leave until Monday. Office wrote 'wrong fuel in tank' by mistake, should read 'wrong fuel card on file', tank contents ok.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2012,
+"run_hours": 187,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Photos are on the shared drive. Customer asked if his electrician could change the breaker, in the end he didn't bother. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. other genny on their account went to the quarry, this one stopped where we dropped it.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 3500,
+"run_hours": 163,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "del to north yard, coll from south yard, cust says they 'borrowed it across' for another job. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. Checked against the hire sheet.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#16",
+"fields": {
+"job_value": 11011,
+"units": 1,
+"site_km": 19,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 2747,
+"run_hours": 131,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Yard was busy, sorry for the short note. power dropped for a blink, thought the servers had gone, all came back up, nothing lost. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. Someone there's had the panel off, our controller's gone and theirs is wired in with choc block.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5498,
+"run_hours": 90,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. looks like a different belt but its the one we fitted at last service, checked the log. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. Called back, no answer first time.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 5422,
+"run_hours": 3,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "power dropped for a blink, thought the servers had gone, all came back up, nothing lost. Checked against the hire sheet.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1144,
+"run_hours": 10,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Someone there's had the panel off, our controller's gone and theirs is wired in with choc block. lads stuck it on their own low loader n took it up to the quarry, never told us. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. Paint scratched on one corner, normal wear.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 272,
+"run_hours": 81,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. Keys are on the board. it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 3526,
+"run_hours": 55,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "lads stuck it on their own low loader n took it up to the quarry, never told us. Called back, no answer first time.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#17",
+"fields": {
+"job_value": 2622,
+"units": 7,
+"site_km": 292,
+"customer": "festival",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 266,
+"run_hours": 110,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Yard was busy, sorry for the short note. Customer asked if his electrician could change the breaker, in the end he didn't bother. hired for the car park job, ended up at some festival field, I loaded it there myself. tnk smpl NG, cloudy + rust flakes settled at bottom, sent for flushing.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3276,
+"run_hours": 89,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Contact person is on leave until Monday.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 899,
+"run_hours": 51,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Customer asked if his electrician could change the breaker, in the end he didn't bother. Outside of tank filthy, mud everywhere, but the fuel inside is clear and correct. Cust on phone: ice cream van stock all soup after our set conked out, nothing left to sell. Heard it had been taken to a festival, went and looked, still sat at the agreed yard. Keys are on the board.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 32,
+"run_hours": 92,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Lost a day's trade in the power cut, she said, but that was before they hired our set. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5314,
+"run_hours": 39,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Job card attached. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. Heard it had been taken to a festival, went and looked, still sat at the agreed yard. part swapped by site = other job number, scrap that note, this set is all original.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 900,
+"run_hours": 93,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "breaker is a brand we never stock, their spark grinned n said u can keep that one. Called back, no answer first time. Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#18",
+"fields": {
+"job_value": 16231,
+"units": 16,
+"site_km": 59,
+"customer": "festival",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 5688,
+"run_hours": 64,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway. planned shutdown for service, cust knew, they'd closed up anyway so didn't cost them anything. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Contact person is on leave until Monday.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5407,
+"run_hours": 119,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Job card attached. power dropped for a blink, thought the servers had gone, all came back up, nothing lost. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin. tnk smpl NG, cloudy + rust flakes settled at bottom, sent for flushing. del to north yard, coll from south yard, cust says they 'borrowed it across' for another job.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 2467,
+"run_hours": 181,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. Contact person is on leave until Monday. went dark at the wedding, caterer couldnt cook, bride's dad had to pay for takeaway for everyone.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 361,
+"run_hours": 0,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "went dark at the wedding, caterer couldnt cook, bride's dad had to pay for takeaway for everyone. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. Contact person is on leave until Monday. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1832,
+"run_hours": 10,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. Job card attached. Lost a day's trade in the power cut, she said, but that was before they hired our set. AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin. other genny on their account went to the quarry, this one stopped where we dropped it.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5339,
+"run_hours": 114,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Heard it had been taken to a festival, went and looked, still sat at the agreed yard. Cust on phone: ice cream van stock all soup after our set conked out, nothing left to sell. site mech couldnt wait for us so bunged his own water pump on, handed me ours in a carrier bag. Outside of tank filthy, mud everywhere, but the fuel inside is clear and correct. Checked against the hire sheet.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"deposit kept",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#19",
+"fields": {
+"job_value": 23948,
+"units": 10,
+"site_km": 145,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 4554,
+"run_hours": 79,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Keys are on the board. that wasnt diesel we pumped out, more like old chip fat, smelt like a takeaway.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3839,
+"run_hours": 80,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "looks like a different belt but its the one we fitted at last service, checked the log. it cut out in the night n the pumps stopped, basement flooded, carpets n stock wrecked. Keys are on the board. Outside of tank filthy, mud everywhere, but the fuel inside is clear and correct. hired for the car park job, ended up at some festival field, I loaded it there myself.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 5941,
+"run_hours": 2,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "AVR diff make to ours. asked foreman, he goes yeah we put that in, old one's in the cabin. Checked against the hire sheet. Claim for spoiled meat after outage withdrawn, customer checked and the meat had stayed frozen. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. driver went to the wrong site first, generator was at the right address all along.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5849,
+"run_hours": 142,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "part swapped by site = other job number, scrap that note, this set is all original. Site moved = their office moved, new postal address only, the set didn't go anywhere. black slime all up the dipstick n floating bits in the diesel, needs a proper clean out. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 200,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet. Outside of tank filthy, mud everywhere, but the fuel inside is clear and correct. Heard it had been taken to a festival, went and looked, still sat at the agreed yard. Someone there's had the panel off, our controller's gone and theirs is wired in with choc block.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 4581,
+"run_hours": 138,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "part swapped by site = other job number, scrap that note, this set is all original. Checked against the hire sheet. Collection addy wrong on sheet cos cust hauled it to his brothers farm, found it there eventually. pwr dropped, their print run scrapped halfway, had to do it all again on their own time n paper.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 6,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 6,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"meter doubt"
+]
+}
+}
+],
+"practice": [
+{
+"id": "gensets-text-messy-2#0",
+"fields": {
+"job_value": 13875,
+"units": 6,
+"site_km": 33,
+"customer": "festival",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4381,
+"run_hours": 55,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet. thought it was water in the tank at first but it was just rain on the cap, diesel's fine. moved it round the back of the same building, still the address on the contract. thought the alternator had been swapped, turned out I was reading the wrong serial sheet, it's ours. They were worried a power cut would ruin the event, never happened, ran sweet all night.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2000,
+"run_hours": 102,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "their fitter told me he 'sorted' the starter w/ one off his van, ours is in their skip. Called back, no answer first time. Dirty fuel note belongs to the other set on the lorry, this one sampled clear. moved it round the back of the same building, still the address on the contract.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3766,
+"run_hours": 163,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "They asked to move it to their other site, we said no, it stayed put. Called back, no answer first time. customer lost a load of stock, but that was a thief, power never went off. thought it was water in the tank at first but it was just rain on the cap, diesel's fine. thats not our battery, ours are all paint marked, sites had ours away n stuck an old one in.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 5387,
+"run_hours": 65,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "got to the addr on the ticket, no genny, gateman says its been down the harbour job since last week. their fitter told me he 'sorted' the starter w/ one off his van, ours is in their skip. lights out mid show, band walked, he's had to refund every ticket. some genius topped it up from the green pump, tank full of the stuff, siphoned it out. Checked against the hire sheet.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 1901,
+"run_hours": 45,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Site wanted to swap the battery themselves, we told them no and they left it alone. genny died overnight, whole freezer of fish gone off, she had to bin the lot. got to the addr on the ticket, no genny, gateman says its been down the harbour job since last week. contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. Paint scratched on one corner, normal wear.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2971,
+"run_hours": 195,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "no juice to the milking parlour, had to pour the milk away, farmers fuming. Site wanted to swap the battery themselves, we told them no and they left it alone. Photos are on the shared drive.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#1",
+"fields": {
+"job_value": 789,
+"units": 4,
+"site_km": 230,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3103,
+"run_hours": 109,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Their mechanic replaced a pump on site, on their own digger, never touched our generator. set tripped out n their fish tanks lost air, dead koi everywhere, bloke in bits. moved it round the back of the same building, still the address on the contract. contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. Paint scratched on one corner, normal wear.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 4509,
+"run_hours": 93,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Checked against the hire sheet. Outage and spoiled food was the cafe next door on the mains, our customer was fine. turned up n they send me over the river to their other place, there she was chugging away. jar test off the bottom of tank - half water half gunk, pic on the job card.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 333,
+"run_hours": 50,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "thats not our battery, ours are all paint marked, sites had ours away n stuck an old one in. jar test off the bottom of tank - half water half gunk, pic on the job card. no juice to the milking parlour, had to pour the milk away, farmers fuming. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3774,
+"run_hours": 54,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "had to pick up from the wedding venue not the school like the paperwork says, they'd towed it over. contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. Called back, no answer first time. their fitter told me he 'sorted' the starter w/ one off his van, ours is in their skip.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3861,
+"run_hours": 191,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Driver nearly put petrol in it, got stopped before any went in the tank. They asked to move it to their other site, we said no, it stayed put. Job card attached. no juice to the milking parlour, had to pour the milk away, farmers fuming.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 729,
+"run_hours": 175,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. no juice to the milking parlour, had to pour the milk away, farmers fuming. Their mechanic replaced a pump on site, on their own digger, never touched our generator.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#2",
+"fields": {
+"job_value": 15170,
+"units": 8,
+"site_km": 270,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 2132,
+"run_hours": 148,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "They were worried a power cut would ruin the event, never happened, ran sweet all night. Contact person is on leave until Monday. Their mechanic replaced a pump on site, on their own digger, never touched our generator. drained her off, came out like choc milk, had to flush the lot twice.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 2287,
+"run_hours": 87,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "went out w/ our new belt, came back w/ some cheapo one, site lads owned up to it. got to the addr on the ticket, no genny, gateman says its been down the harbour job since last week. Photos are on the shared drive.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 1628,
+"run_hours": 9,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "had to pick up from the wedding venue not the school like the paperwork says, they'd towed it over. drained her off, came out like choc milk, had to flush the lot twice. thought the alternator had been swapped, turned out I was reading the wrong serial sheet, it's ours. Outage and spoiled food was the cafe next door on the mains, our customer was fine. Called back, no answer first time.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3780,
+"run_hours": 28,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Site wanted to swap the battery themselves, we told them no and they left it alone. Contact person is on leave until Monday. jar test off the bottom of tank - half water half gunk, pic on the job card. genny died overnight, whole freezer of fish gone off, she had to bin the lot.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 3099,
+"run_hours": 10,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "thought it was water in the tank at first but it was just rain on the cap, diesel's fine. Paint scratched on one corner, normal wear. Their mechanic replaced a pump on site, on their own digger, never touched our generator. moved it round the back of the same building, still the address on the contract.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2000,
+"run_hours": 64,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "had to pick up from the wedding venue not the school like the paperwork says, they'd towed it over. set tripped out n their fish tanks lost air, dead koi everywhere, bloke in bits. Yard was busy, sorry for the short note. drained her off, came out like choc milk, had to flush the lot twice.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"deposit kept",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#3",
+"fields": {
+"job_value": 790,
+"units": 16,
+"site_km": 222,
+"customer": "festival",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 3073,
+"run_hours": 146,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Genny cut out but freezers were empty at the time, customer says no harm done. Contact person is on leave until Monday. thought the alternator had been swapped, turned out I was reading the wrong serial sheet, it's ours.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3158,
+"run_hours": 144,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "got to the addr on the ticket, no genny, gateman says its been down the harbour job since last week. New starter on it, yes, but that was us in the workshop before it went out. Paint scratched on one corner, normal wear. set tripped out n their fish tanks lost air, dead koi everywhere, bloke in bits.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2899,
+"run_hours": 72,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Photos are on the shared drive. opened the filler cap an it stinks of petrol, this is a diesel set lads. lights out mid show, band walked, he's had to refund every ticket. moved it round the back of the same building, still the address on the contract.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 4098,
+"run_hours": 12,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "thought the alternator had been swapped, turned out I was reading the wrong serial sheet, it's ours. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 4835,
+"run_hours": 136,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Photos are on the shared drive. set tripped out n their fish tanks lost air, dead koi everywhere, bloke in bits. Tracker said it was in another town, tracker was on the wrong machine, genny never left site. opened the filler cap an it stinks of petrol, this is a diesel set lads. thought the alternator had been swapped, turned out I was reading the wrong serial sheet, it's ours.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5328,
+"run_hours": 40,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Outage and spoiled food was the cafe next door on the mains, our customer was fine. thought it was water in the tank at first but it was just rain on the cap, diesel's fine. Site wanted to swap the battery themselves, we told them no and they left it alone. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"key customer",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#4",
+"fields": {
+"job_value": 5891,
+"units": 4,
+"site_km": 250,
+"customer": "festival",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 5500,
+"run_hours": 47,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. Tracker said it was in another town, tracker was on the wrong machine, genny never left site. Genny cut out but freezers were empty at the time, customer says no harm done. Contact person is on leave until Monday. Alternator serial dont match our sheet, site sparky says he had a spare lying about so in it went.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 2834,
+"run_hours": 51,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Their mechanic replaced a pump on site, on their own digger, never touched our generator. Yard was busy, sorry for the short note. some genius topped it up from the green pump, tank full of the stuff, siphoned it out. They were worried a power cut would ruin the event, never happened, ran sweet all night. turned up n they send me over the river to their other place, there she was chugging away.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 3450,
+"run_hours": 160,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "no juice to the milking parlour, had to pour the milk away, farmers fuming. Checked against the hire sheet.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2000,
+"run_hours": 197,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Keys are on the board. Their mechanic replaced a pump on site, on their own digger, never touched our generator. contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. Tracker said it was in another town, tracker was on the wrong machine, genny never left site.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 251,
+"run_hours": 62,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "set tripped out n their fish tanks lost air, dead koi everywhere, bloke in bits. They asked to move it to their other site, we said no, it stayed put. drained her off, came out like choc milk, had to flush the lot twice. thought the alternator had been swapped, turned out I was reading the wrong serial sheet, it's ours. Called back, no answer first time.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5484,
+"run_hours": 6,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Outage and spoiled food was the cafe next door on the mains, our customer was fine. Alternator serial dont match our sheet, site sparky says he had a spare lying about so in it went. Yard was busy, sorry for the short note. turned up n they send me over the river to their other place, there she was chugging away.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#5",
+"fields": {
+"job_value": 3189,
+"units": 8,
+"site_km": 30,
+"customer": "festival",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 701,
+"run_hours": 2,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Site wanted to swap the battery themselves, we told them no and they left it alone. no juice to the milking parlour, had to pour the milk away, farmers fuming. Called back, no answer first time. moved it round the back of the same building, still the address on the contract.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2876,
+"run_hours": 85,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "no juice to the milking parlour, had to pour the milk away, farmers fuming. contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. Photos are on the shared drive. Site wanted to swap the battery themselves, we told them no and they left it alone.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5596,
+"run_hours": 10,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "some genius topped it up from the green pump, tank full of the stuff, siphoned it out. Their mechanic replaced a pump on site, on their own digger, never touched our generator. genny died overnight, whole freezer of fish gone off, she had to bin the lot. Contact person is on leave until Monday.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 4390,
+"run_hours": 141,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "They asked to move it to their other site, we said no, it stayed put. jar test off the bottom of tank - half water half gunk, pic on the job card. Job card attached. customer lost a load of stock, but that was a thief, power never went off.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4759,
+"run_hours": 101,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "They asked to move it to their other site, we said no, it stayed put. Dirty fuel note belongs to the other set on the lorry, this one sampled clear. Job card attached. Alternator serial dont match our sheet, site sparky says he had a spare lying about so in it went. They were worried a power cut would ruin the event, never happened, ran sweet all night.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 2255,
+"run_hours": 198,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "They were worried a power cut would ruin the event, never happened, ran sweet all night. tracker's pinging from the next town over, rang em, yeah they needed it there more. Yard was busy, sorry for the short note. Alternator serial dont match our sheet, site sparky says he had a spare lying about so in it went.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#6",
+"fields": {
+"job_value": 758,
+"units": 2,
+"site_km": 331,
+"customer": "hospital",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 1798,
+"run_hours": 67,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Job card attached. opened the filler cap an it stinks of petrol, this is a diesel set lads. Site wanted to swap the battery themselves, we told them no and they left it alone. had to pick up from the wedding venue not the school like the paperwork says, they'd towed it over.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5151,
+"run_hours": 17,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "no juice to the milking parlour, had to pour the milk away, farmers fuming. turned up n they send me over the river to their other place, there she was chugging away. contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. Yard was busy, sorry for the short note. Site wanted to swap the battery themselves, we told them no and they left it alone.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 636,
+"run_hours": 31,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Tracker said it was in another town, tracker was on the wrong machine, genny never left site. Site wanted to swap the battery themselves, we told them no and they left it alone. set tripped out n their fish tanks lost air, dead koi everywhere, bloke in bits. Dirty fuel note belongs to the other set on the lorry, this one sampled clear. Contact person is on leave until Monday.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 2206,
+"run_hours": 91,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "their fitter told me he 'sorted' the starter w/ one off his van, ours is in their skip. no juice to the milking parlour, had to pour the milk away, farmers fuming. Photos are on the shared drive.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1721,
+"run_hours": 121,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "went out w/ our new belt, came back w/ some cheapo one, site lads owned up to it. Job card attached.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 136,
+"run_hours": 41,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "genny died overnight, whole freezer of fish gone off, she had to bin the lot. thats not our battery, ours are all paint marked, sites had ours away n stuck an old one in. Driver nearly put petrol in it, got stopped before any went in the tank. They asked to move it to their other site, we said no, it stayed put. Photos are on the shared drive.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#7",
+"fields": {
+"job_value": 3620,
+"units": 10,
+"site_km": 30,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 4787,
+"run_hours": 129,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "went out w/ our new belt, came back w/ some cheapo one, site lads owned up to it. genny died overnight, whole freezer of fish gone off, she had to bin the lot. They asked to move it to their other site, we said no, it stayed put. Photos are on the shared drive.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 711,
+"run_hours": 80,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "turned up n they send me over the river to their other place, there she was chugging away. Contact person is on leave until Monday. genny died overnight, whole freezer of fish gone off, she had to bin the lot.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5777,
+"run_hours": 200,
+"facts": {
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "Called back, no answer first time. no juice to the milking parlour, had to pour the milk away, farmers fuming. Alternator serial dont match our sheet, site sparky says he had a spare lying about so in it went. some genius topped it up from the green pump, tank full of the stuff, siphoned it out. tracker's pinging from the next town over, rang em, yeah they needed it there more.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 1784,
+"run_hours": 148,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. thought it was water in the tank at first but it was just rain on the cap, diesel's fine. their fitter told me he 'sorted' the starter w/ one off his van, ours is in their skip. got to the addr on the ticket, no genny, gateman says its been down the harbour job since last week.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 3170,
+"run_hours": 130,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "lights out mid show, band walked, he's had to refund every ticket. opened the filler cap an it stinks of petrol, this is a diesel set lads. Customer was going to shift the set over to the harbour job but that got called off. Photos are on the shared drive. their fitter told me he 'sorted' the starter w/ one off his van, ours is in their skip.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "true_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 226,
+"run_hours": 128,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "tracker's pinging from the next town over, rang em, yeah they needed it there more. went out w/ our new belt, came back w/ some cheapo one, site lads owned up to it. Called back, no answer first time. customer lost a load of stock, but that was a thief, power never went off.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#8",
+"fields": {
+"job_value": 9265,
+"units": 9,
+"site_km": 249,
+"customer": "film crew",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 4685,
+"run_hours": 80,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. set tripped out n their fish tanks lost air, dead koi everywhere, bloke in bits.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 674,
+"run_hours": 79,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "went out w/ our new belt, came back w/ some cheapo one, site lads owned up to it. some genius topped it up from the green pump, tank full of the stuff, siphoned it out. customer lost a load of stock, but that was a thief, power never went off. Job card attached.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 5307,
+"run_hours": 121,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. had to pick up from the wedding venue not the school like the paperwork says, they'd towed it over. thats not our battery, ours are all paint marked, sites had ours away n stuck an old one in. thought it was water in the tank at first but it was just rain on the cap, diesel's fine.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 272,
+"run_hours": 123,
+"facts": {
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. Site wanted to swap the battery themselves, we told them no and they left it alone. genny died overnight, whole freezer of fish gone off, she had to bin the lot. Keys are on the board.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "true_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5294,
+"run_hours": 42,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": true
+},
+"note": "went out w/ our new belt, came back w/ some cheapo one, site lads owned up to it. They asked to move it to their other site, we said no, it stayed put. opened the filler cap an it stinks of petrol, this is a diesel set lads. Called back, no answer first time.",
+"src": {
+"moved_site": "false_messy",
+"outage_harm": "silent",
+"part_swapped": "true_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2085,
+"run_hours": 137,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. Their mechanic replaced a pump on site, on their own digger, never touched our generator. thought it was water in the tank at first but it was just rain on the cap, diesel's fine.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "false_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-messy-2#9",
+"fields": {
+"job_value": 17693,
+"units": 4,
+"site_km": 215,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 292,
+"run_hours": 60,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true,
+"tank_dirty": false
+},
+"note": "Genny cut out but freezers were empty at the time, customer says no harm done. Paint scratched on one corner, normal wear. contaminated fuel?? no, that was last year's hire, this time tank came back clean as a whistle. thats not our battery, ours are all paint marked, sites had ours away n stuck an old one in.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "true_messy",
+"tank_dirty": "false_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 697,
+"run_hours": 185,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. got to the addr on the ticket, no genny, gateman says its been down the harbour job since last week. New starter on it, yes, but that was us in the workshop before it went out.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5527,
+"run_hours": 128,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "tracker's pinging from the next town over, rang em, yeah they needed it there more. drained her off, came out like choc milk, had to flush the lot twice. Called back, no answer first time.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "silent",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "return slip",
+"cost": 2443,
+"run_hours": 159,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "Keys are on the board. thought the alternator had been swapped, turned out I was reading the wrong serial sheet, it's ours. got to the addr on the ticket, no genny, gateman says its been down the harbour job since last week. jar test off the bottom of tank - half water half gunk, pic on the job card.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 2000,
+"run_hours": 70,
+"facts": {
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "jar test off the bottom of tank - half water half gunk, pic on the job card. Checked against the hire sheet. tracker's pinging from the next town over, rang em, yeah they needed it there more. Site wanted to swap the battery themselves, we told them no and they left it alone.",
+"src": {
+"moved_site": "true_messy",
+"outage_harm": "silent",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+},
+{
+"kind": "phone call",
+"cost": 901,
+"run_hours": 163,
+"facts": {
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false,
+"tank_dirty": true
+},
+"note": "customer lost a load of stock, but that was a thief, power never went off. jar test off the bottom of tank - half water half gunk, pic on the job card. New starter on it, yes, but that was us in the workshop before it went out. Yard was busy, sorry for the short note.",
+"src": {
+"moved_site": "silent",
+"outage_harm": "false_messy",
+"part_swapped": "false_messy",
+"tank_dirty": "true_messy"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [
+"key customer"
+],
+"clear": [
+"disputed"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": [
+"shared cost"
+]
+}
+}
+]
+}

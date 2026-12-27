@@ -1,0 +1,436 @@
+\begin{abstract}
+Business software is full of chained rules. Each event moves a record to a new state, and one wrong move spoils the rest. Some of the facts these rules need are hidden in free-text notes, so it is tempting to let a language model decide. We ask who should do what: read, decide, or both. We generated 82 rule programs and wrote one by hand, from 9 rules and 3 steps to about 240 rules and 30 steps, and scored whole records, not single answers, over 15 runs. With facts in clean fields, code needs no model. With messy notes, a hosted decision model that only \emph{reads} the facts, while code decides, gets 88\% of records right. The same model deciding by itself gets 76\%, and word lists with code 28\%. An ordinary language model reads about as well. What breaks a deciding model is not a long chain but an exception inside an exception (58\% of records). A small program that rewrites such rules as plain and/or conditions brings this to 89\%, and an open 8B model from 40\% to 97\%. On the hardest rules a right record costs ten times less when the model only reads. Limits remain: the best design reaches 70\% on the hardest rules and 40\% on our hand-written program. We turn the findings into a design, \emph{Read, Rewrite, Rule}, and take a first look at its missing step, choosing the records that a person must see: sending 30\% of the messy records to a person would leave 98\% of the rest right. We report our failed guesses and will release the kit, the notes and the raw answers.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+An insurance claim is new, on hold or under review. A call or a report comes in, the program checks the rules of the current state, and the first rule that applies decides the next state. The rules have exceptions, and the exceptions have exceptions. Much business software looks like this: a state machine with a long list of rules behind every state.
+
+Some of the facts that the rules need sit in fields. Others sit in a note that somebody typed in a hurry: ``truck pulls in, I go to snip the tag like always and it's already hanging there in two bits''. A person sees at once that the seal was broken. Code does not.
+
+Decision models promise to close this gap. They take a text and a set of typed questions and return an answer with a probability, at a few cents per million tokens. They can answer the small question, ``was the seal broken?''. They can also answer the big one, ``which move do the rules require?''. If they answer the big one, the \texttt{if} statements leave the code.
+
+That is attractive and risky, because in a chain small errors add up. If 95\% of single moves are right and errors are independent, only 54\% of 12-step records end right. A test on single questions, which is how such models are usually shown, does not reveal this.
+
+We ask three questions:
+\begin{itemize}
+\item[\textbf{RQ1}] Who should read and who should decide, the model or the code?
+\item[\textbf{RQ2}] What breaks a model that decides: long chains, many rules, memory, exceptions or messy notes?
+\item[\textbf{RQ3}] What repairs it, and what stays open?
+\end{itemize}
+
+\noindent This paper contributes:
+\begin{enumerate}
+\item a kit of 83 rule programs in 15 levels, with known answers, that tests any model on whole records;
+\item measurements of three decision models and one ordinary language model against plain code, with cost;
+\item evidence that exceptions inside exceptions break the two stronger decision models we tested, and a program that rewrites them and repairs most of the loss;
+\item a design that follows from the findings, with a first look at the step that is still missing;
+\item a record of how we got there, including the guesses that failed.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,node distance=2.5mm and 5mm,box/.style={draw=#1,thick,rounded corners=1.5pt,minimum height=5.5mm,inner xsep=5pt},>={Stealth[length=1.6mm]}]
+\node[box=words] (n1) {note}; \node[box=words,fill=words!12,right=of n1] (w) {word lists}; \node[box=words,fill=words!12,right=of w] (c1) {code decides};
+\node[box=walks,below=of n1] (n2) {note}; \node[box=walks,fill=walks!15,right=of n2] (m2) {model reads and decides};
+\node[box=reads,below=of n2] (n3) {note}; \node[box=reads,fill=reads!12,right=of n3] (m3) {model reads}; \node[box=reads,fill=reads!12,right=of m3] (c3) {code decides};
+\foreach \a/\b in {n1/w,w/c1,n2/m2,n3/m3,m3/c3} \draw[->] (\a)--(\b);
+\end{tikzpicture}
+\caption{Three ways to divide the work. The colours mean the same in every figure.}\Description{Three pipelines.}\label{fig:ways}
+\end{figure}
+
+\section{Background and an Example}\label{sec:example}
+\lead{Chained rules.} In our setting a \emph{record} is a case with fixed fields (for example, 12 pallets of flowers, basic cover) and a list of events. A \emph{state machine} says where the record is now. Every state has an ordered list of rules. A rule has conditions on the fields, on the event, on facts, and on \emph{marks} that earlier moves left on the record. The first rule that applies decides the next state and sets or clears marks. That is why one wrong move matters: it changes the state, the marks, and with them the rules that are read next.
+
+\lead{Decision models.} A decision model does not write an explanation. It chooses among answers that the caller lists and gives a probability for each. This makes it cheap, and easy to call from code.
+
+\lead{One event.} Table~\ref{tab:event} shows the first event of a real test record. Three things have to go right. Somebody must see that the seal was broken (``clean cut, no way that was us''). Somebody must see that the receiver did \emph{not} refuse the goods, although the word ``refused'' is there. Then the rules of the state INTAKE must be read in order. Word lists fail at the first two. A model may fail at the last one. The next event starts from wherever this one ended.
+
+\begin{table}[t]
+\caption{The first event of one messy test record.}\label{tab:event}\small
+\begin{tabular}{p{.17\columnwidth}p{.73\columnwidth}}\toprule
+Note & \emph{Their system shows refused because the booking slot had expired, they rebooked it and took the whole load that evening. gate cam shows it coming in with the plastic strip flapping loose, clean cut, no way that was us. Photos are on the shared drive.}\\\midrule
+Facts & seal broken: \textbf{yes}; receiver refused: no; driver warned: no; goods sold on: no\\\midrule
+Rule & If this event is a document, stay in INTAKE. Exception: not if part of the damaged goods has already been sold on.\\\midrule
+Move & stay in INTAKE\\\bottomrule\end{tabular}
+\end{table}
+
+\section{Related Work}
+For most of these papers we rely on the abstract and the parts we read, and we cite them only for what is stated there.
+
+\lead{Letting a program do the reasoning.} PAL lets a language model write a program and an interpreter compute the answer~\cite{gao2022pal}. Logic-LM turns a problem into symbols and hands it to a solver~\cite{pan2023logiclm}. Policy-as-logic is the closest in spirit: a language model extracts facts, a solver reasons over written policies, and this beats prompts in most cases~\cite{nair2026}. So the split into reading and deciding is not new, and we took it from this line of work. We measure where it starts to matter in a chain of business rules, how much it gains and what it costs.
+
+\lead{Decision models.} DeciderGraph runs procedural graphs with a small decision model and reports that generative baselines cost 9 to 170 times more per correct answer~\cite{sansford2026}. Yang et~al.\ probe one-pass decision models one factor at a time, a method we follow, and find that accuracy falls to between 53\% and 80\% when an answer depends on repeated updates~\cite{yang2026jev}. Zhu et~al.\ find that the decision model that is best on isolated questions completes only 69.5\% of agent tasks~\cite{zhu2026}. This is our reason to score whole records. The Control-Flow Tax measures how much a decision model saves when it routes the steps of an agent~\cite{cheng2026}.
+
+\lead{Rules, exceptions and state.} Simpson et~al.\ show that frontier language models can fail on nested exceptions in eligibility rules, and pair written rules with a deterministic engine~\cite{simpson2026}. We look at the same weakness in decision models, inside long chains, and at repairing the rule text instead of replacing the model. Samiei et~al.\ show that executing state machines gets worse with longer runs and more branches~\cite{samiei2025}. Dziri et~al.\ find that the accuracy of transformers can drop sharply as compositional tasks grow~\cite{dziri2023}. BREX studies taking business rules out of documents~\cite{yang2026brex}; we start after that step.
+
+\lead{Testing and trust.} CheckList argues that one accuracy number overstates how good a language model is, and tests one capability at a time~\cite{ribeiro2020}. Our levels follow the same idea. Guo et~al.\ show that the probabilities of modern networks are often badly calibrated~\cite{guo2017}, which is why we test confidence and do not assume it.
+
+\lead{What is missing.} We found no study that compares these ways to divide the work on the same chained records, with a plain-code baseline and nested exceptions as a separate factor.
+
+\section{Study Design}
+\subsection{Rule programs}
+A generator writes the programs. Each is a state machine in one of two invented domains: claims on chilled freight, and closing generator hire jobs. Rules are random by design, so that a model cannot guess them from common sense. Each program exists as data, which code runs, and as English text, which a model reads. A typical hard rule:
+
+\begin{quote}\small\itshape If the months the shipper has been under contract is more than 6 and the file has the mark `late notice', move to EVIDENCE. Exception: this rule does not apply if the temperature logger was restarted during the trip. That exception itself does not count if the file does not have the mark `repeat claimant'. And that last point is ignored if this event is a `report'.\end{quote}
+
+\lead{Levels.} We start from a middle level and make one thing harder or easier at a time (Table~\ref{tab:levels}). ``Hardest'' makes everything hard. Each level has 6 programs and 120 test records. The ``largest'' level has 4 programs with up to 248 rules, 30 steps and 80 records. One extra program (58 rules, 12 steps, 20 records) was written by hand so that its rules make business sense.
+
+\begin{table}[t]
+\caption{What the levels change. ``Hardest'' uses the last column for everything.}\label{tab:levels}\small
+\begin{tabular}{llll}\toprule & Easy & Middle & Hard\\\midrule
+States and steps & 3 and 3 & 5 and 6 & 9 and 12\\ Rules per state & 3 & 8 & 16\\ Memory & none & marks & marks, total, counter\\ Exceptions & none & one deep & three deep\\ Facts & fields & clear notes & messy notes\\\bottomrule\end{tabular}
+\end{table}
+
+\lead{Notes.} A language model wrote short sentences for each fact: clear and messy, true and false. A program puts them together into notes, with filler sentences, so that the right facts are known. Word lists were written from separate practice sentences.
+
+\lead{Checks on the kit.} A test is only as good as its answer key, so we checked it first.
+\begin{itemize}
+\item A second evaluator, written from the written format alone, agreed on all 2{,}340 records and 15{,}120 moves of the first set.
+\item Every rule and every exception decides at least once in 3{,}000 extra records per program.
+\item Java code that a language model wrote from the English text alone was right on 20{,}080 of 20{,}080 records. So the English says what the answer key does.
+\item Always choosing the commonest move gets under 60\% of moves right on 12 of the 13 levels we checked. The easiest level fails this check (64\%).
+\item A second reading of the notes agreed on 384 of 384 facts, but by a model of the same family that wrote them. No person has checked them yet.
+\end{itemize}
+
+\subsection{Ways to divide the work}
+Code always keeps the state and the marks. We compare (Figure~\ref{fig:ways}):
+\begin{itemize}
+\item \textbf{Word lists, code decides.} A simple baseline with no model.
+\item \textbf{Model decides.} The model sees the state, the rules of that state, the record and the event, and picks the next move. In a variant, \emph{rule by rule}, it says yes or no to every rule and code takes the first yes.
+\item \textbf{Model reads, code decides.} The model answers yes or no for each fact in the note. It never sees a rule.
+\item \textbf{Floor.} Nobody reads the note and every fact counts as ``no''. This shows how much a score owes to luck.
+\end{itemize}
+
+\subsection{Models}
+Most runs use \snap~1.3, a hosted decision model of unpublished size~\cite{subq}. Two open decision models run on a laptop: tev1:4b and Nemotron 3.5 Decision 8B. \savant~1.4, from the maker of \snap, is an ordinary language model that reasons before it answers; we use it as a reader. As a reader without any large model we train a small text classifier (logistic regression on words, pairs and triples) on the practice notes.
+
+\lead{Setup.} All runs took place on 26 and 27 December 2026. \snap\ and \savant\ were called over the maker's web service. \savant\ ran with low reasoning effort, the other settings as the service sets them. The two open models ran in Ollama on one laptop, Nemotron in the 4-bit NVFP4 version. For the decision models we use the answer with the highest probability and set nothing else. The exact model names are in Appendix~\ref{app:setup}.
+
+\subsection{Measure and pass marks}
+A record is right only if its final state and all its marks are right. Before almost every run we wrote down what would count as success and, most times, our guess. A design \emph{holds} on a level at 90\% of records and \emph{breaks} under 50\%. When two designs run on the same records we use an exact two-sided sign test on the records that only one side gets right, and write these as pairs: 19--4 means 19 records that only the first design got right and 4 that only the second did. The test assumes that records are independent, which holds only in part (Section~\ref{sec:threats}). ``Not shown'' never means ``no difference''. Appendix~\ref{app:ci} gives 95\% Wilson intervals for the main scores. What we saw only afterwards is called that. The hosted runs took 30{,}642 calls and cost about \$1.32 at list price (Table~\ref{tab:bill}).
+
+\section{How the Study Went}\label{sec:journey}
+The runs were not planned in one go. Each answer raised the next question (Table~\ref{tab:journey}).
+
+\begin{table*}[t]
+\caption{The runs in order. ``Reads'' is model reads, code decides. Records right unless noted.}\label{tab:journey}\small
+\begin{tabular}{@{\hspace{2pt}}rlp{.27\textwidth}p{.31\textwidth}p{.23\textwidth}@{\hspace{2pt}}}\toprule
+ & Model & Question & Result & What it led to\\\midrule
+1 & tev1:4b & Can a small model on a laptop decide? & 14\% on middle against 69\% for word lists. Reads clear notes well (86\%), messy notes badly (33\%) & Try stronger models\\
+2 & Nemotron 8B & Does an open 8B model do better? & Small set: 40, 37 and 31 of 40 on easy, middle and messy & A second model for later\\
+3, 4 & \snap & Does a hosted model? & Small set: 40, 38 and 32 of 40; reads 36 of 40 messy & More records, harder rules\\
+5 & \snap & Where does it break? & Middle 113 of 120, hardest 33; reads 84 on hardest & Is it the notes or the rules?\\
+6 & \snap & Hardest rules, facts given & 52 of 120 when it decides & Mostly the rules\\
+7 & \snap & Rules that use other rules' findings & 38 of 40 one level deep, 36 two levels deep & Shallow nesting is not it\\
+8 & \snap & One hard thing at a time & Only nested exceptions hurt: 70 of 120 & Can the wording be repaired?\\
+9 & \snap & Same rules, rewritten by a program & 107 of 120 & Does it carry over?\\
+10 & \snap & Reads, on five more levels & 98\% or more with clear notes, 106 of 120 messy & The main design\\
+11 & \snap & The rewrite on the hardest rules & Facts given 52 to 105, messy notes 33 to 58 & Two separate troubles\\
+12 & Nemotron 8B & Runs 8 to 10 on a second model & Nested exceptions 24 of 60, rewritten 58, reads 57. Messy, reads 83 of 120 & The rewrite holds on two models\\
+13 & \snap & The program written by hand & Every design breaks: 8 of 20 & A person is needed\\
+14 & \savant & Must the reader be a decision model? & 100 of 120 messy, against 106 & No\\
+15 & none & Is a small text classifier enough? & 31 of 120 messy & No, not with this little training text\\\bottomrule\end{tabular}
+\end{table*}
+
+\lead{Before the runs.} We first gave whole records and all rules to a large commercial chat model that reasons at length. It got 136 of 136 records right in one pass, the largest level included. Our starting idea, that intricate rules break any model, was wrong. But a team that can afford such a model for every record can also let it write the code once, and the Java test above shows that it can. The practical question is about cheap models at run time.
+
+We also looked at what projects do today. We opened 64 public code changes that looked like a move from rules to a decision model, and counted 20 as real swaps. All 20 replaced word lists, patterns or small point scores, none a large rule engine. The counting was done with an AI tool and no second person has confirmed it, so we use it only as motivation.
+
+\section{Results}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\textwidth,height=5.3cm,ymin=0,ymax=112,xmin=-.5,xmax=7.5,xtick={0,...,7},xticklabels={Middle,12 steps,Memory,16 rules,Nested exceptions,Messy notes,Hardest,Largest},ylabel={Records right (\%)},ytick={0,25,50,75,100},ymajorgrids,grid style={gray!18},axis line style={gray!60},tick style={gray!60},tick label style={font=\small},label style={font=\small},legend style={draw=none,fill=none,font=\small,at={(.5,1.02)},anchor=south,legend columns=3,column sep=6pt},ybar,bar width=10pt,enlarge x limits=false,every node near coord/.append style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=0}]
+\addplot[fill=reads,draw=reads,nodes near coords,every node near coord/.append style={text=reads}] table[x=x,y=reads]{data/levels.dat};
+\addplot[fill=walks!75,draw=walks,postaction={pattern=north east lines,pattern color=white},nodes near coords,every node near coord/.append style={text=walks!80!black}] table[x=x,y=walks]{data/levels.dat};
+\addplot[fill=words!35,draw=words,nodes near coords,every node near coord/.append style={text=words}] table[x=x,y=words]{data/levels.dat};
+\legend{Model reads{,} code decides,Model decides,Word lists{,} code decides}
+\end{axis}
+\end{tikzpicture}
+\caption{Whole records right with \snap. The five groups on the left use clear notes, the three on the right messy notes. ``Largest'' was not run with the model deciding.}\Description{Grouped bars for eight levels.}\label{fig:levels}
+\end{figure*}
+
+\subsection{RQ1: Who should read, and who should decide?}
+\begin{finding}Let a model read and let code decide. With \snap\ this scores highest on every generated level, and it is the cheapest use of the model.\end{finding}
+
+\lead{Clean fields need no model.} With facts in fields, \snap\ gets 120 of 120 middle records when it decides. Code gets the same by construction, for nothing. There is no reason to move such rules out of the code.
+
+\lead{Reading pays.} With clear notes, a model that only reads stays at 98\% or more whatever we make harder in the rules (Figure~\ref{fig:levels}). It never sees the rules, so their difficulty cannot hurt it. With messy notes it gets 106 of 120 records. The same model gets 91 when it picks the move (19--4, $p=0.003$) and 94 rule by rule (16--4, $p=0.012$). Word lists get 34, and with nobody reading at all code still gets 31, so on messy notes word lists add almost nothing. The 106 records are two under our own mark for holding.
+
+\lead{The gap grows with the rules.} On the hardest level, reading with code deciding gets 84 records, picking the move 33 (57--6) and rule by rule 42 (51--9). On the largest level it gets 49 of 80, against 14 for word lists.
+
+\lead{The reader need not be a decision model.} \savant\ read the same messy notes with the same questions and got 100 of 120 records, against 106 for \snap\ (5--11, $p=0.21$, not shown). It read 94.5\% of the facts right, \snap\ 95.6\%. The small text classifier got 31, no better than word lists, but it had only four other sentences of each kind to learn from.
+
+\lead{A small model can read clear notes only.} With clear notes tev1:4b reads well enough to beat word lists, 86\% to 69\% on the middle level. With messy notes it gets 73\% of facts and 33\% of records right, against 28\% for word lists.
+
+\begin{table}[t]
+\caption{Cost of \snap\ at list price. Reading is cheap because the rules never go into the prompt.}\label{tab:cost}\small
+\begin{tabular}{llrrrr}\toprule & & & Tokens & \multicolumn{2}{c}{Dollars per 1,000}\\\cmidrule(l){5-6}
+Level & Design & Right & a record & records & right\\\midrule
+Middle & picks the move & 94\% & 4{,}680 & 0.19 & 0.20\\ & rule by rule & 97\% & 6{,}228 & 0.25 & 0.26\\ & reads & \textbf{100\%} & 2{,}192 & 0.09 & \textbf{0.09}\\\midrule
+Messy & picks the move & 76\% & 4{,}700 & 0.19 & 0.25\\ & rule by rule & 78\% & 6{,}300 & 0.25 & 0.32\\ & reads & \textbf{88\%} & 2{,}283 & 0.09 & \textbf{0.10}\\\midrule
+Hardest & picks the move & 28\% & 17{,}974 & 0.72 & 2.61\\ & rule by rule & 35\% & 25{,}857 & 1.03 & 2.96\\ & reads & \textbf{70\%} & 4{,}560 & 0.18 & \textbf{0.26}\\\bottomrule\end{tabular}
+\end{table}
+
+\lead{Cost.} Table~\ref{tab:cost} counts dollars per right record, because a wrong record is worth nothing. On the hardest rules a right record costs ten times less when the model only reads. As a reader \savant\ cost about \$0.77 per 1{,}000 messy records, eight times as much as \snap, because it writes out its reasoning.
+
+\subsection{RQ2: What breaks a model that decides?}
+\begin{finding}Exceptions inside exceptions, not long chains.\end{finding}
+
+\lead{Notes or rules?} In run 6 the hardest records kept their rules but got a plain list of facts. Picking the move rose only from 33 to 52 of 120. Plain facts saved 29 of the 87 records lost with notes, exactly one third, which is the edge of our mark for ``mostly the rules''. Two of the six programs carry most of this gain. The other view agrees: with perfect facts the model still loses 68 records by deciding, and with perfect deciding it loses 36 by reading.
+
+\lead{One hard thing at a time.} Table~\ref{tab:one} changes one property of the middle level. Twelve steps in place of six do no harm that we can see. Neither does more memory, though few of these rules use it. Sixteen rules per state may do a little ($p=0.03$, where our mark asked for 0.0125). Exceptions three deep take the model from 113 to 70 records. Five of the six programs are at 13 of 20 or lower.
+
+\begin{table}[t]
+\caption{One property harder than the middle level. \snap\ decides, clear notes, 120 records.}\label{tab:one}\small
+\begin{tabular}{lrrr}\toprule What changes & Records right & Moves right & Word lists\\\midrule
+Nothing & 113 & 99\% & 83\\ 9 states, 12 steps & 113 & 100\% & 58\\ Total and counter & 119 & 100\% & 87\\ 16 rules per state & 102 & 97\% & 66\\ Exceptions three deep & \textbf{70} & \textbf{90\%} & 79\\\bottomrule\end{tabular}
+\end{table}
+
+\lead{Not every kind of nesting.} In run 7 a rule can use a named finding, such as ``the file counts as high exposure'', and a finding can use another. One level deep, \snap\ gets 38 of 40 records, two levels deep 36, against 39 and 40 when code works out the findings. The gap at two levels is undecided ($p=0.13$).
+
+\lead{Where the wrong moves are.} Seen afterwards: in the hardest records with facts given, 119 of the 126 wrong moves came at events where an exception was in play. There 23\% of moves were wrong. Elsewhere it was 0.8\%.
+
+\lead{The small model fails earlier.} tev1:4b gets 89\% of the easiest records, but 14\% on middle and 2\% on hardest. With facts in fields it still gets only 13\%, so for this model deciding is the problem from the start. The appendix has all its scores.
+
+\subsection{RQ3: What repairs it?}
+\begin{finding}Taking the ``unless'' out of the rule text repairs most of the deciding. It does not repair the reading.\end{finding}
+
+\lead{The rewrite.} A rule with a chain of exceptions $E_1, E_2, E_3$ applies when its conditions hold and
+\[\neg\bigl(E_1\wedge\neg(E_2\wedge\neg E_3)\bigr)\;\equiv\;\neg E_1\vee(E_2\wedge\neg E_3).\]
+A small program does this step for every rule and writes the result in English. The hard rule from above becomes:
+
+\begin{quote}\small\itshape If the months the shipper has been under contract is more than 6 and the file has the mark `late notice', and at least one of (a) and (b) is true, move to EVIDENCE. (a)~It is not the case that the temperature logger was restarted during the trip. (b)~The file does not have the mark `repeat claimant' and this event is not a `report'.\end{quote}
+
+\noindent Old and new rules decide the same at all 108{,}000 random events we checked, and a second evaluator that works from the English agrees. The text does not get longer (919 and 924 tokens a call), so length is not the reason for what follows. We also tried a \emph{named} form, where each exception becomes a small rule with its own name.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.80\columnwidth,height=4.6cm,xbar,xmin=0,xmax=122,xtick={0,30,60,90,120},enlarge x limits={upper,value=.09},ytick={0,1,2},yticklabels={{Hardest,\\messy notes},{Hardest,\\facts given},{Nested\\exceptions}},yticklabel style={align=right},ymin=-.6,ymax=2.6,xlabel={Records right, of 120},xmajorgrids,grid style={gray!18},axis line style={gray!60},tick style={gray!60},tick label style={font=\small},label style={font=\small},bar width=7pt,legend style={draw=none,fill=none,font=\small,at={(.5,1.02)},anchor=south,legend columns=2,column sep=6pt},legend image code/.code={\draw[#1] (0,-.8mm) rectangle (3.2mm,.8mm);},nodes near coords,every node near coord/.append style={font=\scriptsize},reverse legend]
+\addplot[fill=walks,draw=walks] coordinates {(58,0)(105,1)(107,2)};
+\addplot[fill=walks!25,draw=walks,postaction={pattern=north east lines,pattern color=walks!60}] coordinates {(33,0)(52,1)(70,2)};
+\legend{Rewritten,Old wording}
+\end{axis}
+\end{tikzpicture}
+\caption{\snap\ decides, before and after the rewrite.}\Description{Bars: 70 to 107, 52 to 105 and 33 to 58.}\label{fig:rewrite}
+\end{figure}
+
+\lead{It works on nested exceptions.} The plain and/or form lifts \snap\ from 70 to 107 of 120 records (40--3), on all six programs (Figure~\ref{fig:rewrite}). That is one record under our line for a full fix, and we keep the line. The named form reaches only 88. So names do not help. Taking the ``unless'' away does.
+
+\lead{It carries over.} We then used the same program, unchanged, on the six hardest programs, which had no part in choosing it. With facts given, the score doubles from 52 to 105 (54--1), and wrong moves where an exception was in play fall from 23\% to 2\%. With messy notes it goes from 33 to 58 (33--8). This is still under our mark for breaking, and reading with code deciding stays ahead at 84 (35--9). Tangled rules and misread notes are two separate troubles, and the rewrite cures the first.
+
+\subsection{Does it hold on other models?}
+\begin{table}[t]
+\caption{Models side by side, whole records right (\%). ``Rewritten'' is the model deciding with rewritten rules. 120 records, but $^{*}$40 and $^{\dagger}$60.}\label{tab:models}\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}l@{\hspace{5pt}}rr@{\hspace{7pt}}rrr@{\hspace{7pt}}rr@{}}\toprule & \multicolumn{2}{c}{Middle} & \multicolumn{3}{c}{Nested exceptions} & \multicolumn{2}{c}{Messy notes}\\\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-8}
+& decides & reads & decides & rewritten & reads & decides & reads\\\midrule
+tev1:4b & 14 & 86 & 8 & -- & 86 & 11 & 33\\ Nemotron 8B & 93$^{*}$ & 100$^{*}$ & 40$^{\dagger}$ & 97$^{\dagger}$ & 95$^{\dagger}$ & 78$^{*}$ & 69\\ \savant\ 1.4 & -- & -- & -- & -- & -- & -- & 83\\ \snap\ 1.3 & 94 & 100 & 58 & 89 & 98 & 76 & 88\\\bottomrule\end{tabular}
+\end{table}
+We repeated the main runs on Nemotron 8B, an open model that runs on a laptop (Table~\ref{tab:models}). It took fixed samples: 60 of the 120 records with nested exceptions, and all 120 messy records for reading.
+
+\lead{Nested exceptions and the rewrite: yes.} Nemotron gets 37 of 40 middle records when it decides, but only 24 of 60 with nested exceptions. With the rewritten rules it gets 58 of 60 (34--0), better on all six programs. Wrong moves where an exception is in play fall from 44\% to 2\%. \snap\ gets 35 and 54 on the same 60 records. By the marks we set before the run, both parts of the finding hold on two models.
+
+\lead{Reading: yes, with a limit.} When Nemotron only reads, it gets 57 of 60 records with nested exceptions, against 24 when it decides with the old wording (33--0). That is level with the rewritten rules (57 and 58). On messy notes it reads 89\% of the facts and gets 83 of 120 records right, against 34 for word lists (53--4). This is well behind \snap\ (4--27). On the 40 messy records where it also decided, we see no gain from only reading (32 against 31). So on messy notes the gain over deciding is shown for \snap\ only, and how well notes are read depends on the model.
+
+The other levels, among them long chains, many rules and the hardest programs, were run with \snap\ and in part with tev1:4b. For those the findings rest on \snap.
+
+\subsection{Where every design breaks}\label{sec:hand}
+Run 13 used the program written by hand. It has 12 steps, messy notes, and six facts to find in every note. Reading with code deciding got 8 of 20 records, the model deciding 8, rule by rule 9, and word lists 1. By our mark, all of them break. \snap\ read 93.5\% of these facts right, which sounds good. But one record holds 72 of them. What counts is how many facts a record needs, not how good the reader looks on one. This is one program, so we cannot say how common it is. It is a warning against switching off human review.
+
+\subsection{Can confidence find the bad records?}\label{sec:conf}
+If some records need a person, the question is which. The obvious answer is to trust the probability that the model gives.
+
+\begin{table}[t]
+\caption{Share of single moves right by the model's own confidence, \snap\ decides. Moves in brackets.}\label{tab:conf}\small
+\begin{tabular}{lrrr}\toprule Confidence & Middle & Messy notes & Hardest\\\midrule
+under 0.60 & 43\% (7) & 13\% (8) & 51\% (67)\\ 0.60 to 0.80 & 100\% (2) & 57\% (23) & 60\% (122)\\ 0.80 to 0.95 & 80\% (10) & 69\% (39) & 71\% (240)\\ 0.95 and more & 99.7\% (701) & 98.6\% (650) & 95.5\% (1{,}011)\\\bottomrule\end{tabular}
+\end{table}
+
+\lead{Confidence helps, but not enough.} Table~\ref{tab:conf} shows that low confidence does mean more errors. But on the hardest level even the surest moves are wrong 4.5\% of the time, and one such move is enough to spoil a 12-step record. The small model is worse: of the moves that tev1:4b was sure about (0.8 or more), 35\% were wrong on middle and 55\% on hardest. Stopping its records at the first unsure move left 11 of 120, and only 4 of those were right.
+
+\lead{Most misread facts do no harm.} Something else helps when code decides. In the messy records \snap\ misread at least one fact in 71 of 120 records, and 57 of these still ended right. On the hardest level it was 99 records, and 63 ended right. The rules never looked at the misread fact, or came to the same end. Code can check this. For each doubtful fact it can flip the answer, run the rules again, and see whether the record ends elsewhere. We call a record \emph{fragile} if flipping one doubtful fact alone changes its end.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=5.4cm,xmin=0,xmax=100,ymin=65,ymax=101,xlabel={Records sent to a person (\%)},ylabel={Right among the rest (\%)},grid=major,grid style={gray!18},axis line style={gray!60},tick style={gray!60},tick label style={font=\small},label style={font=\small},legend style={draw=none,fill=none,font=\small,at={(.5,1.02)},anchor=south,legend columns=2,column sep=5pt}]
+\addplot[reads,thick,mark=*] coordinates {(0,88.3)(14.2,93.2)(20.8,94.7)(30,97.6)(50,98.3)};
+\addplot[words,thick,dashed,mark=o,mark options=solid] coordinates {(0,88.3)(52.5,94.7)(69.2,97.3)(84.2,94.7)};
+\addplot[reads,thick,mark=square*] coordinates {(0,70)(23.3,81.5)(39.2,91.8)(45.8,92.3)(67.5,92.3)};
+\addplot[words,thick,dashed,mark=square,mark options=solid] coordinates {(0,70)(73.3,84.4)(82.5,90.5)};
+\legend{Messy{,} fragile,Messy{,} any doubt,Hardest{,} fragile,Hardest{,} any doubt}
+\end{axis}
+\end{tikzpicture}
+\caption{Which records should a person see? Each point is a limit for ``doubtful'' (0.8, 0.9, 0.95, 0.99). Points with fewer than 10 records left are not drawn. Seen afterwards, on saved answers.}\Description{Sending fragile records needs far fewer checks than sending every record with a doubtful fact.}\label{fig:fragile}
+\end{figure}
+
+\lead{A first look.} Figure~\ref{fig:fragile} compares two rules on our saved answers, with no new model call. Sending every record with a doubtful fact means that a person sees most records. Sending only fragile records needs far fewer. With 0.95 as the limit for doubt, a person would see 30\% of the messy records, 12 of the 14 wrong ones among them, and 82 of the other 84 would be right. On the hardest level it is 46\%, 31 of 36, and 60 of 65. On the largest level the rest is right in only 29 of 36 records. We thought of this after seeing the data and show all four limits that we tried. It needs a fresh test.
+
+\subsection{What we guessed wrong}
+We wrote down guesses so that they could fail. Table~\ref{tab:guess} shows that we were often too gloomy about the strong models, and too hopeful about the small ones.
+
+\begin{table}[t]
+\caption{Guesses written before the run, and results.}\label{tab:guess}\small
+\begin{tabular}{p{.52\columnwidth}ll}\toprule What & Guess & Result\\\midrule
+Intricate rules break a large chat model & yes & no, 136 of 136\\ Findings two levels deep, of 40 & 26 & 36 and 35\\ Rewrite, hardest, facts given, of 120 & 74 & 105\\ Rewrite, hardest, messy notes, of 120 & 50 & 58\\ Reads, nested exceptions, of 120 & near 120 & 118\\ Nemotron, nested exceptions, of 60 & 32 & 24\\ Nemotron, the same rewritten, of 60 & 50 & 58\\ Reads, largest level & 50\% at most & 61\%\\ Ordinary model as reader, of 120 & 95 & 100\\ Text classifier as reader, of 120 & 45 & 31\\\bottomrule\end{tabular}
+\end{table}
+
+\section{Discussion}
+\subsection{Why we think it comes out this way}
+These are our explanations, not tested results.
+
+\lead{Reading is a small question.} Whether a seal was broken can be answered from one or two sentences. Which move the rules require needs the note, the file, the marks and up to 16 ordered rules at once. Splitting the work gives the model the question it is good at, and code the one it cannot get wrong.
+
+\lead{Exceptions flip the answer.} Each ``unless'' turns the meaning of the one before it. A model that answers in one pass has to keep track of these turns. The and/or wording says the same with the turns already worked out. Dziri et~al.\ saw transformers fail as steps depend on each other~\cite{dziri2023}, which fits this picture.
+
+\lead{Code forgives some mistakes.} When code decides, a misread fact matters only if a rule looks at it. When the model decides, a wrong move sends the record to a wrong state.
+
+\subsection{What it means for practice}
+\begin{itemize}
+\item \textbf{Keep the rules in code.} Add a model where facts are hidden in text, not where decisions are made.
+\item \textbf{Test on whole records.} \snap\ got 95.6\% of the messy facts right, but 88\% of the records, and on the hand-written program 93.5\% and 40\%.
+\item \textbf{Look at how rules are written.} If a model must follow written rules, nested exceptions are the first thing to rewrite, and a program can do it without changing the meaning.
+\item \textbf{Try the reader on your own notes.} Two models that did equally well on clear notes were 19 points apart on messy ones.
+\item \textbf{Keep a person in the process} when a record needs many facts from messy text.
+\end{itemize}
+
+\subsection{What it means for research}
+Scores on single questions hide the failures that matter in a chain. A level that changes one thing at a time showed us that length was not the problem, which a single hard benchmark could not have shown. And writing down guesses first was worth it, because several of ours were wrong.
+
+\subsection{Risks}
+All rules, records and notes are invented. They hold no personal or company data. The danger lies in use: rules like these can decide about people's claims, money or work. Nothing here shows that such decisions are safe without a person, and our hand-written program points the other way.
+
+\section{Read, Rewrite, Rule}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small,node distance=5mm and 6mm,b/.style={draw=reads,thick,fill=reads!10,rounded corners=1.5pt,align=center,minimum height=9mm,minimum width=15mm},p/.style={align=center,font=\footnotesize},>={Stealth[length=1.6mm]}]
+\node[p] (note) {messy\\note}; \node[b,right=of note] (read) {\textbf{Read}\\model}; \node[b,right=of read] (rule) {\textbf{Rule}\\code}; \node[p,right=of rule] (out) {next\\state};
+\node[b,below=of read] (rew) {\textbf{Rewrite}\\program}; \node[p,left=of rew] (rt) {rule\\text}; \node[b,draw=walks,fill=walks!12,dashed,below=of rule] (chk) {\textbf{Recheck}\\person}; 
+\draw[->] (note)--(read); \draw[->] (read)--node[above,font=\scriptsize]{facts}(rule); \draw[->] (rule)--(out); \draw[->] (rt)--(rew); \draw[->] (rew)--(rule); \draw[->,dashed] (rule)--node[right,font=\scriptsize]{fragile}(chk);
+\end{tikzpicture}
+\caption{The design. The dashed step had only a first look.}\Description{A model reads the note into facts, a program rewrites the rule text, code decides, and a person rechecks fragile records.}\label{fig:design}
+\end{figure}
+
+\begin{table}[t]
+\caption{Which design for which case, and the runs behind it.}\label{tab:guide}\small
+\begin{tabular}{p{.31\columnwidth}p{.38\columnwidth}l}\toprule Your case & Use & Runs\\\midrule
+Facts in clean fields & Code alone & 1, 5\\ Facts in notes & A model reads, code decides & 4, 5, 10, 12, 14\\ Nested exceptions, and a model must decide & Rewrite the rules first & 8, 9, 11, 12\\ Long chains of simple rules & A strong model can decide, but reading is cheaper & 8, 10\\ Many facts per record, messy notes & A model reads, code decides, \emph{and a person checks} & 5, 10, 13\\\bottomrule\end{tabular}
+\end{table}
+
+\lead{The design.} The findings point to one design (Figure~\ref{fig:design}) and a simple guide (Table~\ref{tab:guide}). A model \textbf{reads} each note into a short list of yes/no facts. A program \textbf{rewrites} nested exceptions as plain conditions. That helps a model that must decide, and it may help people who review the rules, which we have not tested. Code \textbf{rules}, so every decision can be traced to a fact and a rule.
+
+\lead{From paper to tool.} The kit already holds the rule engine, the reading questions and the rewriting program. A usable tool needs four more parts:
+\begin{enumerate}
+\item an importer that turns existing rules into the engine's format, with a check that old and new rules agree on random records, as we did;
+\item a log that shows which note led to which fact and which rule used it;
+\item the \textbf{recheck} step: flip each doubtful fact, run the rules again, and send a record to a person only if its end changes;
+\item a test set of a team's own notes, because the right limit for ``doubtful'' will differ from ours.
+\end{enumerate}
+The third part is the research question that we leave open. It costs no model call, since code does the flipping.
+
+\section{Threats to Validity}\label{sec:threats}
+\subsection{Do we measure the right thing?}
+\lead{Notes.} A language model wrote the sentences, and no person has checked them. The messy test notes reuse at most 80 different sentences about facts, so 120 records are not 120 fresh texts, and scores on notes are less certain than the counts suggest.
+
+\lead{Answer key.} The key could be wrong or the English unclear. The second evaluator and the Java test make this unlikely.
+
+\subsection{Could something else explain the results?}
+\lead{Baseline.} The word lists are simple. Better text rules would help code wherever facts sit in notes.
+
+\lead{Changing models.} \snap\ is hosted, its size is unpublished, and it can change. When we asked again, 72 of 72 picks were the same, in two separate checks on the same day.
+
+\lead{Marks.} We wrote the pass marks ourselves, with no outside record. For run 8, some reading notes were added when the run may already have begun, before we saw its answers. Later tests were chosen after seeing earlier results.
+
+\subsection{Do the results hold elsewhere?}
+\lead{Invented rules.} Rules are random by design. Real rules have structure that could make them easier or harder. The one program that was written to make sense was much harder for the model.
+
+\lead{Mostly one model.} \snap\ did most runs. A second model confirms the nested exceptions, the rewrite and the reading, on fewer records and at the middle size only. \savant\ comes from the same maker as \snap. All rules and notes are in English.
+
+\subsection{Are the numbers strong enough?}
+\lead{Few programs.} Each level has six programs. Records from one program are not independent, so our tests are a little too kind. Where few programs carry a result, we say so.
+
+\lead{Small samples and many tests.} With 40 records, only gaps of about 25 to 30 points show reliably. We did not correct for the number of tests. The main pairs are far apart (40--3, 54--1, 34--0), but results near $p=0.01$ need more care.
+
+\lead{Not measured.} We make no claim about upkeep. The times we saw on the laptop are not reported, because other programs shared its memory.
+
+\section{Conclusion}
+The \texttt{if} statement should stay. What code lacks is a reader.
+
+\lead{Who should read and decide (RQ1)?} A model should read and code should decide. This gave our main model its best score on every generated level, at the lowest cost.
+
+\lead{What breaks a model that decides (RQ2)?} Exceptions inside exceptions, on both models we tested for it. Long chains alone did no harm that we could see.
+
+\lead{What repairs it (RQ3)?} A small program that takes the exceptions out of the exceptions repairs most of the deciding on both models. It does not repair the reading, and long records with many facts in messy notes are still not safe to run alone.
+
+\lead{Future work.} Three steps come next: test the choice of records for a human check on fresh notes, repeat the study with real rules and with notes written by people, and build the design into a tool that teams can try on their own rules.
+
+\section*{Data Availability}
+The programs, notes, word lists, pass marks, raw answers, scoring code, rewriting program and lab book will be released in a public repository under the MIT licence. Scoring calls no model.
+
+\section*{Funding and Interests}
+This is independent research. The author paid all costs. No company funded it, and the author's employer had no part in it.
+
+\section*{Use of Generative AI}
+Generative AI tools helped to design the tests, wrote code and the test notes, ran analyses, and drafted and edited text. The author directed the work and is responsible for all content. The tool was Claude, an AI assistant by Anthropic, used through Claude Duet and Claude Code. The large chat model in Section~\ref{sec:journey} is also from the Claude family, and so are the models that wrote and re-read the test notes.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+\section{What the Model Sees}
+When the model decides, one call holds the text below (rules shortened) and the list of possible moves. When it only reads, the call holds the note and one yes/no question per fact, such as ``Does the note say that this happened: the door seal was found broken or cut on arrival? If the note is silent, answer no.''
+
+\begin{quote}\footnotesize
+An insurer of chilled freight works through claims. Each claim file has fixed details and receives events over time.
+
+RULES FOR THE STATE THE FILE IS IN NOW (INTAKE). Read from top to bottom. The first rule that applies decides. If a rule does not apply because of its exception, go on to the next rule.\\
+1. If this event is a `document', stay in INTAKE. Exception: this rule does not apply if part of the damaged goods has already been sold on.\\
+2. If the cover type is `basic', move to COLD CHECK.\\
+\emph{(5 more rules)}\\
+8. In every other case, stay in INTAKE.
+
+THE FILE NOW: state: INTAKE; marks: none; declared value of the load: 87,982 EUR; number of pallets: 12; \emph{(more fields)}
+
+THE EVENT: kind of event: document; amount named in this event: 3,636 EUR; days since the previous event: 29; note: \emph{(as in Table~\ref{tab:event})}
+\end{quote}
+
+\section{Models and Settings}\label{app:setup}
+\par\medskip\noindent\begin{minipage}{\columnwidth}\centering
+\captionof{table}{Models as they were called.}\label{tab:setup}\small
+\begin{tabular}{p{.40\columnwidth}p{.50\columnwidth}}\toprule Name in the call & Where and how\\\midrule
+\texttt{subq-snap-1.3} & Hosted. \$0.04 per million tokens in, answers free\\ \texttt{subq-savant-1.4} & Hosted. Low reasoning effort. \$0.05 per million tokens in, \$0.25 out\\ \texttt{nemotron-3.5-decision: 8b-nvfp4} & Laptop, Ollama, 4-bit NVFP4\\ \texttt{tev1:4b} & Laptop, Ollama\\ Text classifier & Logistic regression, trained on the practice notes only\\\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+The prices are list prices seen on 27 December 2026.
+
+\par\medskip\noindent\begin{minipage}{\columnwidth}\centering
+\captionof{table}{What the hosted runs cost at list price. Tokens of \snap\ are worked out from the cost and rounded.}\label{tab:bill}\small
+\begin{tabular}{@{}lrrr@{}}\toprule Run & Calls & Million tokens & Dollars\\\midrule
+3, 4. Small set & 1{,}662 & 1.2 & 0.047\\ 5. Big run & 7{,}197 & 9.3 & 0.373\\ 6. Hardest, facts given & 2{,}880 & 5.2 & 0.209\\ 7. Named findings & 1{,}920 & 2.1 & 0.082\\ 8. One hard thing & 3{,}600 & 3.2 & 0.127\\ 9. Rewrite & 1{,}512 & 1.5 & 0.060\\ 10. Reads on more levels & 7{,}479 & 3.3 & 0.131\\ 11. Rewrite, hardest & 2{,}952 & 4.5 & 0.178\\ 13. Hand-written program & 720 & 0.6 & 0.023\\ 14. \savant\ reads & 720 & 0.5 & 0.092\\\midrule
+All & 30{,}642 & 31.2 & 1.32\\\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+\savant\ used 163{,}239 tokens in and 336{,}093 out. The open models ran on the author's laptop, so they had no fee per call. We did not measure their electricity.
+
+\section{All Scores of the 4B Model}
+\par\medskip\noindent\begin{minipage}{\columnwidth}\centering
+\captionof{table}{tev1:4b, share of 120 records right.}\label{tab:tev}\small
+\begin{tabular}{lrrr}\toprule Level & Decides & Reads & Word lists\\\midrule
+Easy, facts in fields & 89\% & -- & 100\%\\ Middle, facts in fields & 13\% & -- & 100\%\\ Middle, clear notes & 14\% & 86\% & 69\%\\ 3 states, 3 steps & 29\% & 95\% & 70\%\\ 9 states, 12 steps & 4\% & 72\% & 48\%\\ 3 rules per state & 30\% & 87\% & 66\%\\ 16 rules per state & 3\% & 88\% & 55\%\\ No memory & 39\% & 88\% & 76\%\\ Total and counter & 11\% & 88\% & 72\%\\ No exceptions & 22\% & 90\% & 81\%\\ Exceptions three deep & 8\% & 86\% & 66\%\\ Messy notes & 11\% & 33\% & 28\%\\ Hardest & 2\% & 30\% & 22\%\\ Written by hand (20 records) & 0\% & 15\% & 5\%\\\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+When each step started from the right state, whatever the model did before, tev1:4b still got only 28\% of middle records right. So its trouble is the single move, not only the chain.
+
+\section{Scores per Program}
+\par\medskip\noindent\begin{minipage}{\columnwidth}\centering
+\captionof{table}{\snap, records right of 20 for each of the six programs.}\label{tab:per}\small
+\begin{tabular}{lrrrrrr}\toprule Run & 1 & 2 & 3 & 4 & 5 & 6\\\midrule
+Middle, decides & 17 & 20 & 19 & 19 & 20 & 18\\ Nested exceptions, decides & 10 & 17 & 12 & 11 & 7 & 13\\ Nested exceptions, reads & 19 & 19 & 20 & 20 & 20 & 20\\ Messy, decides & 10 & 13 & 14 & 19 & 17 & 18\\ Messy, reads & 15 & 17 & 16 & 19 & 19 & 20\\ Hardest, decides & 2 & 3 & 7 & 9 & 8 & 4\\ Hardest, decides, rewritten & 6 & 9 & 10 & 11 & 16 & 6\\ Hardest, facts given & 4 & 5 & 13 & 11 & 8 & 11\\ Hardest, facts given, rewritten & 11 & 20 & 20 & 18 & 20 & 16\\ Hardest, reads & 13 & 14 & 8 & 17 & 18 & 14\\\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+
+\section{Intervals for the Main Scores}\label{app:ci}
+\par\medskip\noindent\begin{minipage}{\columnwidth}\centering
+\captionof{table}{Records right with 95\% Wilson intervals.}\label{tab:ci}\small
+\begin{tabular}{lrrl}\toprule What & Right & Share & Interval\\\midrule
+\snap, messy, reads & 106 of 120 & 88\% & 81 to 93\%\\ \snap, messy, decides & 91 of 120 & 76\% & 67 to 83\%\\ \savant, messy, reads & 100 of 120 & 83\% & 76 to 89\%\\ Nemotron, messy, reads & 83 of 120 & 69\% & 60 to 77\%\\ Word lists, messy & 34 of 120 & 28\% & 21 to 37\%\\ \snap, nested, decides & 70 of 120 & 58\% & 49 to 67\%\\ \snap, nested, rewritten & 107 of 120 & 89\% & 82 to 94\%\\ Nemotron, nested, decides & 24 of 60 & 40\% & 29 to 53\%\\ Nemotron, nested, rewritten & 58 of 60 & 97\% & 89 to 99\%\\ \snap, hardest, reads & 84 of 120 & 70\% & 61 to 77\%\\ \snap, hardest, decides & 33 of 120 & 28\% & 20 to 36\%\\ \snap, hand-written, reads & 8 of 20 & 40\% & 22 to 61\%\\ Fragile records removed & 82 of 84 & 98\% & 92 to 99\%\\\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+With nobody reading the notes, code gets 42 of 120 middle, 28 nested, 31 messy and 21 hardest records right. This is the floor.

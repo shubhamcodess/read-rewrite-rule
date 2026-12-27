@@ -1,0 +1,3174 @@
+{
+"test": [
+{
+"id": "coldchain-size-small-1#0",
+"fields": {
+"declared_value": 16444,
+"pallets": 17,
+"contract_months": 6,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 10253,
+"gap_days": 11,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "Every damaged case is still on site and unsold, awaiting your instructions. Photos are on the shared drive. During transit the cargo was transferred to a different company's vehicle.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 16601,
+"gap_days": 17,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": true
+},
+"note": "Device history lists a stop command followed by a new start command while the truck was between the two depots. The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. During transit the cargo was transferred to a different company's vehicle. Photos are on the shared drive. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 5197,
+"gap_days": 9,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. No buyer was found for the spoiled goods, and everything went to waste treatment. Photographs taken at check-in show the bolt seal fully closed and undamaged. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#1",
+"fields": {
+"declared_value": 60000,
+"pallets": 10,
+"contract_months": 36,
+"lane": "air",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 6189,
+"gap_days": 33,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The seal applied at loading was no longer intact when the vehicle was received at destination. Copy of the CMR attached. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. The logger was started once at loading and stopped once at delivery.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 8001,
+"gap_days": 2,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. The recording begins again from zero partway along the route because the unit was restarted. Photographs taken at check-in show the bolt seal fully closed and undamaged. No buyer was found for the spoiled goods, and everything went to waste treatment. Only one company, the contracted carrier, had the goods from loading to delivery.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15868,
+"gap_days": 26,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The seal applied at loading was no longer intact when the vehicle was received at destination. Photos are on the shared drive. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#2",
+"fields": {
+"declared_value": 10301,
+"pallets": 31,
+"contract_months": 34,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 18687,
+"gap_days": 21,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. All handling between collection and delivery was carried out by our own staff. Photos are on the shared drive. Photographs taken at check-in show the bolt seal fully closed and undamaged.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "silent",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 11899,
+"gap_days": 34,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": true
+},
+"note": "The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. Paperwork came in one bundle. An independent cross-docking company reloaded the pallets midway through the journey.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 4000,
+"gap_days": 8,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "No buyer was found for the spoiled goods, and everything went to waste treatment. Photographs taken at check-in show the bolt seal fully closed and undamaged. The records show that a second carrier took custody of the goods before final delivery. The driver admits to having reset the temperature recorder at a rest stop. Copy of the CMR attached.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#3",
+"fields": {
+"declared_value": 21340,
+"pallets": 13,
+"contract_months": 20,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 8001,
+"gap_days": 1,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The logger was started once at loading and stopped once at delivery. The records show that a second carrier took custody of the goods before final delivery. Weather was fine all day. The damaged cartons are all being held in quarantine and have not been offered for sale.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 4653,
+"gap_days": 7,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": true
+},
+"note": "The records show that a second carrier took custody of the goods before final delivery. Paperwork came in one bundle. The driver admits to having reset the temperature recorder at a rest stop. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage. Warehouse staff noted at check-in that the bolt seal had been sawn through.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4080,
+"gap_days": 16,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The full set of readings is available, and the unit was never rebooted during the trip. Photos are on the shared drive.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "silent",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#4",
+"fields": {
+"declared_value": 61722,
+"pallets": 23,
+"contract_months": 24,
+"lane": "rail",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "document",
+"amount": 1500,
+"gap_days": 4,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": true
+},
+"note": "Device history lists a stop command followed by a new start command while the truck was between the two depots. Every damaged case is still on site and unsold, awaiting your instructions. Weather was fine all day. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. During transit the cargo was transferred to a different company's vehicle.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 3477,
+"gap_days": 18,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Contact person is on leave until Monday. The trailer was received with its seal in place and in good order. Only one company, the contracted carrier, had the goods from loading to delivery. The full set of readings is available, and the unit was never rebooted during the trip.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 2966,
+"gap_days": 16,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. The records show that a second carrier took custody of the goods before final delivery. The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. Dock was busy, sorry for the short note. The recording begins again from zero partway along the route because the unit was restarted.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#5",
+"fields": {
+"declared_value": 74135,
+"pallets": 11,
+"contract_months": 28,
+"lane": "air",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 1500,
+"gap_days": 34,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": true
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. File checked against the booking. An independent cross-docking company reloaded the pallets midway through the journey. Warehouse staff noted at check-in that the bolt seal had been sawn through.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 16757,
+"gap_days": 6,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Paperwork came in one bundle. The damaged cartons are all being held in quarantine and have not been offered for sale. No one reset or switched off the temperature recorder between origin and destination. Photographs taken at check-in show the bolt seal fully closed and undamaged.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 4360,
+"gap_days": 7,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Only one company, the contracted carrier, had the goods from loading to delivery. Copy of the CMR attached. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. The recording begins again from zero partway along the route because the unit was restarted.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "silent",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#6",
+"fields": {
+"declared_value": 9999,
+"pallets": 18,
+"contract_months": 42,
+"lane": "rail",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 16028,
+"gap_days": 3,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": false
+},
+"note": "No one reset or switched off the temperature recorder between origin and destination. Warehouse staff noted at check-in that the bolt seal had been sawn through. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 12491,
+"gap_days": 22,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Weather was fine all day.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "silent",
+"seal_broken": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 10263,
+"gap_days": 4,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": true
+},
+"note": "Photos are on the shared drive. The seal applied at loading was no longer intact when the vehicle was received at destination. The records show that a second carrier took custody of the goods before final delivery. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"capped"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#7",
+"fields": {
+"declared_value": 10000,
+"pallets": 37,
+"contract_months": 4,
+"lane": "air",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 14268,
+"gap_days": 28,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The seal applied at loading was no longer intact when the vehicle was received at destination. Contact person is on leave until Monday. Only one company, the contracted carrier, had the goods from loading to delivery. Every damaged case is still on site and unsold, awaiting your instructions. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 10139,
+"gap_days": 5,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. There was no transfer to another haulier and no stop at an external warehouse. The salvage sale of the first batch of affected cartons has been completed. Copy of the CMR attached.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 1501,
+"gap_days": 36,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The seal had not been broken or cut at any point before the delivery was received. Photos are on the shared drive. An invoice shows that a number of the damaged cases were sold to a discount trader. Only one company, the contracted carrier, had the goods from loading to delivery.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#8",
+"fields": {
+"declared_value": 10001,
+"pallets": 13,
+"contract_months": 32,
+"lane": "road",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 4550,
+"gap_days": 1,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The damaged cartons are all being held in quarantine and have not been offered for sale. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Paperwork came in one bundle. The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. During transit the cargo was transferred to a different company's vehicle.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 7999,
+"gap_days": 0,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": true
+},
+"note": "During transit the cargo was transferred to a different company's vehicle. The salvage sale of the first batch of affected cartons has been completed. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 8000,
+"gap_days": 20,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. The recording begins again from zero partway along the route because the unit was restarted. The claimant confirms that no part of the affected load has been resold.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#9",
+"fields": {
+"declared_value": 15968,
+"pallets": 20,
+"contract_months": 6,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 4622,
+"gap_days": 22,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "No buyer was found for the spoiled goods, and everything went to waste treatment. The goods passed through the hands of an outside logistics provider en route. Called back, no answer first time. The seal had not been broken or cut at any point before the delivery was received. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 6436,
+"gap_days": 35,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Every damaged case is still on site and unsold, awaiting your instructions. The recording begins again from zero partway along the route because the unit was restarted. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 11999,
+"gap_days": 24,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. The trailer was received with its seal in place and in good order. The carrier confirms that no outside firm was involved in transport or storage en route. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "silent",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#10",
+"fields": {
+"declared_value": 6133,
+"pallets": 5,
+"contract_months": 11,
+"lane": "rail",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 6096,
+"gap_days": 38,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": true
+},
+"note": "During transit the cargo was transferred to a different company's vehicle. The driver admits to having reset the temperature recorder at a rest stop. Photos are on the shared drive. An invoice shows that a number of the damaged cases were sold to a discount trader.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 6718,
+"gap_days": 11,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": false
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. The seal applied at loading was no longer intact when the vehicle was received at destination. The driver admits to having reset the temperature recorder at a rest stop. File checked against the booking.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 4000,
+"gap_days": 21,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "During transit the cargo was transferred to a different company's vehicle. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. No buyer was found for the spoiled goods, and everything went to waste treatment. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"capped"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#11",
+"fields": {
+"declared_value": 40315,
+"pallets": 30,
+"contract_months": 46,
+"lane": "sea",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 467,
+"gap_days": 31,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The goods passed through the hands of an outside logistics provider en route. No one reset or switched off the temperature recorder between origin and destination. The claimant confirms that no part of the affected load has been resold. File checked against the booking.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 12561,
+"gap_days": 37,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. Only one company, the contracted carrier, had the goods from loading to delivery. Copy of the CMR attached. Every damaged case is still on site and unsold, awaiting your instructions.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 15397,
+"gap_days": 28,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": false
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. The recording begins again from zero partway along the route because the unit was restarted. Weather was fine all day. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#12",
+"fields": {
+"declared_value": 23722,
+"pallets": 17,
+"contract_months": 44,
+"lane": "air",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 7859,
+"gap_days": 14,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The damaged cartons are all being held in quarantine and have not been offered for sale. The full set of readings is available, and the unit was never rebooted during the trip. Weather was fine all day.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 3999,
+"gap_days": 22,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Paperwork came in one bundle. The trailer was received with its seal in place and in good order. The logger was started once at loading and stopped once at delivery.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 1460,
+"gap_days": 22,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The damaged cartons are all being held in quarantine and have not been offered for sale. There was no transfer to another haulier and no stop at an external warehouse. The recording begins again from zero partway along the route because the unit was restarted. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": []
+}
+},
+{
+"id": "coldchain-size-small-1#13",
+"fields": {
+"declared_value": 10001,
+"pallets": 6,
+"contract_months": 13,
+"lane": "road",
+"cover": "extended",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 14053,
+"gap_days": 38,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "During transit the cargo was transferred to a different company's vehicle. The damaged cartons are all being held in quarantine and have not been offered for sale. Called back, no answer first time. The seal had not been broken or cut at any point before the delivery was received.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 10573,
+"gap_days": 37,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The full set of readings is available, and the unit was never rebooted during the trip. Dock was busy, sorry for the short note. The seal applied at loading was no longer intact when the vehicle was received at destination.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 17632,
+"gap_days": 0,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": true
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. The claimant confirms that no part of the affected load has been resold. The goods passed through the hands of an outside logistics provider en route. Weather was fine all day. The seal applied at loading was no longer intact when the vehicle was received at destination.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#14",
+"fields": {
+"declared_value": 78410,
+"pallets": 3,
+"contract_months": 12,
+"lane": "air",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 14638,
+"gap_days": 2,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": true
+},
+"note": "No one reset or switched off the temperature recorder between origin and destination. During transit the cargo was transferred to a different company's vehicle. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 5870,
+"gap_days": 11,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "Only one company, the contracted carrier, had the goods from loading to delivery. Warehouse staff noted at check-in that the bolt seal had been sawn through. Weather was fine all day. The logger's event history shows no stop or start commands en route.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 19860,
+"gap_days": 21,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "No buyer was found for the spoiled goods, and everything went to waste treatment. Only one company, the contracted carrier, had the goods from loading to delivery. Contact person is on leave until Monday. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. The logger was started once at loading and stopped once at delivery.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#15",
+"fields": {
+"declared_value": 78332,
+"pallets": 35,
+"contract_months": 52,
+"lane": "sea",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 16430,
+"gap_days": 0,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The seal had not been broken or cut at any point before the delivery was received. Photos are on the shared drive.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "silent",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 11999,
+"gap_days": 29,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The carrier confirms that no outside firm was involved in transport or storage en route. The driver admits to having reset the temperature recorder at a rest stop. The trailer was received with its seal in place and in good order. File checked against the booking. The salvage sale of the first batch of affected cartons has been completed.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 1501,
+"gap_days": 10,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Every damaged case is still on site and unsold, awaiting your instructions. The carrier confirms that no outside firm was involved in transport or storage en route. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#16",
+"fields": {
+"declared_value": 60000,
+"pallets": 34,
+"contract_months": 17,
+"lane": "air",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "document",
+"amount": 1500,
+"gap_days": 8,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 5105,
+"gap_days": 40,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The seal applied at loading was no longer intact when the vehicle was received at destination. The claimant confirms that no part of the affected load has been resold. File checked against the booking.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 14474,
+"gap_days": 3,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": true
+},
+"note": "During transit the cargo was transferred to a different company's vehicle. Device history lists a stop command followed by a new start command while the truck was between the two depots. The seal applied at loading was no longer intact when the vehicle was received at destination. Every damaged case is still on site and unsold, awaiting your instructions. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#17",
+"fields": {
+"declared_value": 79877,
+"pallets": 30,
+"contract_months": 11,
+"lane": "road",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 1308,
+"gap_days": 20,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The logger's event history shows no stop or start commands en route. The trailer was received with its seal in place and in good order. Every damaged case is still on site and unsold, awaiting your instructions. Photos are on the shared drive. The records show that a second carrier took custody of the goods before final delivery.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 6812,
+"gap_days": 9,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. The recording begins again from zero partway along the route because the unit was restarted. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "silent",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 946,
+"gap_days": 32,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. The seal had not been broken or cut at any point before the delivery was received. The driver admits to having reset the temperature recorder at a rest stop. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#18",
+"fields": {
+"declared_value": 72222,
+"pallets": 5,
+"contract_months": 5,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 9317,
+"gap_days": 8,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "All handling between collection and delivery was carried out by our own staff. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. Paperwork came in one bundle. The full set of readings is available, and the unit was never rebooted during the trip.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 3538,
+"gap_days": 12,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Copy of the CMR attached. The seal had not been broken or cut at any point before the delivery was received. An invoice shows that a number of the damaged cases were sold to a discount trader.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 671,
+"gap_days": 3,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The full set of readings is available, and the unit was never rebooted during the trip. The seal applied at loading was no longer intact when the vehicle was received at destination. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#19",
+"fields": {
+"declared_value": 24877,
+"pallets": 12,
+"contract_months": 22,
+"lane": "air",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 14668,
+"gap_days": 12,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": false
+},
+"note": "The salvage sale of the first batch of affected cartons has been completed. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. The logger's event history shows no stop or start commands en route. Called back, no answer first time. Only one company, the contracted carrier, had the goods from loading to delivery.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 1500,
+"gap_days": 24,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The carrier confirms that no outside firm was involved in transport or storage en route. No one reset or switched off the temperature recorder between origin and destination. The salvage sale of the first batch of affected cartons has been completed. Photographs taken at check-in show the bolt seal fully closed and undamaged. File checked against the booking.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 14807,
+"gap_days": 22,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": true
+},
+"note": "Called back, no answer first time. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage. The trailer was received with its seal in place and in good order. The records show that a second carrier took custody of the goods before final delivery.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"capped"
+]
+}
+}
+],
+"practice": [
+{
+"id": "coldchain-size-small-1#0",
+"fields": {
+"declared_value": 65000,
+"pallets": 8,
+"contract_months": 5,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 16035,
+"gap_days": 23,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "None of the damaged goods have been sold. The goods stayed on the same trailer, in our sole custody, for the entire trip. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 4000,
+"gap_days": 18,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "No other company handled the goods at any stage of the journey. Part of the damaged consignment has already been sold to a salvage buyer. Paperwork came in one bundle. The logger was switched off and on again during the trip, creating a second recording.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 8255,
+"gap_days": 22,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. We have not disposed of any of the affected stock by sale. On arrival at the cold store the door seal was found broken.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#1",
+"fields": {
+"declared_value": 40000,
+"pallets": 5,
+"contract_months": 2,
+"lane": "road",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 7767,
+"gap_days": 25,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "There was no damage to the seal on arrival, according to the receiving clerk. Dock was busy, sorry for the short note. All of the affected pallets remain in our cold store, and no salvage sale has taken place.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 10973,
+"gap_days": 26,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The carrier subcontracted the final leg to a separate transport firm. A portion of the damaged stock was disposed of by sale, and the buyer has collected it. Called back, no answer first time.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4132,
+"gap_days": 8,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The data file shows that the recorder was reset halfway through the journey. Part of the damaged consignment has already been sold to a salvage buyer. Photos are on the shared drive. Seal checked at the gate on arrival: unbroken, and the number matches the consignment note. The goods stayed on the same trailer, in our sole custody, for the entire trip.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#2",
+"fields": {
+"declared_value": 67325,
+"pallets": 30,
+"contract_months": 48,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "document",
+"amount": 1452,
+"gap_days": 24,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The shipment was not subcontracted to anyone. The door seal was intact when the vehicle arrived at the warehouse. Contact person is on leave until Monday. The data file contains one continuous recording for the whole trip, with no reset.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 1501,
+"gap_days": 17,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Our staff removed the original, undamaged seal themselves after the truck had docked. All of the affected pallets remain in our cold store, and no salvage sale has taken place. File checked against the booking.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 4756,
+"gap_days": 3,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. The manufacturer's analysis confirms a manual restart of the recording device en route. We confirm that some of the spoiled fruit has been sold to a juice processor. The shipment was not subcontracted to anyone.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "silent",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#3",
+"fields": {
+"declared_value": 74703,
+"pallets": 37,
+"contract_months": 7,
+"lane": "road",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "report",
+"amount": 4411,
+"gap_days": 3,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The entire damaged consignment was destroyed, with nothing sold on. The data file contains one continuous recording for the whole trip, with no reset. The consignment was handed over to a subcontractor at the border. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 3999,
+"gap_days": 11,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": true
+},
+"note": "On arrival at the cold store the door seal was found broken. The carrier subcontracted the final leg to a separate transport firm. Dock was busy, sorry for the short note. Part of the damaged consignment has already been sold to a salvage buyer.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 17944,
+"gap_days": 19,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The manufacturer's analysis confirms a manual restart of the recording device en route. Part of the damaged consignment has already been sold to a salvage buyer. There was no damage to the seal on arrival, according to the receiving clerk. Dock was busy, sorry for the short note. Our own driver and vehicle carried the consignment from door to door.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#4",
+"fields": {
+"declared_value": 83558,
+"pallets": 32,
+"contract_months": 31,
+"lane": "sea",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 6869,
+"gap_days": 21,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "None of the damaged goods have been sold. The carrier subcontracted the final leg to a separate transport firm. The door seal was intact when the vehicle arrived at the warehouse. Photos are on the shared drive.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 12001,
+"gap_days": 18,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The entire damaged consignment was destroyed, with nothing sold on. Photos are on the shared drive. No other company handled the goods at any stage of the journey. The logger was switched off and on again during the trip, creating a second recording. There was no damage to the seal on arrival, according to the receiving clerk.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 8223,
+"gap_days": 18,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": true
+},
+"note": "All of the affected pallets remain in our cold store, and no salvage sale has taken place. The container arrived with its security seal snapped in two, as shown in the attached photographs. The device manufacturer found no evidence of a restart while the goods were in transit. The consignment was handed over to a subcontractor at the border. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "INTAKE",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#5",
+"fields": {
+"declared_value": 61700,
+"pallets": 6,
+"contract_months": 15,
+"lane": "rail",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 2150,
+"gap_days": 12,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The goods stayed on the same trailer, in our sole custody, for the entire trip. Our staff removed the original, undamaged seal themselves after the truck had docked. Part of the damaged consignment has already been sold to a salvage buyer. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "true_clear",
+"seal_broken": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 14759,
+"gap_days": 30,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The consignment was handed over to a subcontractor at the border. We have not disposed of any of the affected stock by sale. Weather was fine all day. The data file shows that the recorder was reset halfway through the journey.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 13989,
+"gap_days": 8,
+"facts": {
+"logger_reset": true,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": false
+},
+"note": "Several pallets of the affected goods were sold on at a reduced price last week. The logger was switched off and on again during the trip, creating a second recording. No other company handled the goods at any stage of the journey. The container arrived with its security seal snapped in two, as shown in the attached photographs. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#6",
+"fields": {
+"declared_value": 9847,
+"pallets": 6,
+"contract_months": 18,
+"lane": "air",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 261,
+"gap_days": 9,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": true
+},
+"note": "Paperwork came in one bundle. Our gate team recorded a severed seal on the rear doors when the truck checked in. An external cold store operator handled and stored the pallets between the two legs of the journey. The recorder was not restarted at any time during the journey.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 2321,
+"gap_days": 21,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "The logger was switched off and on again during the trip, creating a second recording. We have not disposed of any of the affected stock by sale. Dock was busy, sorry for the short note. There was no damage to the seal on arrival, according to the receiving clerk.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 15267,
+"gap_days": 0,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. None of the damaged goods have been sold. The door seal was intact when the vehicle arrived at the warehouse.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#7",
+"fields": {
+"declared_value": 41285,
+"pallets": 4,
+"contract_months": 15,
+"lane": "road",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 104,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The carrier subcontracted the final leg to a separate transport firm. Photos are on the shared drive. All of the affected pallets remain in our cold store, and no salvage sale has taken place.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "false_clear",
+"seal_broken": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 17860,
+"gap_days": 38,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "Copy of the CMR attached. The device manufacturer found no evidence of a restart while the goods were in transit. The goods stayed on the same trailer, in our sole custody, for the entire trip. On arrival at the cold store the door seal was found broken.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "silent",
+"seal_broken": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 9552,
+"gap_days": 8,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "We have not disposed of any of the affected stock by sale. Seal checked at the gate on arrival: unbroken, and the number matches the consignment note. The temperature logger was restarted while the goods were in transit. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "INTAKE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#8",
+"fields": {
+"declared_value": 60000,
+"pallets": 12,
+"contract_months": 5,
+"lane": "road",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 6378,
+"gap_days": 2,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": true
+},
+"note": "The data file shows that the recorder was reset halfway through the journey. Our staff removed the original, undamaged seal themselves after the truck had docked. File checked against the booking. The consignment was handed over to a subcontractor at the border.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "silent",
+"seal_broken": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 11918,
+"gap_days": 20,
+"facts": {
+"logger_reset": false,
+"salvage_sold": true,
+"seal_broken": true,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. The container arrived with its security seal snapped in two, as shown in the attached photographs. The recorder was not restarted at any time during the journey. We confirm that some of the spoiled fruit has been sold to a juice processor.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "true_clear",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 3132,
+"gap_days": 3,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": false
+},
+"note": "On arrival at the cold store the door seal was found broken. All of the affected pallets remain in our cold store, and no salvage sale has taken place. Dock was busy, sorry for the short note. The data file contains one continuous recording for the whole trip, with no reset.",
+"src": {
+"logger_reset": "false_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-size-small-1#9",
+"fields": {
+"declared_value": 14934,
+"pallets": 17,
+"contract_months": 32,
+"lane": "rail",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 15348,
+"gap_days": 14,
+"facts": {
+"logger_reset": true,
+"salvage_sold": false,
+"seal_broken": true,
+"third_party": true
+},
+"note": "The data file shows that the recorder was reset halfway through the journey. All of the affected pallets remain in our cold store, and no salvage sale has taken place. Paperwork came in one bundle. The inspection report confirms that the trailer seal had been cut before the vehicle reached the dock. Another haulage company carried the goods for part of the route.",
+"src": {
+"logger_reset": "true_clear",
+"salvage_sold": "false_clear",
+"seal_broken": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 15602,
+"gap_days": 19,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Paperwork came in one bundle. Our staff removed the original, undamaged seal themselves after the truck had docked.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "silent",
+"seal_broken": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 4073,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"salvage_sold": false,
+"seal_broken": false,
+"third_party": false
+},
+"note": "Weather was fine all day.",
+"src": {
+"logger_reset": "silent",
+"salvage_sold": "silent",
+"seal_broken": "silent",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"logger gap"
+]
+}
+}
+]
+}

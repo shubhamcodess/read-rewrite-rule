@@ -1,0 +1,35 @@
+Copied by hand by the coordinator from the laptop session's message of 27 Dec 2026, 12:58 IST (twin/results_twin.txt there). Rows for the easy, middle and text rungs are left out: they repeat the big run.
+Tokens: next 2,144,947 (1,440 calls, ~$0.086), rules 3,084,359 (1,440 calls, ~$0.123). No errors. About 855 calls a minute.
+
+Code with the facts given: all-hard 100% (97%-100%) n=120
+
+subq-snap-1.3__next   all-hard  whole files right 43% (35%-52%) n=120 | finished 120/120 | single moves right 91% (90%-93%) n=1440 | moves under 0.8: 7% | sure but wrong 5% (4%-6%) n=1338 | 6.7 s a file
+subq-snap-1.3__rules  all-hard  whole files right 52% (43%-60%) n=120 | finished 120/120 | single moves right 93% (91%-94%) n=1440 | moves under 0.8: 7% | sure but wrong 4% (3%-5%) n=1341 | single rules judged right 97% (97%-98%) n=21310 | 7.1 s a file
+
+Whole files right per machine
+  coldchain-all-hard-0 | next notes 2/20 | next plain 4/20 | rules notes 3/20 | rules plain 8/20 | facts notes 13/20 | code 1/20
+  coldchain-all-hard-1 | next notes 3/20 | next plain 5/20 | rules notes 5/20 | rules plain 6/20 | facts notes 14/20 | code 0/20
+  coldchain-all-hard-2 | next notes 7/20 | next plain 13/20 | rules notes 8/20 | rules plain 15/20 | facts notes 8/20 | code 4/20
+  gensets-all-hard-0   | next notes 9/20 | next plain 11/20 | rules notes 11/20 | rules plain 12/20 | facts notes 17/20 | code 9/20
+  gensets-all-hard-1   | next notes 8/20 | next plain 8/20 | rules notes 9/20 | rules plain 8/20 | facts notes 18/20 | code 9/20
+  gensets-all-hard-2   | next notes 4/20 | next plain 11/20 | rules notes 6/20 | rules plain 13/20 | facts notes 14/20 | code 3/20
+
+Pairs on the hardest files
+  with notes, reads+code against next: both right 27 | only reads+code 57 | only next 6 | neither 30 | chance 0.0000
+  with notes, reads+code against rules: both right 33 | only reads+code 51 | only rules 9 | neither 27 | chance 0.0000
+  with notes, next against today's code: both right 15 | only next 18 | only code 11 | neither 76 | chance 0.2649
+  with notes, rules against today's code: both right 24 | only rules 24 | only code 8 | neither 70 | chance 0.0070
+  next, plain facts against notes: both right 23 | only plain 29 | only notes 10 | neither 58 | chance 0.0034
+    lost with notes 87 | still lost with plain facts 68 (walking) | saved by plain facts 19 (the notes), 22% of the loss
+    other way round: lost by reading alone, code walks 36 | lost on top of that by letting the model walk 51
+  rules, plain facts against notes: both right 36 | only plain 26 | only notes 6 | neither 52 | chance 0.0005
+    lost with notes 78 [the session's message says 87; report.py computes 120-42=78, so 87 is a copying slip there] | still lost with plain facts 58 (walking) | saved by plain facts 20 (the notes), 26% of the loss
+    other way round: lost by reading alone, code walks 36 | lost on top of that by letting the model walk 42
+
+Single rules misjudged (arm rules, hardest files), share wrong
+  notes: should apply 14.3% of 4513 | fact 6.8% of 9851 | with exceptions 5.7% of 11007 | total 5.1% of 5121 | mark 4.8% of 13202 | every rule 4.4% of 21315 | num 4.1% of 13952 | kind 3.5% of 6029 | enum 3.4% of 5761 | no exceptions 3.0% of 10308 | holds 2.7% of 2947 | should not apply 1.8% of 16802
+  plain: should apply 5.7% of 4414 | with exceptions 4.3% of 10992 | total 3.9% of 5144 | mark 3.6% of 13321 | holds 2.7% of 2882 | num 2.7% of 13876 | fact 2.5% of 9801 | every rule 2.5% of 21310 | kind 2.5% of 5969 | enum 2.4% of 5751 | should not apply 1.7% of 16896 | no exceptions 0.7% of 10318
+
+First wrong step (arm next, hardest files)
+  notes: never wrong 25 | 1:12 2:9 3:12 4:11 5:10 6:6 7:10 8:10 9:7 10:3 11:3 12:2
+  plain: never wrong 45 | 1:7 2:9 3:9 4:8 5:9 6:2 7:7 8:8 9:6 10:5 11:4 12:1

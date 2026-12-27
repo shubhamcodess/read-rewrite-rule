@@ -1,0 +1,1071 @@
+{
+"test": [
+{
+"id": "gensets-nested-2-1#0",
+"fields": {
+"job_value": 9001,
+"units": 15,
+"site_km": 274,
+"customer": "builder",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 5688,
+"run_hours": 189,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "phone call",
+"cost": 5138,
+"run_hours": 184,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 4237,
+"run_hours": 133,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "return slip",
+"cost": 2118,
+"run_hours": 136,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2316,
+"run_hours": 136,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "phone call",
+"cost": 4752,
+"run_hours": 157,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": true,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": true,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": true,
+"Alder": true,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-nested-2-1#1",
+"fields": {
+"job_value": 23182,
+"units": 16,
+"site_km": 320,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 2562,
+"run_hours": 40,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2061,
+"run_hours": 93,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 2699,
+"run_hours": 43,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2638,
+"run_hours": 49,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 4207,
+"run_hours": 103,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "return slip",
+"cost": 480,
+"run_hours": 65,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": true,
+"Alder": false,
+"Ember": false,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": true,
+"Alder": true,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": true,
+"Alder": false,
+"Ember": false,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": false,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": false,
+"Alder": true,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": false,
+"Alder": false,
+"Ember": true,
+"Fjord": false,
+"Grove": true,
+"Birch": true
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"deposit kept",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-nested-2-1#2",
+"fields": {
+"job_value": 15999,
+"units": 11,
+"site_km": 222,
+"customer": "festival",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 262,
+"run_hours": 80,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 5585,
+"run_hours": 14,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 3473,
+"run_hours": 166,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 2716,
+"run_hours": 175,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 5869,
+"run_hours": 19,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "phone call",
+"cost": 2001,
+"run_hours": 175,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": [
+"shared cost"
+]
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": false,
+"Alder": false,
+"Ember": true,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"key customer"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": true,
+"Alder": false,
+"Ember": false,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": false,
+"Alder": true,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": true,
+"Alder": false,
+"Ember": false,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"deposit kept"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": false,
+"Alder": false,
+"Ember": true,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-nested-2-1#3",
+"fields": {
+"job_value": 9000,
+"units": 4,
+"site_km": 139,
+"customer": "festival",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 4527,
+"run_hours": 25,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 2316,
+"run_hours": 162,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "phone call",
+"cost": 538,
+"run_hours": 104,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "return slip",
+"cost": 2223,
+"run_hours": 0,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 2000,
+"run_hours": 9,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 2000,
+"run_hours": 11,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": false,
+"Alder": true,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": true,
+"Alder": true,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": true,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": true,
+"Alder": true,
+"Ember": false,
+"Fjord": true,
+"Grove": true,
+"Birch": true
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": false,
+"Alder": true,
+"Ember": false,
+"Fjord": true,
+"Grove": true,
+"Birch": true
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"disputed",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-nested-2-1#4",
+"fields": {
+"job_value": 9478,
+"units": 3,
+"site_km": 150,
+"customer": "builder",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 60,
+"run_hours": 127,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 4887,
+"run_hours": 99,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 2903,
+"run_hours": 20,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "phone call",
+"cost": 1807,
+"run_hours": 37,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "phone call",
+"cost": 2357,
+"run_hours": 197,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "phone call",
+"cost": 5114,
+"run_hours": 38,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": true,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"deposit kept"
+],
+"clear": []
+},
+"findings": {
+"Heath": false,
+"Dune": false,
+"Cedar": false,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": false,
+"Alder": false,
+"Ember": true,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": false,
+"Alder": false,
+"Ember": false,
+"Fjord": true,
+"Grove": false,
+"Birch": true
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": false,
+"Cedar": true,
+"Alder": false,
+"Ember": false,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Heath": true,
+"Dune": true,
+"Cedar": false,
+"Alder": false,
+"Ember": true,
+"Fjord": false,
+"Grove": false,
+"Birch": false
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"deposit kept",
+"disputed",
+"shared cost"
+]
+}
+}
+],
+"practice": []
+}

@@ -1,0 +1,5862 @@
+{
+"test": [
+{
+"id": "coldchain-memory-2-1#0",
+"fields": {
+"declared_value": 2593,
+"pallets": 19,
+"contract_months": 25,
+"lane": "rail",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 7999,
+"gap_days": 3,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Dock was busy, sorry for the short note. No buyer was found for the spoiled goods, and everything went to waste treatment. The goods passed through the hands of an outside logistics provider en route. The full set of readings is available, and the unit was never rebooted during the trip.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 5049,
+"gap_days": 31,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. The records show that a second carrier took custody of the goods before final delivery. File checked against the booking. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 9665,
+"gap_days": 22,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Contact person is on leave until Monday. An independent cross-docking company reloaded the pallets midway through the journey. The buyer agreed to take the goods despite their condition.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 1914,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Only one company, the contracted carrier, had the goods from loading to delivery. File checked against the booking. The buyer has formally rejected the load and will not take it into stock. No one reset or switched off the temperature recorder between origin and destination.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 2452,
+"gap_days": 21,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Contact person is on leave until Monday. The buyer has formally rejected the load and will not take it into stock. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. The goods passed through the hands of an outside logistics provider en route.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 11348,
+"gap_days": 10,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The records show that a second carrier took custody of the goods before final delivery. Photos are on the shared drive. The logger was started once at loading and stopped once at delivery. An invoice shows that a number of the damaged cases were sold to a discount trader.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"late notice",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#1",
+"fields": {
+"declared_value": 42777,
+"pallets": 34,
+"contract_months": 12,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 7276,
+"gap_days": 27,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. Only one company, the contracted carrier, had the goods from loading to delivery. The buyer agreed to take the goods despite their condition. File checked against the booking.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 17706,
+"gap_days": 23,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The load was accepted by the distribution centre, with a remark about temperature on the delivery note. File checked against the booking.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 349,
+"gap_days": 20,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Called back, no answer first time. All cartons were received and booked in by the consignee without rejection. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. An independent cross-docking company reloaded the pallets midway through the journey.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 13270,
+"gap_days": 22,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "There was no transfer to another haulier and no stop at an external warehouse. The salvage sale of the first batch of affected cartons has been completed. Called back, no answer first time. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 4001,
+"gap_days": 14,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The full set of readings is available, and the unit was never rebooted during the trip. Paperwork came in one bundle. The carrier confirms that no outside firm was involved in transport or storage en route. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 15105,
+"gap_days": 14,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "There was no transfer to another haulier and no stop at an external warehouse. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Dock was busy, sorry for the short note. The driver admits to having reset the temperature recorder at a rest stop.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#2",
+"fields": {
+"declared_value": 18620,
+"pallets": 6,
+"contract_months": 22,
+"lane": "rail",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "document",
+"amount": 1918,
+"gap_days": 1,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The claimant confirms that no part of the affected load has been resold. The goods passed through the hands of an outside logistics provider en route. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 13055,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The receiver confirms that it accepted the delivery and kept the goods. The records show that a second carrier took custody of the goods before final delivery. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 1711,
+"gap_days": 28,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. Paperwork came in one bundle. The records show that a second carrier took custody of the goods before final delivery.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 6429,
+"gap_days": 16,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Device history lists a stop command followed by a new start command while the truck was between the two depots. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. There was no transfer to another haulier and no stop at an external warehouse. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 15484,
+"gap_days": 40,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. No one reset or switched off the temperature recorder between origin and destination. Called back, no answer first time. The receiver would not accept the shipment, and it was returned to the sender. All handling between collection and delivery was carried out by our own staff.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 658,
+"gap_days": 17,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The claimant confirms that no part of the affected load has been resold. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Contact person is on leave until Monday. All cartons were received and booked in by the consignee without rejection. Only one company, the contracted carrier, had the goods from loading to delivery.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"late notice",
+"logger gap",
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#3",
+"fields": {
+"declared_value": 25001,
+"pallets": 17,
+"contract_months": 51,
+"lane": "rail",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 4439,
+"gap_days": 8,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. There was no transfer to another haulier and no stop at an external warehouse. File checked against the booking.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 17269,
+"gap_days": 36,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The records show that a second carrier took custody of the goods before final delivery. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. The receiver confirms that it accepted the delivery and kept the goods. Called back, no answer first time.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 1536,
+"gap_days": 3,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "File checked against the booking. The records show that a second carrier took custody of the goods before final delivery. Device history lists a stop command followed by a new start command while the truck was between the two depots.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 8331,
+"gap_days": 0,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Every damaged case is still on site and unsold, awaiting your instructions. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. The carrier confirms that no outside firm was involved in transport or storage en route. Called back, no answer first time.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 17971,
+"gap_days": 38,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The receiver would not accept the shipment, and it was returned to the sender. The recording begins again from zero partway along the route because the unit was restarted. Photos are on the shared drive. Every damaged case is still on site and unsold, awaiting your instructions.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 9964,
+"gap_days": 11,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "File checked against the booking. During transit the cargo was transferred to a different company's vehicle. The logger was started once at loading and stopped once at delivery.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#4",
+"fields": {
+"declared_value": 69013,
+"pallets": 5,
+"contract_months": 4,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 1501,
+"gap_days": 17,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. An independent cross-docking company reloaded the pallets midway through the journey. File checked against the booking. No one reset or switched off the temperature recorder between origin and destination.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 18512,
+"gap_days": 24,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Only one company, the contracted carrier, had the goods from loading to delivery. Photos are on the shared drive. The salvage sale of the first batch of affected cartons has been completed. The logger's event history shows no stop or start commands en route. The load was accepted by the distribution centre, with a remark about temperature on the delivery note.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 9792,
+"gap_days": 2,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The logger was started once at loading and stopped once at delivery. Copy of the CMR attached.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 918,
+"gap_days": 13,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The full set of readings is available, and the unit was never rebooted during the trip. The salvage sale of the first batch of affected cartons has been completed. Called back, no answer first time. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 7999,
+"gap_days": 7,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. File checked against the booking. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. During transit the cargo was transferred to a different company's vehicle.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 16558,
+"gap_days": 37,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 5,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped",
+"late notice",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#5",
+"fields": {
+"declared_value": 11872,
+"pallets": 9,
+"contract_months": 60,
+"lane": "air",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 12340,
+"gap_days": 1,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage. No one reset or switched off the temperature recorder between origin and destination. Called back, no answer first time. The buyer agreed to take the goods despite their condition.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 17930,
+"gap_days": 13,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Contact person is on leave until Monday. During transit the cargo was transferred to a different company's vehicle. The claimant confirms that no part of the affected load has been resold. Device history lists a stop command followed by a new start command while the truck was between the two depots. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 4670,
+"gap_days": 35,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The load was accepted by the distribution centre, with a remark about temperature on the delivery note. Contact person is on leave until Monday. No buyer was found for the spoiled goods, and everything went to waste treatment.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 15986,
+"gap_days": 4,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The salvage sale of the first batch of affected cartons has been completed. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. Paperwork came in one bundle. The full set of readings is available, and the unit was never rebooted during the trip. All handling between collection and delivery was carried out by our own staff.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 746,
+"gap_days": 39,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. There was no transfer to another haulier and no stop at an external warehouse. The buyer agreed to take the goods despite their condition. File checked against the booking. The full set of readings is available, and the unit was never rebooted during the trip.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 14044,
+"gap_days": 26,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The receiver would not accept the shipment, and it was returned to the sender. Device history lists a stop command followed by a new start command while the truck was between the two depots. The claimant confirms that no part of the affected load has been resold. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#6",
+"fields": {
+"declared_value": 27610,
+"pallets": 37,
+"contract_months": 12,
+"lane": "sea",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 5159,
+"gap_days": 32,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The records show that a second carrier took custody of the goods before final delivery. The recording begins again from zero partway along the route because the unit was restarted. Called back, no answer first time. The buyer agreed to take the goods despite their condition. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 16525,
+"gap_days": 20,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The buyer has formally rejected the load and will not take it into stock. Weather was fine all day. There was no transfer to another haulier and no stop at an external warehouse. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 18056,
+"gap_days": 9,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. An invoice shows that a number of the damaged cases were sold to a discount trader. Paperwork came in one bundle. All cartons were received and booked in by the consignee without rejection. An independent cross-docking company reloaded the pallets midway through the journey.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 11969,
+"gap_days": 26,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "No one reset or switched off the temperature recorder between origin and destination. Called back, no answer first time. An independent cross-docking company reloaded the pallets midway through the journey. The receiver would not accept the shipment, and it was returned to the sender. No buyer was found for the spoiled goods, and everything went to waste treatment.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 12000,
+"gap_days": 17,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "File checked against the booking. An invoice shows that a number of the damaged cases were sold to a discount trader.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 5001,
+"gap_days": 12,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The receiver would not accept the shipment, and it was returned to the sender. The logger was started once at loading and stopped once at delivery. Called back, no answer first time. The carrier confirms that no outside firm was involved in transport or storage en route. Every damaged case is still on site and unsold, awaiting your instructions.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped",
+"late notice",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#7",
+"fields": {
+"declared_value": 8013,
+"pallets": 10,
+"contract_months": 37,
+"lane": "rail",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "document",
+"amount": 9482,
+"gap_days": 33,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The buyer has formally rejected the load and will not take it into stock. No one reset or switched off the temperature recorder between origin and destination. The salvage sale of the first batch of affected cartons has been completed. File checked against the booking.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 13139,
+"gap_days": 40,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "All handling between collection and delivery was carried out by our own staff. The recording begins again from zero partway along the route because the unit was restarted. Photos are on the shared drive. The receiver would not accept the shipment, and it was returned to the sender.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 11025,
+"gap_days": 3,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. Called back, no answer first time. During transit the cargo was transferred to a different company's vehicle.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 810,
+"gap_days": 27,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Only one company, the contracted carrier, had the goods from loading to delivery. Copy of the CMR attached. The receiver confirms that it accepted the delivery and kept the goods. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 15242,
+"gap_days": 1,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Every damaged case is still on site and unsold, awaiting your instructions. The records show that a second carrier took custody of the goods before final delivery. All cartons were received and booked in by the consignee without rejection. Weather was fine all day.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4000,
+"gap_days": 35,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. File checked against the booking. The records show that a second carrier took custody of the goods before final delivery. The receiver would not accept the shipment, and it was returned to the sender.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#8",
+"fields": {
+"declared_value": 10000,
+"pallets": 7,
+"contract_months": 49,
+"lane": "rail",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 7292,
+"gap_days": 11,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The goods passed through the hands of an outside logistics provider en route. Called back, no answer first time. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. The damaged cartons are all being held in quarantine and have not been offered for sale. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 8520,
+"gap_days": 27,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. Copy of the CMR attached. The receiver would not accept the shipment, and it was returned to the sender.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 7098,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Every damaged case is still on site and unsold, awaiting your instructions. File checked against the booking. During transit the cargo was transferred to a different company's vehicle. All cartons were received and booked in by the consignee without rejection.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 5873,
+"gap_days": 1,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The receiver confirms that it accepted the delivery and kept the goods. All handling between collection and delivery was carried out by our own staff. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Weather was fine all day.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 8001,
+"gap_days": 28,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. There was no transfer to another haulier and no stop at an external warehouse. File checked against the booking.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 18759,
+"gap_days": 28,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. The damaged cartons are all being held in quarantine and have not been offered for sale. All handling between collection and delivery was carried out by our own staff. Device history lists a stop command followed by a new start command while the truck was between the two depots. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#9",
+"fields": {
+"declared_value": 67863,
+"pallets": 15,
+"contract_months": 7,
+"lane": "air",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 6932,
+"gap_days": 12,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Photos are on the shared drive. The full set of readings is available, and the unit was never rebooted during the trip. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. The records show that a second carrier took custody of the goods before final delivery. The claimant confirms that no part of the affected load has been resold.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 6480,
+"gap_days": 26,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "All cartons were received and booked in by the consignee without rejection. File checked against the booking. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 7228,
+"gap_days": 37,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "No buyer was found for the spoiled goods, and everything went to waste treatment. The driver admits to having reset the temperature recorder at a rest stop. All handling between collection and delivery was carried out by our own staff. The receiver confirms that it accepted the delivery and kept the goods. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 7999,
+"gap_days": 21,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The buyer agreed to take the goods despite their condition. Only one company, the contracted carrier, had the goods from loading to delivery. Weather was fine all day.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 7999,
+"gap_days": 17,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. The claimant confirms that no part of the affected load has been resold. There was no transfer to another haulier and no stop at an external warehouse. Copy of the CMR attached. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 19906,
+"gap_days": 25,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Copy of the CMR attached. An invoice shows that a number of the damaged cases were sold to a discount trader. During transit the cargo was transferred to a different company's vehicle.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#10",
+"fields": {
+"declared_value": 25000,
+"pallets": 12,
+"contract_months": 0,
+"lane": "rail",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 12452,
+"gap_days": 40,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "All cartons were received and booked in by the consignee without rejection. No one reset or switched off the temperature recorder between origin and destination. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Photos are on the shared drive. An independent cross-docking company reloaded the pallets midway through the journey.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 4809,
+"gap_days": 25,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Photos are on the shared drive. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. Device history lists a stop command followed by a new start command while the truck was between the two depots. The damaged cartons are all being held in quarantine and have not been offered for sale.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 17137,
+"gap_days": 17,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Every damaged case is still on site and unsold, awaiting your instructions. Weather was fine all day. The driver admits to having reset the temperature recorder at a rest stop.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 4000,
+"gap_days": 20,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "File checked against the booking. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. Device history lists a stop command followed by a new start command while the truck was between the two depots. Every damaged case is still on site and unsold, awaiting your instructions.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 4001,
+"gap_days": 19,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. The full set of readings is available, and the unit was never rebooted during the trip. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. An invoice shows that a number of the damaged cases were sold to a discount trader. All handling between collection and delivery was carried out by our own staff.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 2953,
+"gap_days": 22,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "An invoice shows that a number of the damaged cases were sold to a discount trader. There was no transfer to another haulier and no stop at an external warehouse. The driver admits to having reset the temperature recorder at a rest stop. Weather was fine all day. The load was accepted by the distribution centre, with a remark about temperature on the delivery note.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#11",
+"fields": {
+"declared_value": 11952,
+"pallets": 27,
+"contract_months": 14,
+"lane": "air",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "call",
+"amount": 16380,
+"gap_days": 18,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Contact person is on leave until Monday. The logger was started once at loading and stopped once at delivery. No buyer was found for the spoiled goods, and everything went to waste treatment. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. An independent cross-docking company reloaded the pallets midway through the journey.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15970,
+"gap_days": 37,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The salvage sale of the first batch of affected cartons has been completed. An independent cross-docking company reloaded the pallets midway through the journey. The recording begins again from zero partway along the route because the unit was restarted. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 19125,
+"gap_days": 15,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. During transit the cargo was transferred to a different company's vehicle. Contact person is on leave until Monday. The receiver confirms that it accepted the delivery and kept the goods.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 8030,
+"gap_days": 8,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The salvage sale of the first batch of affected cartons has been completed. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. Weather was fine all day. An independent cross-docking company reloaded the pallets midway through the journey.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 3344,
+"gap_days": 26,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "There was no transfer to another haulier and no stop at an external warehouse. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 18162,
+"gap_days": 5,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Only one company, the contracted carrier, had the goods from loading to delivery. All cartons were received and booked in by the consignee without rejection. Called back, no answer first time.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 5,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#12",
+"fields": {
+"declared_value": 71916,
+"pallets": 36,
+"contract_months": 2,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "document",
+"amount": 19237,
+"gap_days": 22,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "An independent cross-docking company reloaded the pallets midway through the journey. Device history lists a stop command followed by a new start command while the truck was between the two depots. Every damaged case is still on site and unsold, awaiting your instructions. File checked against the booking.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15115,
+"gap_days": 25,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The receiver confirms that it accepted the delivery and kept the goods. The goods passed through the hands of an outside logistics provider en route. Called back, no answer first time. No one reset or switched off the temperature recorder between origin and destination.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 9407,
+"gap_days": 1,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Photos are on the shared drive. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. The claimant confirms that no part of the affected load has been resold. The receiver confirms that it accepted the delivery and kept the goods.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 8001,
+"gap_days": 19,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "No one reset or switched off the temperature recorder between origin and destination. During transit the cargo was transferred to a different company's vehicle. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 13051,
+"gap_days": 14,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Called back, no answer first time. The goods passed through the hands of an outside logistics provider en route. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 2258,
+"gap_days": 25,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. Every damaged case is still on site and unsold, awaiting your instructions. The buyer agreed to take the goods despite their condition.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#13",
+"fields": {
+"declared_value": 34148,
+"pallets": 17,
+"contract_months": 10,
+"lane": "sea",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 9870,
+"gap_days": 9,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. The records show that a second carrier took custody of the goods before final delivery. The buyer has formally rejected the load and will not take it into stock. Weather was fine all day.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 8127,
+"gap_days": 14,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. There was no transfer to another haulier and no stop at an external warehouse. The logger's event history shows no stop or start commands en route. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. The damaged cartons are all being held in quarantine and have not been offered for sale.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 1500,
+"gap_days": 9,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The logger's event history shows no stop or start commands en route. The goods passed through the hands of an outside logistics provider en route. All cartons were received and booked in by the consignee without rejection. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 8000,
+"gap_days": 4,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The records show that a second carrier took custody of the goods before final delivery. Photos are on the shared drive.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 8000,
+"gap_days": 5,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The claimant confirms that no part of the affected load has been resold. The records show that a second carrier took custody of the goods before final delivery. Photos are on the shared drive. Device history lists a stop command followed by a new start command while the truck was between the two depots.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 17665,
+"gap_days": 10,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Weather was fine all day. An independent cross-docking company reloaded the pallets midway through the journey. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage. The logger was started once at loading and stopped once at delivery.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"late notice",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#14",
+"fields": {
+"declared_value": 10000,
+"pallets": 6,
+"contract_months": 20,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 9353,
+"gap_days": 24,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Weather was fine all day. Every damaged case is still on site and unsold, awaiting your instructions. The records show that a second carrier took custody of the goods before final delivery. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. The buyer agreed to take the goods despite their condition.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 17497,
+"gap_days": 16,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The logger was started once at loading and stopped once at delivery. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. All handling between collection and delivery was carried out by our own staff. Copy of the CMR attached. The salvage sale of the first batch of affected cartons has been completed.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 5751,
+"gap_days": 9,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Weather was fine all day. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. During transit the cargo was transferred to a different company's vehicle. The receiver confirms that it accepted the delivery and kept the goods.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 6481,
+"gap_days": 36,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "All cartons were received and booked in by the consignee without rejection. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Called back, no answer first time.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 1499,
+"gap_days": 19,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. All handling between collection and delivery was carried out by our own staff. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. An invoice shows that a number of the damaged cases were sold to a discount trader.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 15365,
+"gap_days": 2,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. Called back, no answer first time. The claimant confirms that no part of the affected load has been resold.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 6,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#15",
+"fields": {
+"declared_value": 40001,
+"pallets": 3,
+"contract_months": 50,
+"lane": "air",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 14447,
+"gap_days": 28,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The logger's event history shows no stop or start commands en route. Weather was fine all day. The records show that a second carrier took custody of the goods before final delivery. The salvage sale of the first batch of affected cartons has been completed.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 17207,
+"gap_days": 12,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Weather was fine all day. Every damaged case is still on site and unsold, awaiting your instructions. The load was accepted by the distribution centre, with a remark about temperature on the delivery note.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 14906,
+"gap_days": 25,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Weather was fine all day. The records show that a second carrier took custody of the goods before final delivery. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. No buyer was found for the spoiled goods, and everything went to waste treatment. All cartons were received and booked in by the consignee without rejection.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 2551,
+"gap_days": 21,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The salvage sale of the first batch of affected cartons has been completed. File checked against the booking.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 1199,
+"gap_days": 23,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The logger's event history shows no stop or start commands en route. There was no transfer to another haulier and no stop at an external warehouse. No buyer was found for the spoiled goods, and everything went to waste treatment. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. Photos are on the shared drive.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 5628,
+"gap_days": 14,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "During transit the cargo was transferred to a different company's vehicle. Called back, no answer first time. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. The damaged cartons are all being held in quarantine and have not been offered for sale. The logger's event history shows no stop or start commands en route.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"late notice",
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#16",
+"fields": {
+"declared_value": 9999,
+"pallets": 24,
+"contract_months": 57,
+"lane": "road",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 18490,
+"gap_days": 34,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Paperwork came in one bundle. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. An invoice shows that a number of the damaged cases were sold to a discount trader.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 14732,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The load was accepted by the distribution centre, with a remark about temperature on the delivery note. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 8000,
+"gap_days": 34,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "An independent cross-docking company reloaded the pallets midway through the journey. Device history lists a stop command followed by a new start command while the truck was between the two depots. Contact person is on leave until Monday. The buyer has formally rejected the load and will not take it into stock. The damaged cartons are all being held in quarantine and have not been offered for sale.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 4225,
+"gap_days": 31,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "All handling between collection and delivery was carried out by our own staff. Dock was busy, sorry for the short note. The buyer agreed to take the goods despite their condition. No one reset or switched off the temperature recorder between origin and destination. No buyer was found for the spoiled goods, and everything went to waste treatment.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 3111,
+"gap_days": 16,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. All cartons were received and booked in by the consignee without rejection. An invoice shows that a number of the damaged cases were sold to a discount trader. The logger was started once at loading and stopped once at delivery.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 19237,
+"gap_days": 31,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. The logger's event history shows no stop or start commands en route. The damaged cartons are all being held in quarantine and have not been offered for sale. The buyer agreed to take the goods despite their condition.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"late notice",
+"repeat claimant",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#17",
+"fields": {
+"declared_value": 60000,
+"pallets": 28,
+"contract_months": 26,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "document",
+"amount": 8215,
+"gap_days": 21,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The receiver confirms that it accepted the delivery and kept the goods. The driver admits to having reset the temperature recorder at a rest stop. The goods passed through the hands of an outside logistics provider en route. Paperwork came in one bundle. The salvage sale of the first batch of affected cartons has been completed.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 3373,
+"gap_days": 35,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Weather was fine all day. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 11689,
+"gap_days": 17,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Weather was fine all day. All cartons were received and booked in by the consignee without rejection. No one reset or switched off the temperature recorder between origin and destination. An invoice shows that a number of the damaged cases were sold to a discount trader. The records show that a second carrier took custody of the goods before final delivery.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 4000,
+"gap_days": 29,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Dock was busy, sorry for the short note. The goods passed through the hands of an outside logistics provider en route. The salvage sale of the first batch of affected cartons has been completed. Device history lists a stop command followed by a new start command while the truck was between the two depots.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 10937,
+"gap_days": 36,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "There was no transfer to another haulier and no stop at an external warehouse. Weather was fine all day. The claimant has resold some of the temperature-damaged meat to a pet food manufacturer.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 5716,
+"gap_days": 25,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The damaged cartons are all being held in quarantine and have not been offered for sale. During transit the cargo was transferred to a different company's vehicle. Weather was fine all day. The driver admits to having reset the temperature recorder at a rest stop.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#18",
+"fields": {
+"declared_value": 20814,
+"pallets": 4,
+"contract_months": 5,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 3002,
+"gap_days": 33,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 16601,
+"gap_days": 34,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. An invoice shows that a number of the damaged cases were sold to a discount trader. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 3959,
+"gap_days": 35,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Called back, no answer first time. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 19464,
+"gap_days": 33,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "No buyer was found for the spoiled goods, and everything went to waste treatment. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. The driver admits to having reset the temperature recorder at a rest stop. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 12349,
+"gap_days": 25,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "There was no transfer to another haulier and no stop at an external warehouse. Half of the affected cheese has been purchased by a processing plant; the remainder is still in storage. Called back, no answer first time.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 16457,
+"gap_days": 33,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. During transit the cargo was transferred to a different company's vehicle. The salvage sale of the first batch of affected cartons has been completed. The logger's event history shows no stop or start commands en route. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 6,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"capped",
+"late notice",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#19",
+"fields": {
+"declared_value": 5827,
+"pallets": 11,
+"contract_months": 31,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 1500,
+"gap_days": 4,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. The buyer agreed to take the goods despite their condition. The goods passed through the hands of an outside logistics provider en route. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 15012,
+"gap_days": 22,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The logger was started once at loading and stopped once at delivery. Photos are on the shared drive. During transit the cargo was transferred to a different company's vehicle.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 1986,
+"gap_days": 9,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Device history lists a stop command followed by a new start command while the truck was between the two depots. The receiver confirms that it accepted the delivery and kept the goods. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 7564,
+"gap_days": 22,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The claimant has resold some of the temperature-damaged meat to a pet food manufacturer. Copy of the CMR attached.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 8941,
+"gap_days": 5,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The buyer agreed to take the goods despite their condition. The claimant confirms that no part of the affected load has been resold. The recording begins again from zero partway along the route because the unit was restarted. All handling between collection and delivery was carried out by our own staff. Weather was fine all day.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 14204,
+"gap_days": 32,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Dock was busy, sorry for the short note. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. The carrier confirms that no outside firm was involved in transport or storage en route.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"repeat claimant"
+]
+}
+}
+],
+"practice": [
+{
+"id": "coldchain-memory-2-1#0",
+"fields": {
+"declared_value": 38506,
+"pallets": 20,
+"contract_months": 52,
+"lane": "rail",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "report",
+"amount": 17752,
+"gap_days": 0,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Part of the damaged consignment has already been sold to a salvage buyer. File checked against the booking. The temperature logger was restarted while the goods were in transit. An external cold store operator handled and stored the pallets between the two legs of the journey.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 5742,
+"gap_days": 2,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The customer signed for all pallets and placed them in stock. Copy of the CMR attached. A portion of the damaged stock was disposed of by sale, and the buyer has collected it. Another haulage company carried the goods for part of the route. The temperature logger was restarted while the goods were in transit.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 5400,
+"gap_days": 25,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "We have not disposed of any of the affected stock by sale. The carrier subcontracted the final leg to a separate transport firm. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 9750,
+"gap_days": 15,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. The device manufacturer found no evidence of a restart while the goods were in transit. Our own driver and vehicle carried the consignment from door to door. The receiver rejected the entire shipment at the dock.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 10849,
+"gap_days": 23,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The consignment was handed over to a subcontractor at the border. We have not disposed of any of the affected stock by sale. The customer declined to take delivery and sent the truck away fully loaded. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 9711,
+"gap_days": 34,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "All of the affected pallets remain in our cold store, and no salvage sale has taken place. The receiver rejected the entire shipment at the dock. The logger was switched off and on again during the trip, creating a second recording. Another haulage company carried the goods for part of the route. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 3,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 6,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 7,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#1",
+"fields": {
+"declared_value": 40001,
+"pallets": 25,
+"contract_months": 5,
+"lane": "road",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 9925,
+"gap_days": 6,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 5276,
+"gap_days": 22,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The consignee took delivery of the entire shipment and did not reject any part of it. The manufacturer's analysis confirms a manual restart of the recording device en route. Another haulage company carried the goods for part of the route. Called back, no answer first time. A portion of the damaged stock was disposed of by sale, and the buyer has collected it.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 14357,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The carrier subcontracted the final leg to a separate transport firm. Contact person is on leave until Monday. Part of the damaged consignment has already been sold to a salvage buyer.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 10408,
+"gap_days": 2,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "No other company handled the goods at any stage of the journey. Paperwork came in one bundle. At no point did the receiver refuse the consignment. The logger was switched off and on again during the trip, creating a second recording.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 642,
+"gap_days": 16,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The shipment was not subcontracted to anyone. Dock was busy, sorry for the short note. Several pallets of the affected goods were sold on at a reduced price last week. The temperature logger was restarted while the goods were in transit. The receiver rejected the entire shipment at the dock.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 17304,
+"gap_days": 23,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The consignment was handed over to a subcontractor at the border. The temperature logger was restarted while the goods were in transit. At no point did the receiver refuse the consignment. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+},
+{
+"at": "LIABILITY",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": [
+"late notice"
+]
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#2",
+"fields": {
+"declared_value": 3310,
+"pallets": 20,
+"contract_months": 36,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 2318,
+"gap_days": 26,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Part of the damaged consignment has already been sold to a salvage buyer. The customer declined to take delivery and sent the truck away fully loaded. Another haulage company carried the goods for part of the route. Copy of the CMR attached.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 18515,
+"gap_days": 3,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The manufacturer's analysis confirms a manual restart of the recording device en route. Dock was busy, sorry for the short note. We confirm that some of the spoiled fruit has been sold to a juice processor. The receiver rejected the entire shipment at the dock.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 6077,
+"gap_days": 34,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The entire damaged consignment was destroyed, with nothing sold on. The manufacturer's analysis confirms a manual restart of the recording device en route. The customer signed for all pallets and placed them in stock. Photos are on the shared drive. An external cold store operator handled and stored the pallets between the two legs of the journey.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 9015,
+"gap_days": 37,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The recorder was not restarted at any time during the journey. All of the affected pallets remain in our cold store, and no salvage sale has taken place. Photos are on the shared drive. The goods stayed on the same trailer, in our sole custody, for the entire trip.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 16440,
+"gap_days": 4,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "File checked against the booking. We have not disposed of any of the affected stock by sale. Our own driver and vehicle carried the consignment from door to door.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4183,
+"gap_days": 19,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. The receiver rejected the entire shipment at the dock.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 6,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped",
+"late notice",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#3",
+"fields": {
+"declared_value": 76006,
+"pallets": 36,
+"contract_months": 35,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 732,
+"gap_days": 15,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "We confirm that some of the spoiled fruit has been sold to a juice processor. The consignee took delivery of the entire shipment and did not reject any part of it. Contact person is on leave until Monday. The temperature logger ran without interruption from loading to delivery. Another haulage company carried the goods for part of the route.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 10109,
+"gap_days": 11,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Paperwork came in one bundle. Our own driver and vehicle carried the consignment from door to door. The data file contains one continuous recording for the whole trip, with no reset.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 9632,
+"gap_days": 29,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "A portion of the damaged stock was disposed of by sale, and the buyer has collected it. File checked against the booking. The consignment was handed over to a subcontractor at the border.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 17885,
+"gap_days": 10,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The carrier subcontracted the final leg to a separate transport firm. The consignee refused to accept the goods. Part of the damaged consignment has already been sold to a salvage buyer. Weather was fine all day.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 8000,
+"gap_days": 26,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The logger was switched off and on again during the trip, creating a second recording. Another haulage company carried the goods for part of the route. Copy of the CMR attached. The receiver accepted the goods in full.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 12858,
+"gap_days": 1,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "All of the affected pallets remain in our cold store, and no salvage sale has taken place. Copy of the CMR attached. Another haulage company carried the goods for part of the route. The temperature logger ran without interruption from loading to delivery.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "ON HOLD",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#4",
+"fields": {
+"declared_value": 10000,
+"pallets": 4,
+"contract_months": 24,
+"lane": "road",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 13115,
+"gap_days": 21,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Contact person is on leave until Monday. The temperature logger ran without interruption from loading to delivery. The receiver accepted the goods in full. Part of the damaged consignment has already been sold to a salvage buyer.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 4202,
+"gap_days": 0,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The temperature logger ran without interruption from loading to delivery. Delivery was refused by the supermarket's distribution centre because of the condition of the cargo. The shipment was not subcontracted to anyone. Photos are on the shared drive. The entire damaged consignment was destroyed, with nothing sold on.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 1609,
+"gap_days": 21,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Delivery was refused by the supermarket's distribution centre because of the condition of the cargo. All of the affected pallets remain in our cold store, and no salvage sale has taken place. The data file shows that the recorder was reset halfway through the journey. File checked against the booking.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 9965,
+"gap_days": 7,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The customer signed for all pallets and placed them in stock. The data file shows that the recorder was reset halfway through the journey. The entire damaged consignment was destroyed, with nothing sold on. File checked against the booking.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 19526,
+"gap_days": 37,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Our own driver and vehicle carried the consignment from door to door. A portion of the damaged stock was disposed of by sale, and the buyer has collected it. The recorder was not restarted at any time during the journey. Copy of the CMR attached.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 17517,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Dock was busy, sorry for the short note. The recorder was not restarted at any time during the journey. The consignment was handed over to a subcontractor at the border. Part of the damaged consignment has already been sold to a salvage buyer. The customer declined to take delivery and sent the truck away fully loaded.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 3,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#5",
+"fields": {
+"declared_value": 5963,
+"pallets": 37,
+"contract_months": 36,
+"lane": "sea",
+"cover": "extended",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 5633,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Several pallets of the affected goods were sold on at a reduced price last week. The device manufacturer found no evidence of a restart while the goods were in transit. File checked against the booking. Another haulage company carried the goods for part of the route.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 6007,
+"gap_days": 31,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. The device manufacturer found no evidence of a restart while the goods were in transit. We confirm that some of the spoiled fruit has been sold to a juice processor. The consignee refused to accept the goods.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 6438,
+"gap_days": 7,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "An external cold store operator handled and stored the pallets between the two legs of the journey. File checked against the booking. The customer declined to take delivery and sent the truck away fully loaded.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 18123,
+"gap_days": 2,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The logger was switched off and on again during the trip, creating a second recording. The consignment was handed over to a subcontractor at the border. Several pallets of the affected goods were sold on at a reduced price last week. At no point did the receiver refuse the consignment. Copy of the CMR attached.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4302,
+"gap_days": 3,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Paperwork came in one bundle. The consignee refused to accept the goods. The logger was switched off and on again during the trip, creating a second recording. Our own driver and vehicle carried the consignment from door to door.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 11304,
+"gap_days": 13,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Several pallets of the affected goods were sold on at a reduced price last week. Copy of the CMR attached. The goods stayed on the same trailer, in our sole custody, for the entire trip.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 5,
+"move": {
+"to": "ON HOLD",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 3,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 5,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"late notice",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#6",
+"fields": {
+"declared_value": 52642,
+"pallets": 10,
+"contract_months": 33,
+"lane": "road",
+"cover": "extended",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 12001,
+"gap_days": 30,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Paperwork came in one bundle. The data file contains one continuous recording for the whole trip, with no reset. An external cold store operator handled and stored the pallets between the two legs of the journey. None of the damaged goods have been sold.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 15664,
+"gap_days": 10,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The temperature logger was restarted while the goods were in transit. Contact person is on leave until Monday. The consignment was handed over to a subcontractor at the border. The customer signed for all pallets and placed them in stock.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 9076,
+"gap_days": 24,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "The consignee refused to accept the goods. An external cold store operator handled and stored the pallets between the two legs of the journey. Paperwork came in one bundle. Several pallets of the affected goods were sold on at a reduced price last week.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 6003,
+"gap_days": 26,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "A portion of the damaged stock was disposed of by sale, and the buyer has collected it. No other company handled the goods at any stage of the journey. The temperature logger ran without interruption from loading to delivery. Called back, no answer first time. The consignee took delivery of the entire shipment and did not reject any part of it.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 8000,
+"gap_days": 4,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "No other company handled the goods at any stage of the journey. The logger was switched off and on again during the trip, creating a second recording. File checked against the booking. The receiver rejected the entire shipment at the dock. We confirm that some of the spoiled fruit has been sold to a juice processor.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 13024,
+"gap_days": 17,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "We have not disposed of any of the affected stock by sale. The data file shows that the recorder was reset halfway through the journey. File checked against the booking. The consignee refused to accept the goods. The carrier subcontracted the final leg to a separate transport firm.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 7,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"late notice",
+"logger gap",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#7",
+"fields": {
+"declared_value": 25000,
+"pallets": 40,
+"contract_months": 11,
+"lane": "rail",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 7999,
+"gap_days": 3,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Several pallets of the affected goods were sold on at a reduced price last week. The consignee took delivery of the entire shipment and did not reject any part of it. The device manufacturer found no evidence of a restart while the goods were in transit. Contact person is on leave until Monday.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 5438,
+"gap_days": 25,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "File checked against the booking. The customer declined to take delivery and sent the truck away fully loaded.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 240,
+"gap_days": 34,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "An external cold store operator handled and stored the pallets between the two legs of the journey. Several pallets of the affected goods were sold on at a reduced price last week. File checked against the booking.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 13319,
+"gap_days": 1,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The data file contains one continuous recording for the whole trip, with no reset. Copy of the CMR attached. We have not disposed of any of the affected stock by sale. The receiver accepted the goods in full.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 18380,
+"gap_days": 31,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The temperature logger ran without interruption from loading to delivery. At no point did the receiver refuse the consignment. The shipment was not subcontracted to anyone. File checked against the booking.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 8000,
+"gap_days": 19,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. The temperature logger ran without interruption from loading to delivery. Several pallets of the affected goods were sold on at a reduced price last week.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": [
+"repeat claimant"
+]
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 5,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 3,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "LIABILITY",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "LIABILITY",
+"marks": [
+"capped",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#8",
+"fields": {
+"declared_value": 45634,
+"pallets": 37,
+"contract_months": 2,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 7427,
+"gap_days": 22,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The receiver rejected the entire shipment at the dock. The carrier subcontracted the final leg to a separate transport firm. The data file shows that the recorder was reset halfway through the journey. All of the affected pallets remain in our cold store, and no salvage sale has taken place. Paperwork came in one bundle.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15348,
+"gap_days": 25,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "The temperature logger was restarted while the goods were in transit. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 8906,
+"gap_days": 12,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Contact person is on leave until Monday. The carrier subcontracted the final leg to a separate transport firm.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 10866,
+"gap_days": 31,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The customer declined to take delivery and sent the truck away fully loaded. The device manufacturer found no evidence of a restart while the goods were in transit. Dock was busy, sorry for the short note. No other company handled the goods at any stage of the journey. We confirm that some of the spoiled fruit has been sold to a juice processor.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 5095,
+"gap_days": 17,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Dock was busy, sorry for the short note. The goods stayed on the same trailer, in our sole custody, for the entire trip. At no point did the receiver refuse the consignment.",
+"src": {
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 9976,
+"gap_days": 25,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "All of the affected pallets remain in our cold store, and no salvage sale has taken place. The data file contains one continuous recording for the whole trip, with no reset. Paperwork came in one bundle. The receiver accepted the goods in full. An external cold store operator handled and stored the pallets between the two legs of the journey.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "false_clear",
+"third_party": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 4,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": [
+"capped"
+]
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 4,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 7,
+"move": {
+"to": "ON HOLD",
+"set": [
+"repeat claimant"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 3,
+"move": {
+"to": "INTAKE",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"late notice",
+"logger gap",
+"repeat claimant"
+]
+}
+},
+{
+"id": "coldchain-memory-2-1#9",
+"fields": {
+"declared_value": 61533,
+"pallets": 8,
+"contract_months": 27,
+"lane": "air",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 4001,
+"gap_days": 20,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "The data file shows that the recorder was reset halfway through the journey. The carrier subcontracted the final leg to a separate transport firm. The consignee refused to accept the goods. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 4762,
+"gap_days": 10,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "The consignee refused to accept the goods. The recorder was not restarted at any time during the journey. Several pallets of the affected goods were sold on at a reduced price last week. Dock was busy, sorry for the short note.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 4000,
+"gap_days": 11,
+"facts": {
+"logger_reset": true,
+"receiver_refused": true,
+"salvage_sold": true,
+"third_party": false
+},
+"note": "Part of the damaged consignment has already been sold to a salvage buyer. Contact person is on leave until Monday. Delivery was refused by the supermarket's distribution centre because of the condition of the cargo. The logger was switched off and on again during the trip, creating a second recording. The goods stayed on the same trailer, in our sole custody, for the entire trip.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "true_clear",
+"third_party": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 4696,
+"gap_days": 15,
+"facts": {
+"logger_reset": false,
+"receiver_refused": true,
+"salvage_sold": false,
+"third_party": true
+},
+"note": "Paperwork came in one bundle. The data file contains one continuous recording for the whole trip, with no reset. The receiver rejected the entire shipment at the dock. The carrier subcontracted the final leg to a separate transport firm.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"salvage_sold": "silent",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 12293,
+"gap_days": 15,
+"facts": {
+"logger_reset": false,
+"receiver_refused": false,
+"salvage_sold": true,
+"third_party": true
+},
+"note": "Part of the damaged consignment has already been sold to a salvage buyer. The device manufacturer found no evidence of a restart while the goods were in transit. At no point did the receiver refuse the consignment. Dock was busy, sorry for the short note. An external cold store operator handled and stored the pallets between the two legs of the journey.",
+"src": {
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "true_clear",
+"third_party": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 19144,
+"gap_days": 40,
+"facts": {
+"logger_reset": true,
+"receiver_refused": false,
+"salvage_sold": false,
+"third_party": false
+},
+"note": "Photos are on the shared drive. At no point did the receiver refuse the consignment. The temperature logger was restarted while the goods were in transit.",
+"src": {
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"salvage_sold": "silent",
+"third_party": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 7,
+"move": {
+"to": "LIABILITY",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "LIABILITY",
+"rule": 2,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 5,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"logger gap"
+]
+}
+}
+]
+}

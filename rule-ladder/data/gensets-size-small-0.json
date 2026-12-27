@@ -1,0 +1,3197 @@
+{
+"test": [
+{
+"id": "gensets-size-small-0#0",
+"fields": {
+"job_value": 21478,
+"units": 6,
+"site_km": 34,
+"customer": "film crew",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 1643,
+"run_hours": 10,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. Yard was busy, sorry for the short note. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2667,
+"run_hours": 173,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. A controller software update during the hire wiped the hour meter, which restarted from zero. Microbial growth was present throughout the fuel tank when the unit came back to the depot. Checked against the hire sheet.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2061,
+"run_hours": 73,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Inspection result: tank contents failed the cleanliness check because of mud and water. Job card attached. We checked whether the generator had been relocated, and it had not been.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#1",
+"fields": {
+"job_value": 14302,
+"units": 13,
+"site_km": 271,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 207,
+"run_hours": 69,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Keys are on the board. The remote monitoring data matches the hour meter exactly, so it was not tampered with.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 111,
+"run_hours": 111,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The seal on the hour meter was unbroken, and the reading is genuine. The generator was found at a farm across the county, not at the agreed building site. Job card attached.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2411,
+"run_hours": 38,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. The seal on the hour meter was unbroken, and the reading is genuine. The customer used the set at an unapproved address after taking it away from the agreed site. Yard was busy, sorry for the short note.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#2",
+"fields": {
+"job_value": 20227,
+"units": 6,
+"site_km": 150,
+"customer": "film crew",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 1960,
+"run_hours": 181,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "We confirmed that the running time display was wound back before the machine was returned. Because the electricity failed during the hire, the customer's concrete pour was ruined. Job card attached. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2520,
+"run_hours": 152,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The customer admitted that the hour counter had been cleared while they had the set. No stock, equipment or trade was lost through any failure of the electricity supply. The unit was used only at the address stated in the hire agreement. Yard was busy, sorry for the short note.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1871,
+"run_hours": 29,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The seal on the hour meter was unbroken, and the reading is genuine. Paint scratched on one corner, normal wear. Loss of power from our set spoiled a full batch of the customer's vaccines.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-size-small-0#3",
+"fields": {
+"job_value": 20612,
+"units": 13,
+"site_km": 330,
+"customer": "festival",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 2000,
+"run_hours": 33,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Paint scratched on one corner, normal wear. The unit was used only at the address stated in the hire agreement. The customer admitted that the hour counter had been cleared while they had the set.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3000,
+"run_hours": 79,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The seal on the hour meter was unbroken, and the reading is genuine. We checked for water in the fuel and there was none. Checked against the hire sheet. We asked the customer about losses from power failure and they said there were none.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4069,
+"run_hours": 103,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Job card attached. There is no evidence that the hour counter was altered while on hire. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#4",
+"fields": {
+"job_value": 1500,
+"units": 8,
+"site_km": 21,
+"customer": "hospital",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1270,
+"run_hours": 74,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Job card attached. A controller software update during the hire wiped the hour meter, which restarted from zero. Tracking data shows no movement away from the agreed site at any time.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4318,
+"run_hours": 87,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. The set stopped once, but the customer had no loss because their backup supply took over. There is no evidence that the hour counter was altered while on hire.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3917,
+"run_hours": 103,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. Paint scratched on one corner, normal wear. Because the electricity failed during the hire, the customer's concrete pour was ruined.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#5",
+"fields": {
+"job_value": 21566,
+"units": 16,
+"site_km": 210,
+"customer": "builder",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 5411,
+"run_hours": 84,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "We checked whether the generator had been relocated, and it had not been. Job card attached. The correct fuel was used throughout the hire and the tank came back clean. No stock, equipment or trade was lost through any failure of the electricity supply. The remote monitoring data matches the hour meter exactly, so it was not tampered with.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5744,
+"run_hours": 34,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "Photos are on the shared drive. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. Loss of power from our set spoiled a full batch of the customer's vaccines. The seal on the hour meter was unbroken, and the reading is genuine. We checked whether the generator had been relocated, and it had not been.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1066,
+"run_hours": 49,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "A controller software update during the hire wiped the hour meter, which restarted from zero. The customer used the set at an unapproved address after taking it away from the agreed site. The hirer reports no outages and no consequences to claim for. Our technician confirmed that the tank interior was spotless and the diesel was good. Photos are on the shared drive.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#6",
+"fields": {
+"job_value": 22308,
+"units": 7,
+"site_km": 19,
+"customer": "film crew",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 1928,
+"run_hours": 130,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The set stopped once, but the customer had no loss because their backup supply took over. A controller software update during the hire wiped the hour meter, which restarted from zero. Our technician confirmed that the tank interior was spotless and the diesel was good. The set remained chained in its original position until our driver collected it. Photos are on the shared drive.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1338,
+"run_hours": 39,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "A controller software update during the hire wiped the hour meter, which restarted from zero. The set stopped once, but the customer had no loss because their backup supply took over. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Called back, no answer first time. The customer's driver filled the tank with the wrong fuel, and we found it at collection.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2659,
+"run_hours": 17,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "During the hire the unit was transported to a location other than the contracted one. There is no evidence that the hour counter was altered while on hire. Job card attached. Inspection result: tank contents failed the cleanliness check because of mud and water.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#7",
+"fields": {
+"job_value": 23169,
+"units": 6,
+"site_km": 370,
+"customer": "builder",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 949,
+"run_hours": 8,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. We confirmed that the running time display was wound back before the machine was returned. Paint scratched on one corner, normal wear. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4741,
+"run_hours": 127,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The customer admitted that the hour counter had been cleared while they had the set. Called back, no answer first time. The unit was used only at the address stated in the hire agreement. Our technician confirmed that the tank interior was spotless and the diesel was good.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3794,
+"run_hours": 192,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Inspection result: tank contents failed the cleanliness check because of mud and water. Called back, no answer first time.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#8",
+"fields": {
+"job_value": 1978,
+"units": 12,
+"site_km": 61,
+"customer": "film crew",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 134,
+"run_hours": 14,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The unit was used only at the address stated in the hire agreement. The seal on the hour meter was unbroken, and the reading is genuine. Job card attached. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. We checked for water in the fuel and there was none.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2061,
+"run_hours": 10,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Photos are on the shared drive. The generator was found at a farm across the county, not at the agreed building site. There is no evidence that the hour counter was altered while on hire. The laboratory found the tank sample to be within specification in every respect.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 739,
+"run_hours": 139,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Microbial growth was present throughout the fuel tank when the unit came back to the depot. Job card attached.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#9",
+"fields": {
+"job_value": 1499,
+"units": 15,
+"site_km": 7,
+"customer": "builder",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 249,
+"run_hours": 84,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. The hirer reports no outages and no consequences to claim for. We confirmed that the running time display was wound back before the machine was returned.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 632,
+"run_hours": 194,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The remote monitoring data matches the hour meter exactly, so it was not tampered with. Job card attached. Tracking data shows no movement away from the agreed site at any time.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4160,
+"run_hours": 189,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Checked against the hire sheet. Our technician confirmed that the tank interior was spotless and the diesel was good.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#10",
+"fields": {
+"job_value": 16000,
+"units": 5,
+"site_km": 251,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 133,
+"run_hours": 119,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Contact person is on leave until Monday. The customer used the set at an unapproved address after taking it away from the agreed site.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3819,
+"run_hours": 70,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Checked against the hire sheet.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 249,
+"run_hours": 61,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The unit was used only at the address stated in the hire agreement. Keys are on the board.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#11",
+"fields": {
+"job_value": 4193,
+"units": 8,
+"site_km": 214,
+"customer": "festival",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 792,
+"run_hours": 36,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The set stopped once, but the customer had no loss because their backup supply took over. Checked against the hire sheet.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 1327,
+"run_hours": 163,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. Paint scratched on one corner, normal wear. The customer had to close the shop and lost trade when the generator went down. We checked whether the generator had been relocated, and it had not been. We confirmed that the running time display was wound back before the machine was returned.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2328,
+"run_hours": 80,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "A controller software update during the hire wiped the hour meter, which restarted from zero. The customer had to close the shop and lost trade when the generator went down. Called back, no answer first time.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-size-small-0#12",
+"fields": {
+"job_value": 4508,
+"units": 15,
+"site_km": 29,
+"customer": "builder",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 5908,
+"run_hours": 22,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "We checked whether the generator had been relocated, and it had not been. During the hire a new hour counter was installed, so the old reading no longer continues. Because the electricity failed during the hire, the customer's concrete pour was ruined. Contact person is on leave until Monday.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 3501,
+"run_hours": 186,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The customer admitted that the hour counter had been cleared while they had the set. The hirer reports no outages and no consequences to claim for. Keys are on the board.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3027,
+"run_hours": 88,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The set remained chained in its original position until our driver collected it. Yard was busy, sorry for the short note. The hirer reports no outages and no consequences to claim for.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#13",
+"fields": {
+"job_value": 6730,
+"units": 10,
+"site_km": 150,
+"customer": "builder",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 901,
+"run_hours": 10,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. Called back, no answer first time. The customer used the set at an unapproved address after taking it away from the agreed site. The remote monitoring data matches the hour meter exactly, so it was not tampered with.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4504,
+"run_hours": 70,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. We checked for water in the fuel and there was none. Checked against the hire sheet. The set stopped once, but the customer had no loss because their backup supply took over. We confirmed that the running time display was wound back before the machine was returned.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4858,
+"run_hours": 9,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "The customer's driver filled the tank with the wrong fuel, and we found it at collection. Called back, no answer first time. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. We confirmed that the running time display was wound back before the machine was returned. The generator was found at a farm across the county, not at the agreed building site.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#14",
+"fields": {
+"job_value": 16241,
+"units": 4,
+"site_km": 7,
+"customer": "festival",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3201,
+"run_hours": 79,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "The hour meter ran continuously and was never set back. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. No stock, equipment or trade was lost through any failure of the electricity supply. We checked whether the generator had been relocated, and it had not been. Job card attached.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 241,
+"run_hours": 127,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Keys are on the board. Inspection result: tank contents failed the cleanliness check because of mud and water. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5205,
+"run_hours": 3,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "During the hire a new hour counter was installed, so the old reading no longer continues. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil. Job card attached.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": []
+}
+},
+{
+"id": "gensets-size-small-0#15",
+"fields": {
+"job_value": 22129,
+"units": 8,
+"site_km": 251,
+"customer": "festival",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 2854,
+"run_hours": 32,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The customer admitted that the hour counter had been cleared while they had the set. We checked for water in the fuel and there was none. The generator was found at a farm across the county, not at the agreed building site. Yard was busy, sorry for the short note.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2911,
+"run_hours": 120,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. The customer used the set at an unapproved address after taking it away from the agreed site. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Our technician confirmed that the tank interior was spotless and the diesel was good. The remote monitoring data matches the hour meter exactly, so it was not tampered with.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3150,
+"run_hours": 108,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. The customer had to close the shop and lost trade when the generator went down. During the hire a new hour counter was installed, so the old reading no longer continues. Photos are on the shared drive.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#16",
+"fields": {
+"job_value": 21123,
+"units": 13,
+"site_km": 12,
+"customer": "hospital",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 3168,
+"run_hours": 72,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. Checked against the hire sheet. The generator was found at a farm across the county, not at the agreed building site. We confirmed that the running time display was wound back before the machine was returned.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3461,
+"run_hours": 19,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The correct fuel was used throughout the hire and the tank came back clean. The set remained chained in its original position until our driver collected it. Called back, no answer first time. The seal on the hour meter was unbroken, and the reading is genuine.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5217,
+"run_hours": 187,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Inspection result: tank contents failed the cleanliness check because of mud and water. Photos are on the shared drive.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#17",
+"fields": {
+"job_value": 4305,
+"units": 6,
+"site_km": 145,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 1312,
+"run_hours": 75,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "Because the electricity failed during the hire, the customer's concrete pour was ruined. We confirmed that the running time display was wound back before the machine was returned. The customer used the set at an unapproved address after taking it away from the agreed site. Called back, no answer first time.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 1059,
+"run_hours": 26,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. Tracking data shows no movement away from the agreed site at any time. Keys are on the board. During the hire a new hour counter was installed, so the old reading no longer continues. The laboratory report confirms that the fuel left in the tank was not diesel but heating oil.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1999,
+"run_hours": 107,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. The generator was found at a farm across the county, not at the agreed building site. Yard was busy, sorry for the short note.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-size-small-0#18",
+"fields": {
+"job_value": 9071,
+"units": 11,
+"site_km": 263,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4495,
+"run_hours": 81,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "During the hire a new hour counter was installed, so the old reading no longer continues. The set remained chained in its original position until our driver collected it. No stock, equipment or trade was lost through any failure of the electricity supply. Called back, no answer first time.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5654,
+"run_hours": 7,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The correct fuel was used throughout the hire and the tank came back clean. The customer admitted that the hour counter had been cleared while they had the set. Job card attached. Because the electricity failed during the hire, the customer's concrete pour was ruined.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2626,
+"run_hours": 39,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. Photos are on the shared drive. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#19",
+"fields": {
+"job_value": 17423,
+"units": 4,
+"site_km": 105,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 4224,
+"run_hours": 120,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. We checked for water in the fuel and there was none. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. The seal on the hour meter was unbroken, and the reading is genuine. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2925,
+"run_hours": 139,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Yard was busy, sorry for the short note. Tracking data shows no movement away from the agreed site at any time. Microbial growth was present throughout the fuel tank when the unit came back to the depot.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5415,
+"run_hours": 63,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "The customer's driver filled the tank with the wrong fuel, and we found it at collection. Paint scratched on one corner, normal wear.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+}
+],
+"practice": [
+{
+"id": "gensets-size-small-0#0",
+"fields": {
+"job_value": 16001,
+"units": 3,
+"site_km": 233,
+"customer": "builder",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 4759,
+"run_hours": 121,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "There was no power cut at any time during the hire. The hirer admitted moving the machine to their other project without our permission. Yard was busy, sorry for the short note.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 1048,
+"run_hours": 143,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "The fuel sample taken from the tank contained water and a thick layer of sediment. The hour meter reading at return is lower than the reading recorded at delivery. The customer confirmed that the short outage did not cause them any damage or cost. Paint scratched on one corner, normal wear.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5756,
+"run_hours": 184,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. The fuel in the tank was tested on return and found to be clean diesel. Power was supplied continuously, and nothing of the customer's was affected. The hour meter was not reset or replaced at any time during the hire.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#1",
+"fields": {
+"job_value": 17549,
+"units": 3,
+"site_km": 5,
+"customer": "film crew",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 3580,
+"run_hours": 88,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Called back, no answer first time. The hirer admitted moving the machine to their other project without our permission. No contamination of any kind was found in the generator's fuel tank. The generator ran without interruption and the customer suffered no loss.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3501,
+"run_hours": 121,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "A power cut while the set was on hire forced the customer to cancel a paid event. Photos are on the shared drive. On return inspection we found contaminated diesel in the generator's tank. We checked the controller log and found no change to the running hours counter.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 64,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "Job card attached. The customer relocated the generator to a different site from the one in the contract. The customer confirmed that the short outage did not cause them any damage or cost.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#2",
+"fields": {
+"job_value": 4999,
+"units": 12,
+"site_km": 297,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 1851,
+"run_hours": 41,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "Called back, no answer first time. The customer relocated the generator to a different site from the one in the contract. The hirer's servers were damaged because the power supply dropped out during the hire. Petrol had been put into the diesel tank and was still there when we collected the set. The hour meter reading at return is lower than the reading recorded at delivery.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4656,
+"run_hours": 39,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The hour meter reading at return is lower than the reading recorded at delivery. The generator stayed at the agreed site for the whole hire. Paint scratched on one corner, normal wear.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2629,
+"run_hours": 12,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The meter reading at return follows on correctly from the reading at delivery. The fuel in the tank was tested on return and found to be clean diesel. Called back, no answer first time. The customer confirmed that the short outage did not cause them any damage or cost.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-size-small-0#3",
+"fields": {
+"job_value": 13822,
+"units": 16,
+"site_km": 75,
+"customer": "builder",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 3570,
+"run_hours": 10,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. Paint scratched on one corner, normal wear. The hour meter reading at return is lower than the reading recorded at delivery. Fuel sample passed all checks: no water, no sediment, right fuel type. The customer confirmed that the short outage did not cause them any damage or cost.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3410,
+"run_hours": 81,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "The meter reading at return follows on correctly from the reading at delivery. Petrol had been put into the diesel tank and was still there when we collected the set. The customer relocated the generator to a different site from the one in the contract. Called back, no answer first time. A power cut while the set was on hire forced the customer to cancel a paid event.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5870,
+"run_hours": 112,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The generator failed during the hire and the customer lost all the food in their cold store. Job card attached.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#4",
+"fields": {
+"job_value": 7659,
+"units": 10,
+"site_km": 325,
+"customer": "hospital",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3255,
+"run_hours": 46,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. The hirer's servers were damaged because the power supply dropped out during the hire. Contact person is on leave until Monday. No contamination of any kind was found in the generator's fuel tank.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3772,
+"run_hours": 89,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The hour meter was reset to zero while the generator was on hire. The customer confirmed that the short outage did not cause them any damage or cost. Contact person is on leave until Monday. We collected the set from the same address where it was delivered, and it never left.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2569,
+"run_hours": 36,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "We collected the set from the same address where it was delivered, and it never left. The hour meter was replaced with a new one partway through the hire period. The hirer's servers were damaged because the power supply dropped out during the hire. Checked against the hire sheet.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#5",
+"fields": {
+"job_value": 13209,
+"units": 3,
+"site_km": 285,
+"customer": "festival",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3419,
+"run_hours": 80,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. Job card attached.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4587,
+"run_hours": 80,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "The generator failed during the hire and the customer lost all the food in their cold store. The meter reading at return follows on correctly from the reading at delivery. Keys are on the board. On return inspection we found contaminated diesel in the generator's tank.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3500,
+"run_hours": 36,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "Paint scratched on one corner, normal wear. The generator stayed at the agreed site for the whole hire. A power cut while the set was on hire forced the customer to cancel a paid event.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#6",
+"fields": {
+"job_value": 21217,
+"units": 15,
+"site_km": 3,
+"customer": "festival",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 1922,
+"run_hours": 75,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Keys are on the board. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. The hour meter was replaced with a new one partway through the hire period.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 524,
+"run_hours": 10,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Petrol had been put into the diesel tank and was still there when we collected the set. Job card attached.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4938,
+"run_hours": 66,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The hour meter was replaced with a new one partway through the hire period. Job card attached.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#7",
+"fields": {
+"job_value": 9000,
+"units": 4,
+"site_km": 225,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 5792,
+"run_hours": 102,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. Contact person is on leave until Monday. A power cut while the set was on hire forced the customer to cancel a paid event. The controller log shows that the running hours counter was set back during the rental.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2267,
+"run_hours": 162,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "The hour meter reading at return is lower than the reading recorded at delivery. The fuel sample taken from the tank contained water and a thick layer of sediment. Keys are on the board. GPS tracking shows the generator was taken to a second site not named in the agreement.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5928,
+"run_hours": 87,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The original hour meter is still fitted, sealed and working properly. Keys are on the board. The customer confirmed that the short outage did not cause them any damage or cost. No contamination of any kind was found in the generator's fuel tank.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-size-small-0#8",
+"fields": {
+"job_value": 7163,
+"units": 10,
+"site_km": 72,
+"customer": "builder",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 5587,
+"run_hours": 86,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": false
+},
+"note": "Keys are on the board. The hour meter was not reset or replaced at any time during the hire. The customer suffered a production loss when the generator stopped supplying power.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4173,
+"run_hours": 156,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": false
+},
+"note": "The hour meter was not reset or replaced at any time during the hire. Called back, no answer first time. The tank was inspected at collection and contained only the correct grade of fuel.",
+"src": {
+"meter_reset": "false_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"tank_dirty": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4269,
+"run_hours": 18,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Photos are on the shared drive. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. The hour meter was replaced with a new one partway through the hire period. The generator ran without interruption and the customer suffered no loss. We collected the set from another address because the hirer had transferred it there.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-size-small-0#9",
+"fields": {
+"job_value": 18814,
+"units": 8,
+"site_km": 6,
+"customer": "hospital",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 330,
+"run_hours": 70,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"tank_dirty": true
+},
+"note": "Photos are on the shared drive. There was no power cut at any time during the hire. The fuel sample taken from the tank contained water and a thick layer of sediment.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 901,
+"run_hours": 195,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "The hirer admitted moving the machine to their other project without our permission. A power cut while the set was on hire forced the customer to cancel a paid event. Our technician drained the tank and confirmed the fuel was heavily polluted with rust and sand. Called back, no answer first time.",
+"src": {
+"meter_reset": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5807,
+"run_hours": 24,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"tank_dirty": true
+},
+"note": "The fuel sample taken from the tank contained water and a thick layer of sediment. The hour meter was reset to zero while the generator was on hire. The hirer's servers were damaged because the power supply dropped out during the hire. Keys are on the board.",
+"src": {
+"meter_reset": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"tank_dirty": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"meter doubt"
+]
+}
+}
+]
+}

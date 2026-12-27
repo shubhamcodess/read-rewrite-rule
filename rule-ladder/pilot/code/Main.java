@@ -1,0 +1,3 @@
+import java.util.*; import java.io.*;
+public class Main { public static void main(String[] a) throws Exception { BufferedReader r=new BufferedReader(new InputStreamReader(System.in,"UTF-8")); String l; Map<String,Object> f=null; List<Map<String,Object>> ev=null; StringBuilder o=new StringBuilder();
+ while((l=r.readLine())!=null){ if(l.equals("END")){ o.append(Rules.run(f,ev)).append("\n"); continue; } String[] p=l.split("\t"); Map<String,Object> m=new HashMap<>(); for(int i=1;i<p.length;i++){ String[] kv=p[i].split("=",3); m.put(kv[0], kv[1].equals("i")?(Object)Integer.valueOf(kv[2]):kv[1].equals("b")?(Object)Boolean.valueOf(kv[2]):kv[2]); } if(p[0].equals("F")){f=m;ev=new ArrayList<>();} else ev.add(m);} System.out.print(o);} }

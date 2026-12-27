@@ -1,0 +1,4571 @@
+{
+"test": [
+{
+"id": "gensets-text-fields-0#0",
+"fields": {
+"job_value": 23013,
+"units": 12,
+"site_km": 12,
+"customer": "film crew",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3457,
+"run_hours": 11,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 5971,
+"run_hours": 18,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 604,
+"run_hours": 130,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 5778,
+"run_hours": 198,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 5164,
+"run_hours": 173,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 1993,
+"run_hours": 83,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#1",
+"fields": {
+"job_value": 12437,
+"units": 13,
+"site_km": 5,
+"customer": "hospital",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4708,
+"run_hours": 89,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 250,
+"run_hours": 174,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 601,
+"run_hours": 170,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 639,
+"run_hours": 41,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 3499,
+"run_hours": 23,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 3499,
+"run_hours": 157,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#2",
+"fields": {
+"job_value": 20617,
+"units": 4,
+"site_km": 389,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 2115,
+"run_hours": 25,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 900,
+"run_hours": 2,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2649,
+"run_hours": 104,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 4394,
+"run_hours": 22,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 5464,
+"run_hours": 110,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 3166,
+"run_hours": 122,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#3",
+"fields": {
+"job_value": 16000,
+"units": 8,
+"site_km": 151,
+"customer": "builder",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3733,
+"run_hours": 81,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 2719,
+"run_hours": 58,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 4020,
+"run_hours": 29,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 5512,
+"run_hours": 61,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 4754,
+"run_hours": 45,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2826,
+"run_hours": 79,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#4",
+"fields": {
+"job_value": 18851,
+"units": 15,
+"site_km": 357,
+"customer": "builder",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 4251,
+"run_hours": 66,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 4372,
+"run_hours": 131,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 4272,
+"run_hours": 18,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 687,
+"run_hours": 104,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 4266,
+"run_hours": 40,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 5838,
+"run_hours": 132,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 7,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"deposit kept",
+"disputed"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#5",
+"fields": {
+"job_value": 12189,
+"units": 11,
+"site_km": 132,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 900,
+"run_hours": 196,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 4618,
+"run_hours": 34,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 5527,
+"run_hours": 13,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2266,
+"run_hours": 28,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 1968,
+"run_hours": 10,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 3090,
+"run_hours": 41,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#6",
+"fields": {
+"job_value": 19101,
+"units": 4,
+"site_km": 313,
+"customer": "builder",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3525,
+"run_hours": 43,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 2737,
+"run_hours": 40,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 3267,
+"run_hours": 78,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 899,
+"run_hours": 136,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 413,
+"run_hours": 120,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2524,
+"run_hours": 127,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#7",
+"fields": {
+"job_value": 20992,
+"units": 14,
+"site_km": 81,
+"customer": "hospital",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 135,
+"run_hours": 22,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 3524,
+"run_hours": 119,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 4021,
+"run_hours": 144,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 3257,
+"run_hours": 30,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 900,
+"run_hours": 52,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 76,
+"run_hours": 153,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"deposit kept",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#8",
+"fields": {
+"job_value": 8396,
+"units": 4,
+"site_km": 256,
+"customer": "builder",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3426,
+"run_hours": 161,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 1860,
+"run_hours": 20,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 5241,
+"run_hours": 90,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 249,
+"run_hours": 177,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 2659,
+"run_hours": 66,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 4912,
+"run_hours": 109,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#9",
+"fields": {
+"job_value": 929,
+"units": 15,
+"site_km": 65,
+"customer": "builder",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 2000,
+"run_hours": 64,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 3560,
+"run_hours": 38,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 4845,
+"run_hours": 37,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 791,
+"run_hours": 160,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 81,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 1468,
+"run_hours": 25,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#10",
+"fields": {
+"job_value": 16354,
+"units": 2,
+"site_km": 80,
+"customer": "festival",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 4019,
+"run_hours": 168,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 5491,
+"run_hours": 130,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 1234,
+"run_hours": 12,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 3499,
+"run_hours": 36,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 898,
+"run_hours": 134,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 819,
+"run_hours": 159,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"deposit kept",
+"disputed"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#11",
+"fields": {
+"job_value": 4503,
+"units": 10,
+"site_km": 226,
+"customer": "builder",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 3116,
+"run_hours": 119,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 4717,
+"run_hours": 14,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 218,
+"run_hours": 0,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 1906,
+"run_hours": 68,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 3565,
+"run_hours": 66,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 2346,
+"run_hours": 16,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"deposit kept",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#12",
+"fields": {
+"job_value": 5834,
+"units": 10,
+"site_km": 390,
+"customer": "film crew",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3501,
+"run_hours": 159,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 1999,
+"run_hours": 51,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 206,
+"run_hours": 58,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 3509,
+"run_hours": 123,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 4790,
+"run_hours": 87,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 249,
+"run_hours": 125,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#13",
+"fields": {
+"job_value": 1101,
+"units": 16,
+"site_km": 36,
+"customer": "film crew",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 3839,
+"run_hours": 18,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2799,
+"run_hours": 181,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 1239,
+"run_hours": 12,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 947,
+"run_hours": 69,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 3065,
+"run_hours": 84,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 1037,
+"run_hours": 83,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 7,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"deposit kept",
+"disputed"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#14",
+"fields": {
+"job_value": 1500,
+"units": 13,
+"site_km": 56,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 250,
+"run_hours": 171,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 3119,
+"run_hours": 85,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 181,
+"run_hours": 12,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 459,
+"run_hours": 183,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 2320,
+"run_hours": 131,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 3566,
+"run_hours": 34,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#15",
+"fields": {
+"job_value": 19617,
+"units": 5,
+"site_km": 23,
+"customer": "film crew",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1401,
+"run_hours": 38,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 3307,
+"run_hours": 69,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 901,
+"run_hours": 37,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2945,
+"run_hours": 24,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 1016,
+"run_hours": 47,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 250,
+"run_hours": 96,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#16",
+"fields": {
+"job_value": 19561,
+"units": 1,
+"site_km": 75,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 1393,
+"run_hours": 4,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 3757,
+"run_hours": 11,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 899,
+"run_hours": 97,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 5913,
+"run_hours": 40,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 2000,
+"run_hours": 80,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 3938,
+"run_hours": 9,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 7,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#17",
+"fields": {
+"job_value": 5000,
+"units": 1,
+"site_km": 205,
+"customer": "festival",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 4186,
+"run_hours": 120,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 171,
+"run_hours": 17,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 1600,
+"run_hours": 128,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 942,
+"run_hours": 40,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 4418,
+"run_hours": 120,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 2018,
+"run_hours": 10,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"disputed",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#18",
+"fields": {
+"job_value": 22573,
+"units": 11,
+"site_km": 380,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 818,
+"run_hours": 44,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 1619,
+"run_hours": 132,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 5203,
+"run_hours": 80,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 3500,
+"run_hours": 10,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 2486,
+"run_hours": 139,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 1570,
+"run_hours": 121,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#19",
+"fields": {
+"job_value": 650,
+"units": 1,
+"site_km": 1,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 5268,
+"run_hours": 40,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 3827,
+"run_hours": 173,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 183,
+"run_hours": 200,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 5945,
+"run_hours": 111,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 3835,
+"run_hours": 89,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 781,
+"run_hours": 9,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"deposit kept",
+"disputed",
+"meter doubt"
+]
+}
+}
+],
+"practice": [
+{
+"id": "gensets-text-fields-0#0",
+"fields": {
+"job_value": 5001,
+"units": 2,
+"site_km": 195,
+"customer": "film crew",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 4981,
+"run_hours": 180,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 2964,
+"run_hours": 16,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 4180,
+"run_hours": 186,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 4251,
+"run_hours": 44,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 2000,
+"run_hours": 8,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 1171,
+"run_hours": 69,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 2,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 7,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"deposit kept",
+"disputed"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#1",
+"fields": {
+"job_value": 2564,
+"units": 15,
+"site_km": 258,
+"customer": "festival",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 2064,
+"run_hours": 22,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 4152,
+"run_hours": 80,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 2001,
+"run_hours": 117,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 900,
+"run_hours": 40,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 4207,
+"run_hours": 24,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 900,
+"run_hours": 160,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"shared cost"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed",
+"key customer",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#2",
+"fields": {
+"job_value": 5287,
+"units": 14,
+"site_km": 83,
+"customer": "builder",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 1250,
+"run_hours": 172,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 2492,
+"run_hours": 120,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 3324,
+"run_hours": 120,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 4443,
+"run_hours": 13,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 5173,
+"run_hours": 172,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 5965,
+"run_hours": 91,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 2,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed",
+"key customer",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#3",
+"fields": {
+"job_value": 18685,
+"units": 6,
+"site_km": 193,
+"customer": "film crew",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3501,
+"run_hours": 101,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 4627,
+"run_hours": 84,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 3352,
+"run_hours": 79,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 168,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 251,
+"run_hours": 128,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 3798,
+"run_hours": 11,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [
+"meter doubt"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#4",
+"fields": {
+"job_value": 1499,
+"units": 2,
+"site_km": 352,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 1173,
+"run_hours": 8,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 4938,
+"run_hours": 109,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 4162,
+"run_hours": 101,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2118,
+"run_hours": 173,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 3500,
+"run_hours": 98,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 1880,
+"run_hours": 129,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#5",
+"fields": {
+"job_value": 14335,
+"units": 2,
+"site_km": 172,
+"customer": "builder",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3045,
+"run_hours": 170,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 1205,
+"run_hours": 147,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 4085,
+"run_hours": 41,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 3068,
+"run_hours": 124,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 4626,
+"run_hours": 12,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 3501,
+"run_hours": 173,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 5,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 1,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": [
+"deposit kept"
+]
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#6",
+"fields": {
+"job_value": 20937,
+"units": 11,
+"site_km": 81,
+"customer": "hospital",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3766,
+"run_hours": 159,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 5002,
+"run_hours": 11,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 5494,
+"run_hours": 46,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 2366,
+"run_hours": 65,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 3496,
+"run_hours": 63,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 3106,
+"run_hours": 11,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": [
+"deposit kept",
+"disputed",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#7",
+"fields": {
+"job_value": 1037,
+"units": 16,
+"site_km": 288,
+"customer": "festival",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 1695,
+"run_hours": 136,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 3329,
+"run_hours": 16,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 5672,
+"run_hours": 33,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 393,
+"run_hours": 74,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2551,
+"run_hours": 121,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 5442,
+"run_hours": 10,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "RETURNED",
+"set": [
+"disputed"
+],
+"clear": [
+"meter doubt"
+]
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"deposit kept",
+"disputed"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#8",
+"fields": {
+"job_value": 7453,
+"units": 12,
+"site_km": 206,
+"customer": "hospital",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 249,
+"run_hours": 127,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 3300,
+"run_hours": 192,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 5855,
+"run_hours": 27,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+},
+{
+"kind": "return slip",
+"cost": 3499,
+"run_hours": 180,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 2319,
+"run_hours": 105,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "phone call",
+"cost": 5569,
+"run_hours": 11,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 7,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [
+"deposit kept"
+],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "METER REVIEW",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "METER REVIEW",
+"marks": [
+"deposit kept",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-text-fields-0#9",
+"fields": {
+"job_value": 18824,
+"units": 3,
+"site_km": 282,
+"customer": "festival",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 2626,
+"run_hours": 38,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "phone call",
+"cost": 1803,
+"run_hours": 171,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 899,
+"run_hours": 133,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 1887,
+"run_hours": 42,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+}
+},
+{
+"kind": "return slip",
+"cost": 1587,
+"run_hours": 94,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 110,
+"run_hours": 143,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 5,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": [
+"key customer"
+]
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 3,
+"move": {
+"to": "METER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "METER REVIEW",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"key customer"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"disputed",
+"key customer"
+]
+}
+}
+]
+}

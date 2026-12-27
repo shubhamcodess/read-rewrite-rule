@@ -1,0 +1,5436 @@
+{
+"test": [
+{
+"id": "gensets-memory-0-2#0",
+"fields": {
+"job_value": 8999,
+"units": 7,
+"site_km": 200,
+"customer": "hospital",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 4910,
+"run_hours": 22,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. Yard was busy, sorry for the short note. We checked for exchanged components and found none. The generator was found at a farm across the county, not at the agreed building site. We asked the customer to pay for the damage and they said no.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5560,
+"run_hours": 71,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "No agreement was reached; the customer firmly rejects the claim for damage. The hirer reports no outages and no consequences to claim for. Called back, no answer first time.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 5802,
+"run_hours": 45,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Job card attached. Tracking data shows no movement away from the agreed site at any time. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3670,
+"run_hours": 192,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The site foreman admitted that his team had substituted the water pump with a used one. Paint scratched on one corner, normal wear. The hirer returned the damage form unsigned with a letter refusing any charge. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1594,
+"run_hours": 188,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The customer used the set at an unapproved address after taking it away from the agreed site. The customer had to close the shop and lost trade when the generator went down. Keys are on the board.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1444,
+"run_hours": 200,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. Keys are on the board. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#1",
+"fields": {
+"job_value": 22302,
+"units": 2,
+"site_km": 346,
+"customer": "builder",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 4630,
+"run_hours": 99,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Our original control panel was taken out at the site and another one was installed. Paint scratched on one corner, normal wear. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Loss of power from our set spoiled a full batch of the customer's vaccines.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 686,
+"run_hours": 86,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Loss of power from our set spoiled a full batch of the customer's vaccines. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 973,
+"run_hours": 179,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. Contact person is on leave until Monday. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\".",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3218,
+"run_hours": 28,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. The customer used the set at an unapproved address after taking it away from the agreed site. The hirer reports no outages and no consequences to claim for. We asked the customer to pay for the damage and they said no.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2352,
+"run_hours": 91,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. The customer had to close the shop and lost trade when the generator went down. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5690,
+"run_hours": 167,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Inspection shows that no component was substituted during the hire. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Called back, no answer first time. The generator was found at a farm across the county, not at the agreed building site. The hirer returned the damage form unsigned with a letter refusing any charge.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#2",
+"fields": {
+"job_value": 16825,
+"units": 15,
+"site_km": 135,
+"customer": "film crew",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 1586,
+"run_hours": 10,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Job card attached. Loss of power from our set spoiled a full batch of the customer's vaccines. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 802,
+"run_hours": 152,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The hirer returned the damage form unsigned with a letter refusing any charge. Keys are on the board. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4492,
+"run_hours": 89,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. The customer used the set at an unapproved address after taking it away from the agreed site. We asked the customer to pay for the damage and they said no. Called back, no answer first time.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3527,
+"run_hours": 169,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The set stopped once, but the customer had no loss because their backup supply took over. Inspection shows that no component was substituted during the hire. We checked whether the generator had been relocated, and it had not been. Contact person is on leave until Monday. The hirer returned the damage form unsigned with a letter refusing any charge.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3501,
+"run_hours": 144,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Job card attached. The hirer reports no outages and no consequences to claim for. We checked whether the generator had been relocated, and it had not been. We checked for exchanged components and found none.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2183,
+"run_hours": 137,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The hirer returned the damage form unsigned with a letter refusing any charge. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. We checked whether the generator had been relocated, and it had not been. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#3",
+"fields": {
+"job_value": 4999,
+"units": 4,
+"site_km": 332,
+"customer": "builder",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4990,
+"run_hours": 75,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The set remained chained in its original position until our driver collected it. Yard was busy, sorry for the short note. Inspection shows that no component was substituted during the hire. Loss of power from our set spoiled a full batch of the customer's vaccines.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3802,
+"run_hours": 173,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. The set stopped once, but the customer had no loss because their backup supply took over. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3532,
+"run_hours": 136,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Tracking data shows no movement away from the agreed site at any time. The set stopped once, but the customer had no loss because their backup supply took over. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3682,
+"run_hours": 54,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. The set remained chained in its original position until our driver collected it. Inspection shows that no component was substituted during the hire. Checked against the hire sheet. Loss of power from our set spoiled a full batch of the customer's vaccines.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4289,
+"run_hours": 91,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The site team did not remove or fit any parts on the set. The generator was found at a farm across the county, not at the agreed building site. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4896,
+"run_hours": 71,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Their manager stated that they will not be paying for repairs to the canopy. Called back, no answer first time. No stock, equipment or trade was lost through any failure of the electricity supply. Serial numbers show that the radiator was exchanged by site personnel during the hire. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#4",
+"fields": {
+"job_value": 9001,
+"units": 8,
+"site_km": 66,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 1494,
+"run_hours": 92,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. The customer had to close the shop and lost trade when the generator went down. Serial numbers show that the radiator was exchanged by site personnel during the hire. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4481,
+"run_hours": 69,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. The hirer reports no outages and no consequences to claim for. We checked whether the generator had been relocated, and it had not been. Contact person is on leave until Monday. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\".",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2022,
+"run_hours": 94,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Job card attached. We asked the customer about losses from power failure and they said there were none. Their accounts department has issued a purchase order to cover the damage repairs. We checked whether the generator had been relocated, and it had not been.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4035,
+"run_hours": 15,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "We checked whether the generator had been relocated, and it had not been. Their accounts department has issued a purchase order to cover the damage repairs. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3383,
+"run_hours": 36,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. Called back, no answer first time. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 5852,
+"run_hours": 120,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. Keys are on the board. The customer used the set at an unapproved address after taking it away from the agreed site.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#5",
+"fields": {
+"job_value": 10085,
+"units": 11,
+"site_km": 326,
+"customer": "builder",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 251,
+"run_hours": 121,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The hirer reports no outages and no consequences to claim for. The customer does not dispute the damage charge and has consented to payment. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Our original control panel was taken out at the site and another one was installed. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3268,
+"run_hours": 123,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Contact person is on leave until Monday. Their accounts department has issued a purchase order to cover the damage repairs. A worker on site fitted a different circuit breaker in place of the one we supplied. The customer used the set at an unapproved address after taking it away from the agreed site.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 48,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. We asked the customer to pay for the damage and they said no. The customer had to close the shop and lost trade when the generator went down. We checked whether the generator had been relocated, and it had not been. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3160,
+"run_hours": 120,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "We asked the customer to pay for the damage and they said no. Called back, no answer first time. The customer had to close the shop and lost trade when the generator went down. Inspection shows that no component was substituted during the hire. We checked whether the generator had been relocated, and it had not been.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5952,
+"run_hours": 46,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Yard was busy, sorry for the short note. Inspection shows that no component was substituted during the hire. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3933,
+"run_hours": 40,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The site foreman admitted that his team had substituted the water pump with a used one. The hirer reports no outages and no consequences to claim for. Paint scratched on one corner, normal wear. Their accounts department has issued a purchase order to cover the damage repairs. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#6",
+"fields": {
+"job_value": 2599,
+"units": 16,
+"site_km": 154,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3289,
+"run_hours": 85,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 1680,
+"run_hours": 167,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. Called back, no answer first time. Serial numbers show that the radiator was exchanged by site personnel during the hire. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3116,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Every seal on the panel and engine cover was intact and all original parts were in place. Their accounts department has issued a purchase order to cover the damage repairs. Checked against the hire sheet. No stock, equipment or trade was lost through any failure of the electricity supply.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1210,
+"run_hours": 81,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. The set remained chained in its original position until our driver collected it. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1846,
+"run_hours": 49,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "A worker on site fitted a different circuit breaker in place of the one we supplied. Called back, no answer first time. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. We checked whether the generator had been relocated, and it had not been.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3851,
+"run_hours": 192,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The customer used the set at an unapproved address after taking it away from the agreed site. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Job card attached. A worker on site fitted a different circuit breaker in place of the one we supplied.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 6,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#7",
+"fields": {
+"job_value": 3617,
+"units": 12,
+"site_km": 211,
+"customer": "builder",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 260,
+"run_hours": 81,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Serial numbers show that the radiator was exchanged by site personnel during the hire. Paint scratched on one corner, normal wear. During the hire the unit was transported to a location other than the contracted one. The customer does not dispute the damage charge and has consented to payment.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5650,
+"run_hours": 189,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1055,
+"run_hours": 149,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Keys are on the board. Loss of power from our set spoiled a full batch of the customer's vaccines. The hirer returned the damage form unsigned with a letter refusing any charge. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 1545,
+"run_hours": 103,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Photos are on the shared drive. A worker on site fitted a different circuit breaker in place of the one we supplied. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". The generator was found at a farm across the county, not at the agreed building site. No stock, equipment or trade was lost through any failure of the electricity supply.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 871,
+"run_hours": 14,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Because the electricity failed during the hire, the customer's concrete pour was ruined. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Job card attached. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2061,
+"run_hours": 94,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "We checked whether the generator had been relocated, and it had not been. Photos are on the shared drive. Their manager stated that they will not be paying for repairs to the canopy. The site team did not remove or fit any parts on the set.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 6,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#8",
+"fields": {
+"job_value": 12706,
+"units": 14,
+"site_km": 258,
+"customer": "festival",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 2554,
+"run_hours": 25,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Our original control panel was taken out at the site and another one was installed. During the hire the unit was transported to a location other than the contracted one. Called back, no answer first time.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 497,
+"run_hours": 140,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3705,
+"run_hours": 198,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. The set stopped once, but the customer had no loss because their backup supply took over. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2424,
+"run_hours": 90,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The set remained chained in its original position until our driver collected it. Serial numbers show that the radiator was exchanged by site personnel during the hire. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2768,
+"run_hours": 45,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Because the electricity failed during the hire, the customer's concrete pour was ruined. Checked against the hire sheet. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 476,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. Yard was busy, sorry for the short note. The generator was found at a farm across the county, not at the agreed building site. The site team did not remove or fit any parts on the set. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 6,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#9",
+"fields": {
+"job_value": 16001,
+"units": 4,
+"site_km": 251,
+"customer": "festival",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3432,
+"run_hours": 174,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Checked against the hire sheet. The set remained chained in its original position until our driver collected it. No agreement was reached; the customer firmly rejects the claim for damage. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 751,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. A worker on site fitted a different circuit breaker in place of the one we supplied. Because the electricity failed during the hire, the customer's concrete pour was ruined. Keys are on the board. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3886,
+"run_hours": 120,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. We asked the customer to pay for the damage and they said no. Because the electricity failed during the hire, the customer's concrete pour was ruined. Contact person is on leave until Monday. Every seal on the panel and engine cover was intact and all original parts were in place.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 5709,
+"run_hours": 159,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "During the hire the unit was transported to a location other than the contracted one. The site foreman admitted that his team had substituted the water pump with a used one. Job card attached. Loss of power from our set spoiled a full batch of the customer's vaccines. We asked the customer to pay for the damage and they said no.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5205,
+"run_hours": 52,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Keys are on the board. The hirer returned the damage form unsigned with a letter refusing any charge. The generator was found at a farm across the county, not at the agreed building site. A worker on site fitted a different circuit breaker in place of the one we supplied. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1305,
+"run_hours": 197,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The customer had to close the shop and lost trade when the generator went down. Inspection shows that no component was substituted during the hire. Keys are on the board.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#10",
+"fields": {
+"job_value": 10379,
+"units": 16,
+"site_km": 397,
+"customer": "hospital",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 4072,
+"run_hours": 127,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. The site team did not remove or fit any parts on the set. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 901,
+"run_hours": 75,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. No agreement was reached; the customer firmly rejects the claim for damage. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5054,
+"run_hours": 29,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. Because the electricity failed during the hire, the customer's concrete pour was ruined. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". We checked for exchanged components and found none. During the hire the unit was transported to a location other than the contracted one.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 847,
+"run_hours": 76,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The customer used the set at an unapproved address after taking it away from the agreed site. Loss of power from our set spoiled a full batch of the customer's vaccines. Job card attached. We checked for exchanged components and found none.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5568,
+"run_hours": 37,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Job card attached. The hirer reports no outages and no consequences to claim for. The generator was found at a farm across the county, not at the agreed building site. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 5045,
+"run_hours": 30,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. The customer used the set at an unapproved address after taking it away from the agreed site. Photos are on the shared drive. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#11",
+"fields": {
+"job_value": 5938,
+"units": 7,
+"site_km": 29,
+"customer": "builder",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 181,
+"run_hours": 71,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "We asked the customer to pay for the damage and they said no. The site team did not remove or fit any parts on the set. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4803,
+"run_hours": 102,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "During the hire the unit was transported to a location other than the contracted one. The customer does not dispute the damage charge and has consented to payment. The customer had to close the shop and lost trade when the generator went down. Job card attached.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 900,
+"run_hours": 2,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Tracking data shows no movement away from the agreed site at any time. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The customer had to close the shop and lost trade when the generator went down. Called back, no answer first time.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 1890,
+"run_hours": 25,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Because the electricity failed during the hire, the customer's concrete pour was ruined. We checked whether the generator had been relocated, and it had not been. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 4331,
+"run_hours": 24,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The set remained chained in its original position until our driver collected it. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 880,
+"run_hours": 53,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Keys are on the board. The generator was found at a farm across the county, not at the agreed building site.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#12",
+"fields": {
+"job_value": 4819,
+"units": 3,
+"site_km": 29,
+"customer": "builder",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3500,
+"run_hours": 74,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Yard was busy, sorry for the short note. The generator was found at a farm across the county, not at the agreed building site. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4332,
+"run_hours": 79,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Yard was busy, sorry for the short note. A worker on site fitted a different circuit breaker in place of the one we supplied. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3500,
+"run_hours": 200,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Loss of power from our set spoiled a full batch of the customer's vaccines. The site foreman admitted that his team had substituted the water pump with a used one. Yard was busy, sorry for the short note. The set remained chained in its original position until our driver collected it.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 901,
+"run_hours": 20,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Job card attached. Every seal on the panel and engine cover was intact and all original parts were in place. We asked the customer about losses from power failure and they said there were none.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4929,
+"run_hours": 46,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The hirer returned the damage form unsigned with a letter refusing any charge. The customer had to close the shop and lost trade when the generator went down. A worker on site fitted a different circuit breaker in place of the one we supplied. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3998,
+"run_hours": 68,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The hirer reports no outages and no consequences to claim for. Serial numbers show that the radiator was exchanged by site personnel during the hire. We checked whether the generator had been relocated, and it had not been. No agreement was reached; the customer firmly rejects the claim for damage. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 6,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 6,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#13",
+"fields": {
+"job_value": 4845,
+"units": 13,
+"site_km": 355,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4034,
+"run_hours": 165,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The hirer acknowledged responsibility for the broken door and will settle the repair bill. During the hire the unit was transported to a location other than the contracted one. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Job card attached. Every seal on the panel and engine cover was intact and all original parts were in place.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 943,
+"run_hours": 148,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The site team did not remove or fit any parts on the set. Called back, no answer first time. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\".",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4039,
+"run_hours": 65,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The site foreman admitted that his team had substituted the water pump with a used one. The generator was found at a farm across the county, not at the agreed building site. No stock, equipment or trade was lost through any failure of the electricity supply. Checked against the hire sheet.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1324,
+"run_hours": 120,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. Loss of power from our set spoiled a full batch of the customer's vaccines. Keys are on the board. Our original control panel was taken out at the site and another one was installed.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3500,
+"run_hours": 98,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Keys are on the board. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". During the hire the unit was transported to a location other than the contracted one. Every seal on the panel and engine cover was intact and all original parts were in place.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4455,
+"run_hours": 34,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. Keys are on the board. Inspection shows that no component was substituted during the hire.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#14",
+"fields": {
+"job_value": 6291,
+"units": 8,
+"site_km": 390,
+"customer": "hospital",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3500,
+"run_hours": 150,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. The customer used the set at an unapproved address after taking it away from the agreed site. The hirer returned the damage form unsigned with a letter refusing any charge.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3561,
+"run_hours": 78,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Keys are on the board. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3527,
+"run_hours": 136,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "We checked whether the generator had been relocated, and it had not been. No stock, equipment or trade was lost through any failure of the electricity supply. Photos are on the shared drive. The customer does not dispute the damage charge and has consented to payment. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 191,
+"run_hours": 35,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. The customer used the set at an unapproved address after taking it away from the agreed site. Their accounts department has issued a purchase order to cover the damage repairs. Contact person is on leave until Monday. The site team did not remove or fit any parts on the set.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 666,
+"run_hours": 52,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Our original control panel was taken out at the site and another one was installed. The customer does not dispute the damage charge and has consented to payment. During the hire the unit was transported to a location other than the contracted one. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2695,
+"run_hours": 39,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "We checked whether the generator had been relocated, and it had not been. Keys are on the board. Serial numbers show that the radiator was exchanged by site personnel during the hire. Loss of power from our set spoiled a full batch of the customer's vaccines. Their accounts department has issued a purchase order to cover the damage repairs.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#15",
+"fields": {
+"job_value": 9122,
+"units": 4,
+"site_km": 116,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 3253,
+"run_hours": 122,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Tracking data shows no movement away from the agreed site at any time. The customer does not dispute the damage charge and has consented to payment. Paint scratched on one corner, normal wear. Every seal on the panel and engine cover was intact and all original parts were in place. The customer had to close the shop and lost trade when the generator went down.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5426,
+"run_hours": 39,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. Their accounts department has issued a purchase order to cover the damage repairs. The set remained chained in its original position until our driver collected it. The customer had to close the shop and lost trade when the generator went down. Every seal on the panel and engine cover was intact and all original parts were in place.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2910,
+"run_hours": 90,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "We checked whether the generator had been relocated, and it had not been. Their manager stated that they will not be paying for repairs to the canopy. Serial numbers show that the radiator was exchanged by site personnel during the hire. The customer had to close the shop and lost trade when the generator went down. Job card attached.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4663,
+"run_hours": 163,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. The set remained chained in its original position until our driver collected it. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Loss of power from our set spoiled a full batch of the customer's vaccines. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3636,
+"run_hours": 153,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. The hirer acknowledged responsibility for the broken door and will settle the repair bill.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 5674,
+"run_hours": 81,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Serial numbers show that the radiator was exchanged by site personnel during the hire. No agreement was reached; the customer firmly rejects the claim for damage. Contact person is on leave until Monday. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#16",
+"fields": {
+"job_value": 17735,
+"units": 7,
+"site_km": 30,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 13,
+"run_hours": 40,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The hirer acknowledged responsibility for the broken door and will settle the repair bill. The site foreman admitted that his team had substituted the water pump with a used one. Loss of power from our set spoiled a full batch of the customer's vaccines. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2113,
+"run_hours": 11,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Contact person is on leave until Monday. The site foreman admitted that his team had substituted the water pump with a used one. Their manager stated that they will not be paying for repairs to the canopy.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 2462,
+"run_hours": 57,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The generator was found at a farm across the county, not at the agreed building site. Serial numbers show that the radiator was exchanged by site personnel during the hire. Job card attached.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 195,
+"run_hours": 36,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The unit was used only at the address stated in the hire agreement. Their manager stated that they will not be paying for repairs to the canopy. The hirer reports no outages and no consequences to claim for. Every seal on the panel and engine cover was intact and all original parts were in place. Called back, no answer first time.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4320,
+"run_hours": 80,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. The site foreman admitted that his team had substituted the water pump with a used one. Loss of power from our set spoiled a full batch of the customer's vaccines. The customer used the set at an unapproved address after taking it away from the agreed site.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2000,
+"run_hours": 33,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Keys are on the board. The hirer acknowledged responsibility for the broken door and will settle the repair bill. The hirer reports no outages and no consequences to claim for. The unit was used only at the address stated in the hire agreement.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#17",
+"fields": {
+"job_value": 17861,
+"units": 2,
+"site_km": 43,
+"customer": "festival",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 2562,
+"run_hours": 179,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Their accounts department has issued a purchase order to cover the damage repairs. Photos are on the shared drive. During the hire the unit was transported to a location other than the contracted one. The site foreman admitted that his team had substituted the water pump with a used one.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 480,
+"run_hours": 42,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Called back, no answer first time. The customer had to close the shop and lost trade when the generator went down. No agreement was reached; the customer firmly rejects the claim for damage. Our original control panel was taken out at the site and another one was installed.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2000,
+"run_hours": 165,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Their manager stated that they will not be paying for repairs to the canopy. We checked whether the generator had been relocated, and it had not been. The site foreman admitted that his team had substituted the water pump with a used one. Keys are on the board.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 170,
+"run_hours": 136,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Their manager stated that they will not be paying for repairs to the canopy. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3485,
+"run_hours": 75,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "No stock, equipment or trade was lost through any failure of the electricity supply. Job card attached. Our original control panel was taken out at the site and another one was installed.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 1551,
+"run_hours": 173,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#18",
+"fields": {
+"job_value": 1500,
+"units": 14,
+"site_km": 153,
+"customer": "festival",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 1319,
+"run_hours": 42,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The hirer reports no outages and no consequences to claim for. The hirer acknowledged responsibility for the broken door and will settle the repair bill. Job card attached. A worker on site fitted a different circuit breaker in place of the one we supplied. The generator was found at a farm across the county, not at the agreed building site.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2269,
+"run_hours": 38,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The hirer reports no outages and no consequences to claim for. The customer used the set at an unapproved address after taking it away from the agreed site. Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Job card attached.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3691,
+"run_hours": 5,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The hirer reports no outages and no consequences to claim for. Contact person is on leave until Monday. Our driver confirmed that the generator had been shifted from the contracted yard to the customer's quarry.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2899,
+"run_hours": 183,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Customer replied to our damage report: \"Agreed, please add the repair to our final invoice.\". Because the electricity failed during the hire, the customer's concrete pour was ruined. We checked whether the generator had been relocated, and it had not been. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 496,
+"run_hours": 158,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "No stock, equipment or trade was lost through any failure of the electricity supply. The customer used the set at an unapproved address after taking it away from the agreed site. Checked against the hire sheet. The hirer returned the damage form unsigned with a letter refusing any charge. Serial numbers show that the radiator was exchanged by site personnel during the hire.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3405,
+"run_hours": 38,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. The set remained chained in its original position until our driver collected it. Called back, no answer first time. We asked the customer about losses from power failure and they said there were none.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#19",
+"fields": {
+"job_value": 11974,
+"units": 7,
+"site_km": 329,
+"customer": "hospital",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 568,
+"run_hours": 104,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "No agreement was reached; the customer firmly rejects the claim for damage. The outage stopped the bakery's ovens, and the customer had to throw away the whole morning's bread. Called back, no answer first time.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4587,
+"run_hours": 9,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Tracking data shows no movement away from the agreed site at any time. Called back, no answer first time.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 1227,
+"run_hours": 186,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer does not dispute the damage charge and has consented to payment. The generator was found at a farm across the county, not at the agreed building site. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2771,
+"run_hours": 134,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Serial numbers show that the radiator was exchanged by site personnel during the hire. Called back, no answer first time.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 3354,
+"run_hours": 67,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Their manager stated that they will not be paying for repairs to the canopy. The customer used the set at an unapproved address after taking it away from the agreed site. Checked against the hire sheet. No stock, equipment or trade was lost through any failure of the electricity supply. We checked for exchanged components and found none.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4009,
+"run_hours": 163,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "No agreement was reached; the customer firmly rejects the claim for damage. Job card attached. The site team did not remove or fit any parts on the set. The set remained chained in its original position until our driver collected it.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": []
+}
+}
+],
+"practice": [
+{
+"id": "gensets-memory-0-2#0",
+"fields": {
+"job_value": 2430,
+"units": 4,
+"site_km": 270,
+"customer": "festival",
+"plan": "none",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 3626,
+"run_hours": 138,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. The customer has declined the repair quote and does not accept liability. The customer confirmed that no parts were changed while the generator was with them.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 660,
+"run_hours": 162,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "We collected the set from the same address where it was delivered, and it never left. Client accepts full liability for the dented canopy and asks us to invoice them. The generator ran without interruption and the customer suffered no loss. Job card attached.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 899,
+"run_hours": 22,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The customer confirmed that the short outage did not cause them any damage or cost. We collected the set from another address because the hirer had transferred it there. The hirer confirmed that their mechanic changed the starter motor while the set was on site. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 4138,
+"run_hours": 180,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. The generator failed during the hire and the customer lost all the food in their cold store. Photos are on the shared drive. The battery fitted to the returned generator is not ours; the site crew exchanged it. GPS tracking shows the generator was taken to a second site not named in the agreement.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4403,
+"run_hours": 48,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Keys are on the board. Site staff removed our alternator belt and fitted one of their own.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1313,
+"run_hours": 37,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The customer refuses to pay for the damage. The battery fitted to the returned generator is not ours; the site crew exchanged it. Contact person is on leave until Monday. There was no power cut at any time during the hire. We collected the set from another address because the hirer had transferred it there.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#1",
+"fields": {
+"job_value": 11528,
+"units": 12,
+"site_km": 364,
+"customer": "builder",
+"plan": "full",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 5991,
+"run_hours": 92,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The customer refuses to pay for the damage. There was no power cut at any time during the hire. Contact person is on leave until Monday. We collected the set from another address because the hirer had transferred it there. The customer's electrician replaced the voltage regulator on site without telling us.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4710,
+"run_hours": 22,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. The customer did not move the generator to any other site. The hirer confirmed that their mechanic changed the starter motor while the set was on site. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3191,
+"run_hours": 10,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "There was no power cut at any time during the hire. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 5897,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. We collected the set from the same address where it was delivered, and it never left. The customer has confirmed in writing that they will pay for the damage.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 2678,
+"run_hours": 192,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5481,
+"run_hours": 95,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The generator failed during the hire and the customer lost all the food in their cold store. Paint scratched on one corner, normal wear. The customer refuses to pay for the damage. All parts on the returned generator are the originals we supplied. We collected the set from another address because the hirer had transferred it there.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#2",
+"fields": {
+"job_value": 2496,
+"units": 13,
+"site_km": 250,
+"customer": "builder",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 5801,
+"run_hours": 93,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "GPS tracking shows the generator was taken to a second site not named in the agreement. The hirer disputes the damage charge and has rejected our invoice in writing. Nobody on site replaced or exchanged any component of the machine. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4235,
+"run_hours": 53,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Paint scratched on one corner, normal wear. The customer relocated the generator to a different site from the one in the contract. The hirer's servers were damaged because the power supply dropped out during the hire.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 249,
+"run_hours": 154,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The battery fitted to the returned generator is not ours; the site crew exchanged it. Client denies all responsibility for the dent and will not cover the repair. Keys are on the board. The generator failed during the hire and the customer lost all the food in their cold store.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2524,
+"run_hours": 91,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The generator stayed at the agreed site for the whole hire. Photos are on the shared drive. Nobody on site replaced or exchanged any component of the machine. We received a signed damage form in which the hirer agrees to cover the repair cost. There was no power cut at any time during the hire.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4540,
+"run_hours": 120,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The generator failed during the hire and the customer lost all the food in their cold store. The customer has confirmed in writing that they will pay for the damage. Keys are on the board. Site staff removed our alternator belt and fitted one of their own.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 488,
+"run_hours": 117,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The customer suffered a production loss when the generator stopped supplying power. We collected the set from the same address where it was delivered, and it never left. The hirer disputes the damage charge and has rejected our invoice in writing. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 5,
+"move": {
+"to": "RETURNED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#3",
+"fields": {
+"job_value": 17491,
+"units": 12,
+"site_km": 236,
+"customer": "festival",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 5243,
+"run_hours": 11,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Photos are on the shared drive. There was no power cut at any time during the hire. The customer's electrician replaced the voltage regulator on site without telling us.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2223,
+"run_hours": 34,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer refuses to pay for the damage. The hirer admitted moving the machine to their other project without our permission. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "phone call",
+"cost": 76,
+"run_hours": 50,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. Client denies all responsibility for the dent and will not cover the repair. The hirer admitted moving the machine to their other project without our permission. The generator ran without interruption and the customer suffered no loss.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3500,
+"run_hours": 52,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The generator failed during the hire and the customer lost all the food in their cold store. Contact person is on leave until Monday. Serial numbers of the battery, alternator and controller all match our delivery record. GPS records confirm that the machine did not leave the contracted location.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 425,
+"run_hours": 80,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer refuses to pay for the damage. Nobody on site replaced or exchanged any component of the machine. Yard was busy, sorry for the short note. The generator stayed at the agreed site for the whole hire.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 2412,
+"run_hours": 71,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Contact person is on leave until Monday. The battery fitted to the returned generator is not ours; the site crew exchanged it. The generator stayed at the agreed site for the whole hire. The hirer's servers were damaged because the power supply dropped out during the hire.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#4",
+"fields": {
+"job_value": 15351,
+"units": 1,
+"site_km": 301,
+"customer": "hospital",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "return slip",
+"cost": 3130,
+"run_hours": 79,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Photos are on the shared drive. Power was supplied continuously, and nothing of the customer's was affected. GPS tracking shows the generator was taken to a second site not named in the agreement.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 3945,
+"run_hours": 146,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The customer has declined the repair quote and does not accept liability. All parts on the returned generator are the originals we supplied. Contact person is on leave until Monday. The customer relocated the generator to a different site from the one in the contract. A power cut while the set was on hire forced the customer to cancel a paid event.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1958,
+"run_hours": 44,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. Called back, no answer first time. Site staff removed our alternator belt and fitted one of their own. GPS records confirm that the machine did not leave the contracted location.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3499,
+"run_hours": 76,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "GPS records confirm that the machine did not leave the contracted location. Nobody on site replaced or exchanged any component of the machine. Called back, no answer first time.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 1690,
+"run_hours": 85,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. A power cut while the set was on hire forced the customer to cancel a paid event. Nobody on site replaced or exchanged any component of the machine. The hirer admitted moving the machine to their other project without our permission. Client denies all responsibility for the dent and will not cover the repair.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 2168,
+"run_hours": 171,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Called back, no answer first time. GPS tracking shows the generator was taken to a second site not named in the agreement. The site manager approved the repair quote and authorised us to charge their account. The generator failed during the hire and the customer lost all the food in their cold store.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 7,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 4,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 7,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "MANAGER REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#5",
+"fields": {
+"job_value": 19950,
+"units": 4,
+"site_km": 386,
+"customer": "hospital",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 5960,
+"run_hours": 82,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The generator ran without interruption and the customer suffered no loss. The hirer confirmed that their mechanic changed the starter motor while the set was on site. We collected the set from another address because the hirer had transferred it there. The customer has confirmed in writing that they will pay for the damage. Job card attached.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 5431,
+"run_hours": 189,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer confirmed that no parts were changed while the generator was with them. Paint scratched on one corner, normal wear. The hirer disputes the damage charge and has rejected our invoice in writing.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1747,
+"run_hours": 40,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "There was no power cut at any time during the hire. Site staff removed our alternator belt and fitted one of their own. Paint scratched on one corner, normal wear. The customer did not move the generator to any other site. The site manager approved the repair quote and authorised us to charge their account.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2142,
+"run_hours": 188,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Serial numbers of the battery, alternator and controller all match our delivery record. Client accepts full liability for the dented canopy and asks us to invoice them. The customer suffered a production loss when the generator stopped supplying power. Photos are on the shared drive.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 151,
+"run_hours": 37,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Nobody on site replaced or exchanged any component of the machine. The customer relocated the generator to a different site from the one in the contract. Job card attached.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 282,
+"run_hours": 192,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "Client accepts full liability for the dented canopy and asks us to invoice them. Photos are on the shared drive. The hirer's servers were damaged because the power supply dropped out during the hire.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#6",
+"fields": {
+"job_value": 22745,
+"units": 10,
+"site_km": 249,
+"customer": "hospital",
+"plan": "full",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 250,
+"run_hours": 21,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Contact person is on leave until Monday. The customer did not move the generator to any other site. We received a signed damage form in which the hirer agrees to cover the repair cost.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "return slip",
+"cost": 2295,
+"run_hours": 10,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The hirer confirmed that their mechanic changed the starter motor while the set was on site. The site manager approved the repair quote and authorised us to charge their account. The customer relocated the generator to a different site from the one in the contract. Paint scratched on one corner, normal wear.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4328,
+"run_hours": 172,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "Checked against the hire sheet. The customer confirmed that no parts were changed while the generator was with them. The customer confirmed that the short outage did not cause them any damage or cost. We received a signed damage form in which the hirer agrees to cover the repair cost.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "false_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3878,
+"run_hours": 79,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The customer's electrician replaced the voltage regulator on site without telling us. The generator failed during the hire and the customer lost all the food in their cold store. The generator stayed at the agreed site for the whole hire. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3688,
+"run_hours": 45,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. Contact person is on leave until Monday. Serial numbers of the battery, alternator and controller all match our delivery record.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5238,
+"run_hours": 41,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The hirer's servers were damaged because the power supply dropped out during the hire. Called back, no answer first time. The customer has confirmed in writing that they will pay for the damage. The customer's electrician replaced the voltage regulator on site without telling us.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 5,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#7",
+"fields": {
+"job_value": 9938,
+"units": 1,
+"site_km": 192,
+"customer": "builder",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 4872,
+"run_hours": 155,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The hirer confirmed that their mechanic changed the starter motor while the set was on site. Yard was busy, sorry for the short note. The hirer admitted moving the machine to their other project without our permission.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 3845,
+"run_hours": 14,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Contact person is on leave until Monday. The customer relocated the generator to a different site from the one in the contract. The customer's electrician replaced the voltage regulator on site without telling us. The customer refuses to pay for the damage. The generator ran without interruption and the customer suffered no loss.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 129,
+"run_hours": 161,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The customer did not move the generator to any other site. Site staff removed our alternator belt and fitted one of their own. Keys are on the board.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2155,
+"run_hours": 25,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "Paint scratched on one corner, normal wear. The customer has declined the repair quote and does not accept liability. The hirer admitted moving the machine to their other project without our permission. Site staff removed our alternator belt and fitted one of their own.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4488,
+"run_hours": 130,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. The hirer confirmed that their mechanic changed the starter motor while the set was on site. The customer suffered a production loss when the generator stopped supplying power. Contact person is on leave until Monday.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 3149,
+"run_hours": 80,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The customer refuses to pay for the damage. The customer's electrician replaced the voltage regulator on site without telling us. Photos are on the shared drive. GPS records confirm that the machine did not leave the contracted location.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 2,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "WRITE-OFF REVIEW",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#8",
+"fields": {
+"job_value": 929,
+"units": 12,
+"site_km": 342,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 249,
+"run_hours": 192,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Yard was busy, sorry for the short note. The battery fitted to the returned generator is not ours; the site crew exchanged it. The customer refuses to pay for the damage. The customer suffered a production loss when the generator stopped supplying power. The hirer admitted moving the machine to their other project without our permission.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 4503,
+"run_hours": 162,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. Yard was busy, sorry for the short note. A power cut while the set was on hire forced the customer to cancel a paid event.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "silent"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3499,
+"run_hours": 87,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The hirer confirmed that their mechanic changed the starter motor while the set was on site. There was no power cut at any time during the hire. Checked against the hire sheet. We collected the set from another address because the hirer had transferred it there. The hirer disputes the damage charge and has rejected our invoice in writing.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "true_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2838,
+"run_hours": 37,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer relocated the generator to a different site from the one in the contract. Yard was busy, sorry for the short note. The customer confirmed that no parts were changed while the generator was with them.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 4514,
+"run_hours": 80,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The hirer confirmed that their mechanic changed the starter motor while the set was on site. Job card attached. GPS records confirm that the machine did not leave the contracted location. The site manager approved the repair quote and authorised us to charge their account.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "false_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "workshop note",
+"cost": 3500,
+"run_hours": 11,
+"facts": {
+"customer_accepts": true,
+"moved_site": true,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Yard was busy, sorry for the short note. We collected the set from another address because the hirer had transferred it there. The customer suffered a production loss when the generator stopped supplying power. Client accepts full liability for the dented canopy and asks us to invoice them. Site staff removed our alternator belt and fitted one of their own.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "true_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "WRITE-OFF REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "WRITE-OFF REVIEW",
+"rule": 0,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 1,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": []
+}
+},
+{
+"id": "gensets-memory-0-2#9",
+"fields": {
+"job_value": 4059,
+"units": 14,
+"site_km": 344,
+"customer": "builder",
+"plan": "none",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 5316,
+"run_hours": 24,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": false
+},
+"note": "We received a signed damage form in which the hirer agrees to cover the repair cost. All parts on the returned generator are the originals we supplied. Paint scratched on one corner, normal wear. A power cut while the set was on hire forced the customer to cancel a paid event.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "true_clear",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 1908,
+"run_hours": 82,
+"facts": {
+"customer_accepts": true,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": false
+},
+"note": "The customer has confirmed in writing that they will pay for the damage. Serial numbers of the battery, alternator and controller all match our delivery record. Keys are on the board.",
+"src": {
+"customer_accepts": "true_clear",
+"moved_site": "silent",
+"outage_harm": "silent",
+"part_swapped": "false_clear"
+}
+},
+{
+"kind": "return slip",
+"cost": 5153,
+"run_hours": 45,
+"facts": {
+"customer_accepts": false,
+"moved_site": true,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The hirer admitted moving the machine to their other project without our permission. The hirer confirmed that their mechanic changed the starter motor while the set was on site. Keys are on the board.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "true_clear",
+"outage_harm": "silent",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 2000,
+"run_hours": 130,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": false,
+"part_swapped": true
+},
+"note": "The generator ran without interruption and the customer suffered no loss. The generator stayed at the agreed site for the whole hire. The customer's electrician replaced the voltage regulator on site without telling us. Yard was busy, sorry for the short note.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "false_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "phone call",
+"cost": 1668,
+"run_hours": 10,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "We collected the set from the same address where it was delivered, and it never left. Job card attached. The hirer disputes the damage charge and has rejected our invoice in writing. The hirer's servers were damaged because the power supply dropped out during the hire. The customer's electrician replaced the voltage regulator on site without telling us.",
+"src": {
+"customer_accepts": "false_clear",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+},
+{
+"kind": "meter reading",
+"cost": 4765,
+"run_hours": 136,
+"facts": {
+"customer_accepts": false,
+"moved_site": false,
+"outage_harm": true,
+"part_swapped": true
+},
+"note": "Checked against the hire sheet. The hirer's servers were damaged because the power supply dropped out during the hire. The hirer confirmed that their mechanic changed the starter motor while the set was on site. The generator stayed at the agreed site for the whole hire.",
+"src": {
+"customer_accepts": "silent",
+"moved_site": "false_clear",
+"outage_harm": "true_clear",
+"part_swapped": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 6,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 6,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "PARKED",
+"rule": 4,
+"move": {
+"to": "MANAGER REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "MANAGER REVIEW",
+"rule": 0,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": []
+}
+}
+]
+}

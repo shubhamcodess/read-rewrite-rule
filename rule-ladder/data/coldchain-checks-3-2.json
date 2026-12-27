@@ -1,0 +1,5746 @@
+{
+"test": [
+{
+"id": "coldchain-checks-3-2#0",
+"fields": {
+"declared_value": 82057,
+"pallets": 30,
+"contract_months": 38,
+"lane": "air",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 6852,
+"gap_days": 11,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The driver had been made aware of the refrigeration fault by our team before the first pallet came off. Warehouse staff noted at check-in that the bolt seal had been sawn through. Paperwork came in one bundle. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4837,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range. No one reset or switched off the temperature recorder between origin and destination. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. File checked against the booking.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 8305,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Photos are on the shared drive. The temperature deviation was discovered only after the driver had departed, so the driver was never warned. The receiver confirms that it accepted the delivery and kept the goods. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. The recording begins again from zero partway along the route because the unit was restarted.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 2038,
+"gap_days": 28,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 17054,
+"gap_days": 35,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The full set of readings is available, and the unit was never rebooted during the trip. The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. Paperwork came in one bundle. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 18719,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. The seal had not been broken or cut at any point before the delivery was received. Paperwork came in one bundle. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#1",
+"fields": {
+"declared_value": 2800,
+"pallets": 5,
+"contract_months": 57,
+"lane": "road",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 13521,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. The buyer has formally rejected the load and will not take it into stock. No one reset or switched off the temperature recorder between origin and destination. Photographs taken at check-in show the bolt seal fully closed and undamaged.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 19101,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. The receiver would not accept the shipment, and it was returned to the sender. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. Photos are on the shared drive. The temperature deviation was discovered only after the driver had departed, so the driver was never warned.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 11026,
+"gap_days": 28,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "All cartons were received and booked in by the consignee without rejection. Paperwork came in one bundle. The seal applied at loading was no longer intact when the vehicle was received at destination.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 12000,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Copy of the CMR attached. The temperature deviation was discovered only after the driver had departed, so the driver was never warned.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 5205,
+"gap_days": 9,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The logger's event history shows no stop or start commands en route. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. Photos are on the shared drive. No notice of the cold chain problem was given to the driver, either before or during unloading. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 12000,
+"gap_days": 19,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Photographs taken at check-in show the bolt seal fully closed and undamaged. File checked against the booking. The logger was started once at loading and stopped once at delivery. The buyer agreed to take the goods despite their condition.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#2",
+"fields": {
+"declared_value": 85369,
+"pallets": 19,
+"contract_months": 25,
+"lane": "road",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 15549,
+"gap_days": 18,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Weather was fine all day. The full set of readings is available, and the unit was never rebooted during the trip. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 7792,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The logger's event history shows no stop or start commands en route. The temperature deviation was discovered only after the driver had departed, so the driver was never warned. Copy of the CMR attached. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 12000,
+"gap_days": 16,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Photos are on the shared drive. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. Warehouse staff noted at check-in that the bolt seal had been sawn through.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 10776,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. The driver signed a note confirming they had been told about the cold chain problem before unloading started. The buyer has formally rejected the load and will not take it into stock. Photos are on the shared drive.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 7356,
+"gap_days": 14,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. The receiver would not accept the shipment, and it was returned to the sender. File checked against the booking. Warehouse staff noted at check-in that the bolt seal had been sawn through. Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 17182,
+"gap_days": 21,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Weather was fine all day. The full set of readings is available, and the unit was never rebooted during the trip. The trailer was received with its seal in place and in good order. The driver signed a note confirming they had been told about the cold chain problem before unloading started.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#3",
+"fields": {
+"declared_value": 80108,
+"pallets": 27,
+"contract_months": 11,
+"lane": "road",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "document",
+"amount": 13363,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "File checked against the booking. The receiver would not accept the shipment, and it was returned to the sender. Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range. Warehouse staff noted at check-in that the bolt seal had been sawn through. The recording begins again from zero partway along the route because the unit was restarted.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 8000,
+"gap_days": 8,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range. Warehouse staff noted at check-in that the bolt seal had been sawn through. The logger was started once at loading and stopped once at delivery. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 7963,
+"gap_days": 28,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. Dock was busy, sorry for the short note. The recording begins again from zero partway along the route because the unit was restarted.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 16573,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Dock was busy, sorry for the short note. The temperature deviation was discovered only after the driver had departed, so the driver was never warned.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 16694,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Weather was fine all day. Photographs taken at check-in show the bolt seal fully closed and undamaged. The receiver confirms that it accepted the delivery and kept the goods. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 19976,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "No notice of the cold chain problem was given to the driver, either before or during unloading. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. Photos are on the shared drive. The logger was started once at loading and stopped once at delivery. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#4",
+"fields": {
+"declared_value": 43542,
+"pallets": 12,
+"contract_months": 44,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "report",
+"amount": 10900,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The receiver confirms that it accepted the delivery and kept the goods. The seal applied at loading was no longer intact when the vehicle was received at destination. The logger's event history shows no stop or start commands en route. The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading. Copy of the CMR attached.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 1811,
+"gap_days": 17,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The driver had been made aware of the refrigeration fault by our team before the first pallet came off. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. Weather was fine all day.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 12425,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Copy of the CMR attached. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 1038,
+"gap_days": 20,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "Called back, no answer first time. The driver had been made aware of the refrigeration fault by our team before the first pallet came off. The seal applied at loading was no longer intact when the vehicle was received at destination. The recording begins again from zero partway along the route because the unit was restarted. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 8000,
+"gap_days": 31,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Warehouse staff noted at check-in that the bolt seal had been sawn through. Called back, no answer first time. All cartons were received and booked in by the consignee without rejection.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 8992,
+"gap_days": 39,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Contact person is on leave until Monday. The logger was started once at loading and stopped once at delivery. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. The receiver confirms that it accepted the delivery and kept the goods.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#5",
+"fields": {
+"declared_value": 32865,
+"pallets": 11,
+"contract_months": 36,
+"lane": "rail",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 4455,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Called back, no answer first time. The logger's event history shows no stop or start commands en route. The driver had been made aware of the refrigeration fault by our team before the first pallet came off.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 12001,
+"gap_days": 28,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. File checked against the booking. Warehouse staff noted at check-in that the bolt seal had been sawn through. The full set of readings is available, and the unit was never rebooted during the trip. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 17365,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The seal applied at loading was no longer intact when the vehicle was received at destination. Dock was busy, sorry for the short note. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. The temperature deviation was discovered only after the driver had departed, so the driver was never warned.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 6085,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "Photos are on the shared drive. The buyer has formally rejected the load and will not take it into stock. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. The driver admits to having reset the temperature recorder at a rest stop.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 18647,
+"gap_days": 18,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The logger's event history shows no stop or start commands en route. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. The driver had been made aware of the refrigeration fault by our team before the first pallet came off. Paperwork came in one bundle. Warehouse staff noted at check-in that the bolt seal had been sawn through.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 14243,
+"gap_days": 27,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range. Device history lists a stop command followed by a new start command while the truck was between the two depots. The buyer has formally rejected the load and will not take it into stock. Paperwork came in one bundle. The seal applied at loading was no longer intact when the vehicle was received at destination.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#6",
+"fields": {
+"declared_value": 20849,
+"pallets": 5,
+"contract_months": 48,
+"lane": "sea",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 8000,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The logger's event history shows no stop or start commands en route. The driver had been made aware of the refrigeration fault by our team before the first pallet came off. The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. Contact person is on leave until Monday.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 13510,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The seal had not been broken or cut at any point before the delivery was received. Called back, no answer first time. The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading. Device history lists a stop command followed by a new start command while the truck was between the two depots.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 5650,
+"gap_days": 2,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. Dock was busy, sorry for the short note. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. The seal had not been broken or cut at any point before the delivery was received.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 14709,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Warehouse staff noted at check-in that the bolt seal had been sawn through. The driver admits to having reset the temperature recorder at a rest stop. Weather was fine all day. The load was accepted by the distribution centre, with a remark about temperature on the delivery note.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 15591,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Paperwork came in one bundle. No notice of the cold chain problem was given to the driver, either before or during unloading. Photographs taken at check-in show the bolt seal fully closed and undamaged. The receiver would not accept the shipment, and it was returned to the sender. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 6129,
+"gap_days": 10,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. The full set of readings is available, and the unit was never rebooted during the trip. The driver had been made aware of the refrigeration fault by our team before the first pallet came off.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#7",
+"fields": {
+"declared_value": 49840,
+"pallets": 31,
+"contract_months": 30,
+"lane": "rail",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 8915,
+"gap_days": 33,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The seal applied at loading was no longer intact when the vehicle was received at destination. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 7383,
+"gap_days": 27,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Warehouse staff noted at check-in that the bolt seal had been sawn through. The temperature deviation was discovered only after the driver had departed, so the driver was never warned. Device history lists a stop command followed by a new start command while the truck was between the two depots. Weather was fine all day.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 17352,
+"gap_days": 31,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. The driver had been made aware of the refrigeration fault by our team before the first pallet came off. Weather was fine all day. The recording begins again from zero partway along the route because the unit was restarted.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 16945,
+"gap_days": 34,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "No notice of the cold chain problem was given to the driver, either before or during unloading. Weather was fine all day. All cartons were received and booked in by the consignee without rejection. The full set of readings is available, and the unit was never rebooted during the trip.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 11999,
+"gap_days": 32,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Weather was fine all day. The driver had been made aware of the refrigeration fault by our team before the first pallet came off. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 12001,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. Device history lists a stop command followed by a new start command while the truck was between the two depots. Paperwork came in one bundle. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"capped",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#8",
+"fields": {
+"declared_value": 3233,
+"pallets": 39,
+"contract_months": 32,
+"lane": "air",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "report",
+"amount": 16539,
+"gap_days": 38,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "File checked against the booking. The receiver would not accept the shipment, and it was returned to the sender.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 15782,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The seal had not been broken or cut at any point before the delivery was received. Device history lists a stop command followed by a new start command while the truck was between the two depots. File checked against the booking.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 8000,
+"gap_days": 32,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The receiver would not accept the shipment, and it was returned to the sender. Copy of the CMR attached. No notice of the cold chain problem was given to the driver, either before or during unloading.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 15554,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Dock was busy, sorry for the short note. The buyer has formally rejected the load and will not take it into stock. No notice of the cold chain problem was given to the driver, either before or during unloading.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 13050,
+"gap_days": 40,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. Contact person is on leave until Monday.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 15372,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. The trailer was received with its seal in place and in good order. The receiver would not accept the shipment, and it was returned to the sender. Copy of the CMR attached.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#9",
+"fields": {
+"declared_value": 66756,
+"pallets": 26,
+"contract_months": 5,
+"lane": "rail",
+"cover": "extended",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 12541,
+"gap_days": 21,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Photographs taken at check-in show the bolt seal fully closed and undamaged. Dock was busy, sorry for the short note. The receiver would not accept the shipment, and it was returned to the sender. The driver had been made aware of the refrigeration fault by our team before the first pallet came off.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 8000,
+"gap_days": 11,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Weather was fine all day. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Unloading was completed before anyone raised the cooling fault with the driver. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4957,
+"gap_days": 14,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Weather was fine all day. The recording begins again from zero partway along the route because the unit was restarted. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. Warehouse staff noted at check-in that the bolt seal had been sawn through. The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 12946,
+"gap_days": 27,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Device history lists a stop command followed by a new start command while the truck was between the two depots. Photos are on the shared drive. The receiver would not accept the shipment, and it was returned to the sender. The driver signed a note confirming they had been told about the cold chain problem before unloading started.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 4000,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. No notice of the cold chain problem was given to the driver, either before or during unloading.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 18563,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. The trailer was received with its seal in place and in good order. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#10",
+"fields": {
+"declared_value": 40000,
+"pallets": 23,
+"contract_months": 23,
+"lane": "sea",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 14909,
+"gap_days": 21,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The logger was started once at loading and stopped once at delivery. No notice of the cold chain problem was given to the driver, either before or during unloading. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 12001,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading. Copy of the CMR attached. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 13656,
+"gap_days": 31,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range. Device history lists a stop command followed by a new start command while the truck was between the two depots.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 9304,
+"gap_days": 17,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. Dock was busy, sorry for the short note. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. The receiver would not accept the shipment, and it was returned to the sender.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 6020,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Unloading was completed before anyone raised the cooling fault with the driver. The buyer agreed to take the goods despite their condition. Warehouse staff noted at check-in that the bolt seal had been sawn through. Weather was fine all day.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 6146,
+"gap_days": 25,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "No one reset or switched off the temperature recorder between origin and destination. Copy of the CMR attached. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#11",
+"fields": {
+"declared_value": 39999,
+"pallets": 9,
+"contract_months": 20,
+"lane": "road",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 16095,
+"gap_days": 19,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The driver signed a note confirming they had been told about the cold chain problem before unloading started. The buyer has formally rejected the load and will not take it into stock. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 7753,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. Photos are on the shared drive. All cartons were received and booked in by the consignee without rejection. The full set of readings is available, and the unit was never rebooted during the trip.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 386,
+"gap_days": 27,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Called back, no answer first time. Warehouse staff noted at check-in that the bolt seal had been sawn through. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 13819,
+"gap_days": 2,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The driver admits to having reset the temperature recorder at a rest stop. No notice of the cold chain problem was given to the driver, either before or during unloading. Copy of the CMR attached. The receiver would not accept the shipment, and it was returned to the sender.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 2340,
+"gap_days": 11,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The temperature deviation was discovered only after the driver had departed, so the driver was never warned. Photos are on the shared drive. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. No one reset or switched off the temperature recorder between origin and destination. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 19896,
+"gap_days": 10,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range. Warehouse staff noted at check-in that the bolt seal had been sawn through. Contact person is on leave until Monday.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#12",
+"fields": {
+"declared_value": 67335,
+"pallets": 27,
+"contract_months": 53,
+"lane": "road",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 19375,
+"gap_days": 11,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The logger's event history shows no stop or start commands en route. Photos are on the shared drive. The buyer has formally rejected the load and will not take it into stock. The driver signed a note confirming they had been told about the cold chain problem before unloading started.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 17362,
+"gap_days": 32,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. Unloading was completed before anyone raised the cooling fault with the driver.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 3939,
+"gap_days": 4,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Paperwork came in one bundle. The recording begins again from zero partway along the route because the unit was restarted. Photographs taken at check-in show the bolt seal fully closed and undamaged. The load was accepted by the distribution centre, with a remark about temperature on the delivery note.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 16665,
+"gap_days": 10,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. Contact person is on leave until Monday. No one reset or switched off the temperature recorder between origin and destination. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. All cartons were received and booked in by the consignee without rejection.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 8919,
+"gap_days": 4,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range. Paperwork came in one bundle. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. The driver admits to having reset the temperature recorder at a rest stop. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 4531,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The trailer was received with its seal in place and in good order. Contact person is on leave until Monday. The load was accepted by the distribution centre, with a remark about temperature on the delivery note. The logger's event history shows no stop or start commands en route.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#13",
+"fields": {
+"declared_value": 12755,
+"pallets": 37,
+"contract_months": 4,
+"lane": "sea",
+"cover": "extended",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 9454,
+"gap_days": 13,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. The driver admits to having reset the temperature recorder at a rest stop.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 3999,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Called back, no answer first time. The driver had been made aware of the refrigeration fault by our team before the first pallet came off. The seal applied at loading was no longer intact when the vehicle was received at destination.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 4000,
+"gap_days": 25,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The buyer has formally rejected the load and will not take it into stock. The driver signed a note confirming they had been told about the cold chain problem before unloading started. Weather was fine all day.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 4053,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The driver signed a note confirming they had been told about the cold chain problem before unloading started. Warehouse staff noted at check-in that the bolt seal had been sawn through. File checked against the booking.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 8001,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. No one reset or switched off the temperature recorder between origin and destination. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 772,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Acceptance of the consignment was denied by the consignee on the grounds of high product temperature. The logger's event history shows no stop or start commands en route. Dock was busy, sorry for the short note. The temperature deviation was discovered only after the driver had departed, so the driver was never warned.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#14",
+"fields": {
+"declared_value": 19436,
+"pallets": 36,
+"contract_months": 17,
+"lane": "rail",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 6751,
+"gap_days": 5,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Paperwork came in one bundle. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. The recording begins again from zero partway along the route because the unit was restarted. Prior to unloading, the quality officer advised the driver that the goods were outside the agreed temperature range.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 7999,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The trailer was received with its seal in place and in good order. The buyer agreed to take the goods despite their condition. The recording begins again from zero partway along the route because the unit was restarted. Photos are on the shared drive.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 1679,
+"gap_days": 17,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The seal applied at loading was no longer intact when the vehicle was received at destination. Photos are on the shared drive. The full set of readings is available, and the unit was never rebooted during the trip. The receiver confirms that it accepted the delivery and kept the goods. The driver signed a note confirming they had been told about the cold chain problem before unloading started.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 12013,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Photos are on the shared drive. The buyer agreed to take the goods despite their condition. The driver signed a note confirming they had been told about the cold chain problem before unloading started.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 3881,
+"gap_days": 37,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The recording begins again from zero partway along the route because the unit was restarted. The driver had been made aware of the refrigeration fault by our team before the first pallet came off. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 7164,
+"gap_days": 28,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "File checked against the booking. The recording begins again from zero partway along the route because the unit was restarted. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. The receiver would not accept the shipment, and it was returned to the sender.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#15",
+"fields": {
+"declared_value": 16695,
+"pallets": 4,
+"contract_months": 59,
+"lane": "sea",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "report",
+"amount": 14370,
+"gap_days": 30,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The seal applied at loading was no longer intact when the vehicle was received at destination. Contact person is on leave until Monday. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager. The recording begins again from zero partway along the route because the unit was restarted.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 8109,
+"gap_days": 11,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Copy of the CMR attached. Unloading was completed before anyone raised the cooling fault with the driver. The driver admits to having reset the temperature recorder at a rest stop. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 1461,
+"gap_days": 17,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The driver had been made aware of the refrigeration fault by our team before the first pallet came off. Called back, no answer first time. The delivery note was returned marked 'refused' and signed by the receiver's goods-in manager.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 12399,
+"gap_days": 5,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 14619,
+"gap_days": 19,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Weather was fine all day. The buyer agreed to take the goods despite their condition.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 2740,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "All cartons were received and booked in by the consignee without rejection. No one reset or switched off the temperature recorder between origin and destination. Called back, no answer first time. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"late notice",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#16",
+"fields": {
+"declared_value": 60000,
+"pallets": 14,
+"contract_months": 52,
+"lane": "air",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 19979,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The buyer agreed to take the goods despite their condition. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. Paperwork came in one bundle. The full set of readings is available, and the unit was never rebooted during the trip.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 4998,
+"gap_days": 6,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The driver had been made aware of the refrigeration fault by our team before the first pallet came off. Weather was fine all day. The trailer was received with its seal in place and in good order. The full set of readings is available, and the unit was never rebooted during the trip.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 17648,
+"gap_days": 19,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The full set of readings is available, and the unit was never rebooted during the trip. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. Called back, no answer first time. All cartons were received and booked in by the consignee without rejection.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 15675,
+"gap_days": 20,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Copy of the CMR attached. The logger was started once at loading and stopped once at delivery. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 1500,
+"gap_days": 37,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Device history lists a stop command followed by a new start command while the truck was between the two depots. Contact person is on leave until Monday. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 19488,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The driver had been made aware of the refrigeration fault by our team before the first pallet came off. Copy of the CMR attached. The driver admits to having reset the temperature recorder at a rest stop. The load was accepted by the distribution centre, with a remark about temperature on the delivery note.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#17",
+"fields": {
+"declared_value": 33593,
+"pallets": 2,
+"contract_months": 48,
+"lane": "rail",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 5609,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The logger's event history shows no stop or start commands en route. Weather was fine all day. The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading. Warehouse staff noted at check-in that the bolt seal had been sawn through.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4404,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. No notice of the cold chain problem was given to the driver, either before or during unloading. The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. Photos are on the shared drive.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 12662,
+"gap_days": 27,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Dock was busy, sorry for the short note. All cartons were received and booked in by the consignee without rejection. The temperature deviation was discovered only after the driver had departed, so the driver was never warned. The logger was started once at loading and stopped once at delivery. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 8376,
+"gap_days": 5,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The logger was started once at loading and stopped once at delivery. Called back, no answer first time. The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading. The load was accepted by the distribution centre, with a remark about temperature on the delivery note.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 18614,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "File checked against the booking. The buyer agreed to take the goods despite their condition. The driver states, and the dock supervisor agrees, that the temperature was not mentioned before unloading.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 14529,
+"gap_days": 26,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The logger was started once at loading and stopped once at delivery. Contact person is on leave until Monday. The surveyor confirms that the container seal showed no sign of cutting or tampering on arrival. All cartons were received and booked in by the consignee without rejection.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#18",
+"fields": {
+"declared_value": 10000,
+"pallets": 33,
+"contract_months": 24,
+"lane": "air",
+"cover": "named-peril",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "call",
+"amount": 14647,
+"gap_days": 18,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The full set of readings is available, and the unit was never rebooted during the trip. Photos are on the shared drive. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. Acceptance of the consignment was denied by the consignee on the grounds of high product temperature.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 16275,
+"gap_days": 38,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The logger's event history shows no stop or start commands en route. Dock was busy, sorry for the short note. The seal applied at loading was no longer intact when the vehicle was received at destination. The buyer has formally rejected the load and will not take it into stock.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 1527,
+"gap_days": 38,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "Copy of the CMR attached. The receiver would not accept the shipment, and it was returned to the sender. The full set of readings is available, and the unit was never rebooted during the trip. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 8000,
+"gap_days": 0,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. The recording begins again from zero partway along the route because the unit was restarted. The receiver confirms that it accepted the delivery and kept the goods. File checked against the booking.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 3226,
+"gap_days": 24,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Contact person is on leave until Monday. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 7965,
+"gap_days": 12,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Photographs taken at check-in show the bolt seal fully closed and undamaged. Copy of the CMR attached. The driver signed a note confirming they had been told about the cold chain problem before unloading started. The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "EVIDENCE",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#19",
+"fields": {
+"declared_value": 75209,
+"pallets": 25,
+"contract_months": 9,
+"lane": "road",
+"cover": "basic",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 12056,
+"gap_days": 19,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Dock was busy, sorry for the short note. The delivery note is marked 'seal broken on arrival' and signed by the dock supervisor. The driver had been made aware of the refrigeration fault by our team before the first pallet came off.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 18636,
+"gap_days": 25,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. The full set of readings is available, and the unit was never rebooted during the trip. The surveyor observed that the seal on the reefer doors had been forced open prior to arrival. The receiver would not accept the shipment, and it was returned to the sender. Copy of the CMR attached.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15642,
+"gap_days": 7,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Contact person is on leave until Monday. The recording begins again from zero partway along the route because the unit was restarted. The driver had been made aware of the refrigeration fault by our team before the first pallet came off. The receiver would not accept the shipment, and it was returned to the sender.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 1500,
+"gap_days": 32,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The buyer has formally rejected the load and will not take it into stock. Photos are on the shared drive. Photographs taken at check-in show the bolt seal fully closed and undamaged. Unloading was completed before anyone raised the cooling fault with the driver.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 17955,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "All cartons were received and booked in by the consignee without rejection. The logger's event history shows no stop or start commands en route. File checked against the booking.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 4238,
+"gap_days": 2,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The temperature logger was rebooted during the sea crossing, and the earlier readings were overwritten. File checked against the booking. The receiver would not accept the shipment, and it was returned to the sender. We notified the driver of the temperature deviation as soon as the doors were opened, ahead of unloading. The seal applied at loading was no longer intact when the vehicle was received at destination.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice",
+"shared fault"
+]
+}
+}
+],
+"practice": [
+{
+"id": "coldchain-checks-3-2#0",
+"fields": {
+"declared_value": 10001,
+"pallets": 16,
+"contract_months": 3,
+"lane": "road",
+"cover": "extended",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 10473,
+"gap_days": 26,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The door seal was intact when the vehicle arrived at the warehouse. Photos are on the shared drive. The receiver rejected the entire shipment at the dock. The driver was not told about the temperature problem before unloading. The logger was switched off and on again during the trip, creating a second recording.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15723,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The customer declined to take delivery and sent the truck away fully loaded. The driver was not told about the temperature problem before unloading. The container arrived with its security seal snapped in two, as shown in the attached photographs. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 12988,
+"gap_days": 32,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Delivery was refused by the supermarket's distribution centre because of the condition of the cargo. The temperature logger ran without interruption from loading to delivery. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 15063,
+"gap_days": 29,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. There was no damage to the seal on arrival, according to the receiving clerk. The receiver rejected the entire shipment at the dock.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 11472,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The customer declined to take delivery and sent the truck away fully loaded. Weather was fine all day.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 8000,
+"gap_days": 14,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The container arrived with its security seal snapped in two, as shown in the attached photographs. The logger was switched off and on again during the trip, creating a second recording. The consignee refused to accept the goods. Called back, no answer first time.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "INTAKE",
+"marks": [
+"capped",
+"late notice"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#1",
+"fields": {
+"declared_value": 25203,
+"pallets": 32,
+"contract_months": 46,
+"lane": "rail",
+"cover": "basic",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "inspection",
+"amount": 15622,
+"gap_days": 33,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Weather was fine all day. The data file shows that the recorder was reset halfway through the journey. The receiver accepted the goods in full. Seal checked at the gate on arrival: unbroken, and the number matches the consignment note. Nobody informed the driver of the cooling failure until the trailer was completely empty.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 7110,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Our gate team recorded a severed seal on the rear doors when the truck checked in. The driver was not told about the temperature problem before unloading. Paperwork came in one bundle.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 1501,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Our gate team recorded a severed seal on the rear doors when the truck checked in. At no point did the receiver refuse the consignment. Called back, no answer first time.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 431,
+"gap_days": 22,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Copy of the CMR attached. The temperature logger was restarted while the goods were in transit. The receiver accepted the goods in full.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 1501,
+"gap_days": 36,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The device manufacturer found no evidence of a restart while the goods were in transit. Weather was fine all day. There was no damage to the seal on arrival, according to the receiving clerk.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 4000,
+"gap_days": 15,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The manufacturer's analysis confirms a manual restart of the recording device en route. Dock was busy, sorry for the short note. The consignee refused to accept the goods. The driver left the site without having been told of any temperature issue.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#2",
+"fields": {
+"declared_value": 10001,
+"pallets": 11,
+"contract_months": 59,
+"lane": "road",
+"cover": "extended",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 15601,
+"gap_days": 9,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Seal checked at the gate on arrival: unbroken, and the number matches the consignment note. Dock was busy, sorry for the short note. The data file shows that the recorder was reset halfway through the journey.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 13922,
+"gap_days": 13,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The data file contains one continuous recording for the whole trip, with no reset. Weather was fine all day. The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. The customer declined to take delivery and sent the truck away fully loaded.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 8037,
+"gap_days": 31,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Dock was busy, sorry for the short note. The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. Delivery was refused by the supermarket's distribution centre because of the condition of the cargo.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 18950,
+"gap_days": 3,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Paperwork came in one bundle. The driver left the site without having been told of any temperature issue. The customer declined to take delivery and sent the truck away fully loaded. Our staff removed the original, undamaged seal themselves after the truck had docked. The manufacturer's analysis confirms a manual restart of the recording device en route.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15503,
+"gap_days": 24,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The temperature logger was restarted while the goods were in transit. The inspection report confirms that the trailer seal had been cut before the vehicle reached the dock. The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. Photos are on the shared drive. The receiver accepted the goods in full.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 15922,
+"gap_days": 1,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "At no point did the receiver refuse the consignment. The haulier's driver received verbal notice of the cooling failure while the trailer was still fully loaded. Dock was busy, sorry for the short note. The temperature logger was restarted while the goods were in transit. On arrival at the cold store the door seal was found broken.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 0,
+"move": {
+"to": "ON HOLD",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "ON HOLD",
+"marks": [
+"capped"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#3",
+"fields": {
+"declared_value": 6733,
+"pallets": 18,
+"contract_months": 36,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 5089,
+"gap_days": 2,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. The manufacturer's analysis confirms a manual restart of the recording device en route. Our gate team recorded a severed seal on the rear doors when the truck checked in. Photos are on the shared drive. The consignee took delivery of the entire shipment and did not reject any part of it.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 4001,
+"gap_days": 36,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "On arrival at the cold store the door seal was found broken. File checked against the booking. The haulier's driver received verbal notice of the cooling failure while the trailer was still fully loaded.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "call",
+"amount": 18790,
+"gap_days": 4,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The door seal was intact when the vehicle arrived at the warehouse. Paperwork came in one bundle. Delivery was refused by the supermarket's distribution centre because of the condition of the cargo. The haulier's driver received verbal notice of the cooling failure while the trailer was still fully loaded.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 16261,
+"gap_days": 34,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The logger was switched off and on again during the trip, creating a second recording. The driver was informed of the high temperature before unloading began. The container arrived with its security seal snapped in two, as shown in the attached photographs. The customer declined to take delivery and sent the truck away fully loaded. File checked against the booking.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 19966,
+"gap_days": 20,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The data file shows that the recorder was reset halfway through the journey. Paperwork came in one bundle. The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 4608,
+"gap_days": 37,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "Before any pallets were moved, our supervisor told the driver that the cargo was too warm. Our gate team recorded a severed seal on the rear doors when the truck checked in. Copy of the CMR attached.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"late notice"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"late notice",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#4",
+"fields": {
+"declared_value": 65438,
+"pallets": 16,
+"contract_months": 6,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "call",
+"amount": 11999,
+"gap_days": 11,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. Our staff removed the original, undamaged seal themselves after the truck had docked. The logger was switched off and on again during the trip, creating a second recording. Weather was fine all day. The customer declined to take delivery and sent the truck away fully loaded.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "report",
+"amount": 401,
+"gap_days": 27,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. Contact person is on leave until Monday. The receiver accepted the goods in full. The device manufacturer found no evidence of a restart while the goods were in transit.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 2661,
+"gap_days": 38,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Nobody informed the driver of the cooling failure until the trailer was completely empty. The door seal was intact when the vehicle arrived at the warehouse. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 5809,
+"gap_days": 3,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Called back, no answer first time. The haulier's driver received verbal notice of the cooling failure while the trailer was still fully loaded. The consignee took delivery of the entire shipment and did not reject any part of it.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 11176,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The warehouse admits that it gave the driver no warning about the warm cargo ahead of unloading. Dock was busy, sorry for the short note. There was no damage to the seal on arrival, according to the receiving clerk. At no point did the receiver refuse the consignment. The logger was switched off and on again during the trip, creating a second recording.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 7325,
+"gap_days": 10,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "On arrival at the cold store the door seal was found broken. The receiver accepted the goods in full. Paperwork came in one bundle. Nobody informed the driver of the cooling failure until the trailer was completely empty.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 1,
+"move": {
+"to": "EVIDENCE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#5",
+"fields": {
+"declared_value": 43332,
+"pallets": 30,
+"contract_months": 55,
+"lane": "sea",
+"cover": "basic",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "call",
+"amount": 9674,
+"gap_days": 25,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The data file shows that the recorder was reset halfway through the journey. Before any pallets were moved, our supervisor told the driver that the cargo was too warm. Photos are on the shared drive. The receiver rejected the entire shipment at the dock.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 9011,
+"gap_days": 35,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "File checked against the booking.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 10418,
+"gap_days": 6,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The container arrived with its security seal snapped in two, as shown in the attached photographs. The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. File checked against the booking.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 3847,
+"gap_days": 16,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "Before any pallets were moved, our supervisor told the driver that the cargo was too warm. The recorder was not restarted at any time during the journey. Paperwork came in one bundle. The consignee refused to accept the goods.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 18238,
+"gap_days": 12,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "File checked against the booking. The customer declined to take delivery and sent the truck away fully loaded. The temperature logger ran without interruption from loading to delivery. On arrival at the cold store the door seal was found broken.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 1230,
+"gap_days": 14,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The driver left the site without having been told of any temperature issue. The temperature logger was restarted while the goods were in transit. Photos are on the shared drive.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#6",
+"fields": {
+"declared_value": 40000,
+"pallets": 22,
+"contract_months": 45,
+"lane": "sea",
+"cover": "extended",
+"cargo": "dairy"
+},
+"events": [
+{
+"kind": "document",
+"amount": 8538,
+"gap_days": 38,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The device manufacturer found no evidence of a restart while the goods were in transit. Seal checked at the gate on arrival: unbroken, and the number matches the consignment note. Weather was fine all day. The haulier's driver received verbal notice of the cooling failure while the trailer was still fully loaded. The customer declined to take delivery and sent the truck away fully loaded.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15129,
+"gap_days": 6,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The warehouse admits that it gave the driver no warning about the warm cargo ahead of unloading. The door seal was intact when the vehicle arrived at the warehouse. Copy of the CMR attached. The customer signed for all pallets and placed them in stock.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 1501,
+"gap_days": 16,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The recorder was not restarted at any time during the journey. Weather was fine all day. The consignee took delivery of the entire shipment and did not reject any part of it.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "report",
+"amount": 13512,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The driver left the site without having been told of any temperature issue. Photos are on the shared drive. The receiver accepted the goods in full.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 5219,
+"gap_days": 31,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The consignee refused to accept the goods. File checked against the booking. The logger was switched off and on again during the trip, creating a second recording. The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 12000,
+"gap_days": 40,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "File checked against the booking. The data file contains one continuous recording for the whole trip, with no reset. The consignee took delivery of the entire shipment and did not reject any part of it. Our gate team recorded a severed seal on the rear doors when the truck checked in.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#7",
+"fields": {
+"declared_value": 7968,
+"pallets": 29,
+"contract_months": 29,
+"lane": "air",
+"cover": "basic",
+"cargo": "vaccines"
+},
+"events": [
+{
+"kind": "document",
+"amount": 2781,
+"gap_days": 17,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Our staff removed the original, undamaged seal themselves after the truck had docked. The customer signed for all pallets and placed them in stock. File checked against the booking.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "silent",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 12237,
+"gap_days": 18,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The data file contains one continuous recording for the whole trip, with no reset. Contact person is on leave until Monday. Nobody informed the driver of the cooling failure until the trailer was completely empty. There was no damage to the seal on arrival, according to the receiving clerk.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 15506,
+"gap_days": 9,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The customer signed for all pallets and placed them in stock. The driver left the site without having been told of any temperature issue. The logger was switched off and on again during the trip, creating a second recording. Dock was busy, sorry for the short note.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 19560,
+"gap_days": 0,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The driver was not told about the temperature problem before unloading. On arrival at the cold store the door seal was found broken. Paperwork came in one bundle. The customer signed for all pallets and placed them in stock. The temperature logger ran without interruption from loading to delivery.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 6943,
+"gap_days": 39,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The data file contains one continuous recording for the whole trip, with no reset. Called back, no answer first time. Seal checked at the gate on arrival: unbroken, and the number matches the consignment note.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 3239,
+"gap_days": 40,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. The inspection report confirms that the trailer seal had been cut before the vehicle reached the dock. The device manufacturer found no evidence of a restart while the goods were in transit. Photos are on the shared drive.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "true_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"shared fault"
+],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 0,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"shared fault"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#8",
+"fields": {
+"declared_value": 56716,
+"pallets": 12,
+"contract_months": 28,
+"lane": "sea",
+"cover": "named-peril",
+"cargo": "fish"
+},
+"events": [
+{
+"kind": "report",
+"amount": 3695,
+"gap_days": 23,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The consignee took delivery of the entire shipment and did not reject any part of it. The data file shows that the recorder was reset halfway through the journey. Before any pallets were moved, our supervisor told the driver that the cargo was too warm. The container arrived with its security seal snapped in two, as shown in the attached photographs. Contact person is on leave until Monday.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 19704,
+"gap_days": 34,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The driver was informed of the high temperature before unloading began. Contact person is on leave until Monday. The consignee refused to accept the goods.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "document",
+"amount": 2810,
+"gap_days": 8,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": true
+},
+"note": "The consignee took delivery of the entire shipment and did not reject any part of it. The temperature logger ran without interruption from loading to delivery. The inspection report confirms that the trailer seal had been cut before the vehicle reached the dock. File checked against the booking. The warehouse admits that it gave the driver no warning about the warm cargo ahead of unloading.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "report",
+"amount": 2159,
+"gap_days": 37,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "On arrival at the cold store the door seal was found broken. The manufacturer's analysis confirms a manual restart of the recording device en route. Dock was busy, sorry for the short note. The receiver rejected the entire shipment at the dock.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "document",
+"amount": 469,
+"gap_days": 29,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The customer signed for all pallets and placed them in stock. Photos are on the shared drive. The temperature logger ran without interruption from loading to delivery.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 16725,
+"gap_days": 20,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Seal checked at the gate on arrival: unbroken, and the number matches the consignment note. Contact person is on leave until Monday. The temperature logger ran without interruption from loading to delivery. The driver left the site without having been told of any temperature issue.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 0,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"capped"
+],
+"clear": []
+}
+}
+],
+"end": {
+"state": "SENIOR REVIEW",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+},
+{
+"id": "coldchain-checks-3-2#9",
+"fields": {
+"declared_value": 55839,
+"pallets": 37,
+"contract_months": 53,
+"lane": "road",
+"cover": "named-peril",
+"cargo": "flowers"
+},
+"events": [
+{
+"kind": "report",
+"amount": 19049,
+"gap_days": 26,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": true
+},
+"note": "The driver was informed of the high temperature before unloading began. The consignee refused to accept the goods. Dock was busy, sorry for the short note. The inspection report confirms that the trailer seal had been cut before the vehicle reached the dock.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "silent",
+"receiver_refused": "true_clear",
+"seal_broken": "true_clear"
+}
+},
+{
+"kind": "inspection",
+"amount": 12001,
+"gap_days": 25,
+"facts": {
+"driver_warned": false,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "Seal checked at the gate on arrival: unbroken, and the number matches the consignment note. Contact person is on leave until Monday. At no point did the receiver refuse the consignment. The data file shows that the recorder was reset halfway through the journey.",
+"src": {
+"driver_warned": "silent",
+"logger_reset": "true_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "call",
+"amount": 4606,
+"gap_days": 7,
+"facts": {
+"driver_warned": false,
+"logger_reset": false,
+"receiver_refused": true,
+"seal_broken": false
+},
+"note": "The driver left the site without having been told of any temperature issue. Copy of the CMR attached. The temperature logger ran without interruption from loading to delivery. The customer declined to take delivery and sent the truck away fully loaded.",
+"src": {
+"driver_warned": "false_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "true_clear",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "inspection",
+"amount": 1500,
+"gap_days": 3,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The device manufacturer found no evidence of a restart while the goods were in transit. Before any pallets were moved, our supervisor told the driver that the cargo was too warm. Weather was fine all day.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "silent",
+"seal_broken": "silent"
+}
+},
+{
+"kind": "call",
+"amount": 4450,
+"gap_days": 26,
+"facts": {
+"driver_warned": true,
+"logger_reset": true,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The manufacturer's analysis confirms a manual restart of the recording device en route. The dock manager showed the driver the temperature readings prior to discharge, and the driver acknowledged them. There was no damage to the seal on arrival, according to the receiving clerk. Weather was fine all day.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "true_clear",
+"receiver_refused": "silent",
+"seal_broken": "false_clear"
+}
+},
+{
+"kind": "document",
+"amount": 4268,
+"gap_days": 33,
+"facts": {
+"driver_warned": true,
+"logger_reset": false,
+"receiver_refused": false,
+"seal_broken": false
+},
+"note": "The haulier's driver received verbal notice of the cooling failure while the trailer was still fully loaded. Dock was busy, sorry for the short note. The customer signed for all pallets and placed them in stock. The device manufacturer found no evidence of a restart while the goods were in transit.",
+"src": {
+"driver_warned": "true_clear",
+"logger_reset": "false_clear",
+"receiver_refused": "false_clear",
+"seal_broken": "silent"
+}
+}
+],
+"path": [
+{
+"at": "INTAKE",
+"rule": 0,
+"move": {
+"to": "EVIDENCE",
+"set": [],
+"clear": []
+}
+},
+{
+"at": "EVIDENCE",
+"rule": 2,
+"move": {
+"to": "SENIOR REVIEW",
+"set": [
+"logger gap"
+],
+"clear": [
+"shared fault"
+]
+}
+},
+{
+"at": "SENIOR REVIEW",
+"rule": 2,
+"move": {
+"to": "INTAKE",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "INTAKE",
+"rule": 2,
+"move": {
+"to": "ON HOLD",
+"set": [
+"capped"
+],
+"clear": []
+}
+},
+{
+"at": "ON HOLD",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [
+"logger gap"
+],
+"clear": []
+}
+},
+{
+"at": "COLD CHECK",
+"rule": 1,
+"move": {
+"to": "COLD CHECK",
+"set": [],
+"clear": []
+}
+}
+],
+"end": {
+"state": "COLD CHECK",
+"marks": [
+"capped",
+"logger gap"
+]
+}
+}
+]
+}

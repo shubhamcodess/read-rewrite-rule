@@ -1,0 +1,920 @@
+{
+"test": [
+{
+"id": "gensets-nested-1-2#0",
+"fields": {
+"job_value": 14684,
+"units": 6,
+"site_km": 30,
+"customer": "hospital",
+"plan": "full",
+"fuel": "diesel"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 5230,
+"run_hours": 7,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 899,
+"run_hours": 87,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 3202,
+"run_hours": 36,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 447,
+"run_hours": 9,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 5939,
+"run_hours": 121,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "phone call",
+"cost": 3746,
+"run_hours": 126,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": true
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": true
+}
+},
+{
+"at": "PARKED",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": true
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [
+"shared cost"
+],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed",
+"shared cost"
+]
+}
+},
+{
+"id": "gensets-nested-1-2#1",
+"fields": {
+"job_value": 15196,
+"units": 12,
+"site_km": 368,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "phone call",
+"cost": 5187,
+"run_hours": 108,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 5907,
+"run_hours": 127,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 4923,
+"run_hours": 130,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": true,
+"tank_dirty": true
+}
+},
+{
+"kind": "return slip",
+"cost": 1099,
+"run_hours": 121,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 1069,
+"run_hours": 39,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "phone call",
+"cost": 4408,
+"run_hours": 40,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 4,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "PARKED",
+"rule": 1,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 4,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"disputed"
+],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 0,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"meter doubt"
+],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 1,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": [
+"deposit kept"
+]
+},
+"findings": {
+"Cedar": true,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 2,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+}
+],
+"end": {
+"state": "COST SPLIT",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+},
+{
+"id": "gensets-nested-1-2#2",
+"fields": {
+"job_value": 13235,
+"units": 15,
+"site_km": 150,
+"customer": "builder",
+"plan": "standard",
+"fuel": "gas"
+},
+"events": [
+{
+"kind": "workshop note",
+"cost": 2650,
+"run_hours": 196,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 2194,
+"run_hours": 144,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true,
+"tank_dirty": true
+}
+},
+{
+"kind": "workshop note",
+"cost": 3269,
+"run_hours": 150,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 3500,
+"run_hours": 126,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "phone call",
+"cost": 899,
+"run_hours": 113,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "workshop note",
+"cost": 3217,
+"run_hours": 70,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 5,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 0,
+"move": {
+"to": "RETURNED",
+"set": [
+"deposit kept"
+],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "RETURNED",
+"rule": 7,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": false,
+"Fjord": false
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 7,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": false,
+"Fjord": false
+}
+},
+{
+"at": "RETURNED",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": false,
+"Fjord": false
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 7,
+"move": {
+"to": "RETURNED",
+"set": [
+"key customer"
+],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": false,
+"Fjord": false
+}
+}
+],
+"end": {
+"state": "RETURNED",
+"marks": [
+"deposit kept",
+"key customer"
+]
+}
+},
+{
+"id": "gensets-nested-1-2#3",
+"fields": {
+"job_value": 10857,
+"units": 6,
+"site_km": 167,
+"customer": "film crew",
+"plan": "standard",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 4524,
+"run_hours": 60,
+"facts": {
+"meter_reset": false,
+"moved_site": true,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 250,
+"run_hours": 114,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 3500,
+"run_hours": 40,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": true
+}
+},
+{
+"kind": "return slip",
+"cost": 2000,
+"run_hours": 125,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 4395,
+"run_hours": 91,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 1907,
+"run_hours": 128,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 0,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": true,
+"Ember": true,
+"Fjord": true
+}
+},
+{
+"at": "PARKED",
+"rule": 3,
+"move": {
+"to": "COST SPLIT",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "COST SPLIT",
+"rule": 3,
+"move": {
+"to": "PARKED",
+"set": [
+"disputed"
+],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": true,
+"Ember": true,
+"Fjord": true
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "PARKED",
+"rule": 7,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": true,
+"Ember": true,
+"Fjord": false
+}
+}
+],
+"end": {
+"state": "PARKED",
+"marks": [
+"disputed"
+]
+}
+},
+{
+"id": "gensets-nested-1-2#4",
+"fields": {
+"job_value": 8723,
+"units": 11,
+"site_km": 118,
+"customer": "festival",
+"plan": "none",
+"fuel": "HVO"
+},
+"events": [
+{
+"kind": "meter reading",
+"cost": 2000,
+"run_hours": 151,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": false
+}
+},
+{
+"kind": "return slip",
+"cost": 2830,
+"run_hours": 20,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "meter reading",
+"cost": 3377,
+"run_hours": 99,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": true
+}
+},
+{
+"kind": "meter reading",
+"cost": 5148,
+"run_hours": 150,
+"facts": {
+"meter_reset": true,
+"moved_site": true,
+"part_swapped": true,
+"tank_dirty": false
+}
+},
+{
+"kind": "phone call",
+"cost": 344,
+"run_hours": 138,
+"facts": {
+"meter_reset": true,
+"moved_site": false,
+"part_swapped": true,
+"tank_dirty": true
+}
+},
+{
+"kind": "return slip",
+"cost": 2838,
+"run_hours": 9,
+"facts": {
+"meter_reset": false,
+"moved_site": false,
+"part_swapped": false,
+"tank_dirty": false
+}
+}
+],
+"path": [
+{
+"at": "RETURNED",
+"rule": 2,
+"move": {
+"to": "PARKED",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": true
+}
+},
+{
+"at": "PARKED",
+"rule": 0,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 3,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"meter doubt"
+],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": true
+}
+},
+{
+"at": "DAMAGE CHECK",
+"rule": 3,
+"move": {
+"to": "READY TO BILL",
+"set": [],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": true
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 4,
+"move": {
+"to": "READY TO BILL",
+"set": [
+"disputed"
+],
+"clear": []
+},
+"findings": {
+"Cedar": false,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+},
+{
+"at": "READY TO BILL",
+"rule": 1,
+"move": {
+"to": "DAMAGE CHECK",
+"set": [
+"meter doubt"
+],
+"clear": []
+},
+"findings": {
+"Cedar": true,
+"Heath": false,
+"Ember": true,
+"Fjord": false
+}
+}
+],
+"end": {
+"state": "DAMAGE CHECK",
+"marks": [
+"disputed",
+"meter doubt"
+]
+}
+}
+],
+"practice": []
+}
